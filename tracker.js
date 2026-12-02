@@ -69,8 +69,20 @@
     location.reload();
   };
 
-  // 1) vue de page
-  send("pageview");
+  // 1) vue de page — une seule fois par page, et seulement avec le consentement
+  var pageComptee = false;
+  function pageview() {
+    if (pageComptee || !consentOK()) return;
+    pageComptee = true;
+    send("pageview");
+  }
+  pageview();
+  // Le visiteur clique sur « Tout accepter » dans le bandeau : la page qu'il regarde est comptée tout de suite
+  // (avant, seules les pages vues APRÈS l'acceptation étaient comptées). On attend que le bandeau ait enregistré le choix.
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.ck-btn[data-v="all"]') : null;
+    if (b) setTimeout(pageview, 0);
+  }, true);
 
   // 2) evenements cles — delegation, sans toucher aux handlers existants
   document.addEventListener("submit", function (e) {

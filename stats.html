@@ -107,6 +107,7 @@
       </div>
     </header>
 
+    <div id="statErr" class="hide" role="alert" style="margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,139,139,.45);background:rgba(255,139,139,.1);color:#ffb3b3;font-size:.86rem;line-height:1.5"></div>
     <div class="kpis">
       <div class="kpi v glass"><div class="lab">Visiteurs</div><div class="val" id="kVis">–</div></div>
       <div class="kpi p glass"><div class="lab">Pages vues</div><div class="val" id="kPv">–</div></div>
@@ -156,6 +157,7 @@
 
   function showLogin(msg){ hide($('boot')); hide($('app')); show($('login')); if(msg) $('loginNote').textContent = msg; }
   function showApp(){ hide($('boot')); hide($('login')); show($('app')); }
+  function erreur(t){ var e = $('statErr'); if(!e) return; e.textContent = t; if(t) show(e); else hide(e); }
 
   async function load(){
     var t = await token();
@@ -165,12 +167,12 @@
       r = await fetch(WORKER_BASE + '/admin/stats?days=' + days, {
         method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + t }, body:'{}'
       });
-    }catch(e){ showApp(); return; }
-    if(r.status === 401){ showLogin('Accès refusé (compte non-admin) ou session expirée.'); return; }
-    if(!r.ok){ showApp(); return; }
+    }catch(e){ showApp(); erreur('Impossible de joindre le serveur des statistiques. Vérifie ta connexion puis recharge la page.'); return; }
+    if(r.status === 401 || r.status === 403){ showLogin('Accès refusé ou session expirée. Ouvre d\'abord le dashboard CEO et connecte-toi avec ton code à 6 chiffres, puis clique sur « Statistiques ».'); return; }
+    if(!r.ok){ showApp(); erreur('Le serveur des statistiques a répondu par une erreur (' + r.status + '). Les chiffres ne sont pas à jour.'); return; }
     var j = await r.json().catch(function(){ return null; });
-    if(!j || !j.data){ showApp(); return; }
-    showApp();
+    if(!j || !j.data){ showApp(); erreur('Réponse illisible du serveur des statistiques. Les chiffres ne sont pas à jour.'); return; }
+    showApp(); erreur('');
     render(j.data);
   }
 
