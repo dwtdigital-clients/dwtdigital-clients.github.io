@@ -181,10 +181,12 @@ img{max-width:100%;}
   box-shadow:0 8px 24px -10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gl);box-shadow:0 0 10px var(--g);}
 .logo3d-wrap{perspective:1000px;margin-bottom:32px;}
-.logo3d{position:relative;width:140px;height:140px;transform-style:preserve-3d;animation:logofloat 6s ease-in-out infinite;will-change:transform;transition:transform .2s ease-out;}
-.logo3d img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(123,31,162,.55));}
+.logo3d{position:relative;width:140px;height:140px;transform-style:preserve-3d;animation:logofloat 6s ease-in-out infinite;transition:transform .2s ease-out;}
+/* Logo net : pas de filtre sur l'image (un filtre la faisait dessiner en basse définition) ; l'ombre violette est un calque à part, sous le logo */
+.logo3d img{width:100%;height:100%;object-fit:contain;}
+.logo3d::before{content:"";position:absolute;left:14%;right:14%;bottom:-12%;height:24%;border-radius:50%;background:rgba(123,31,162,.6);filter:blur(18px);z-index:-1;pointer-events:none;}
 .logo3d::after{content:"";position:absolute;inset:-34%;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(123,31,162,.55),rgba(99,175,33,.2) 44%,transparent 70%);filter:blur(16px);animation:halo 6s ease-in-out infinite;}
-@keyframes logofloat{0%,100%{transform:translateY(0) rotateZ(0deg);}50%{transform:translateY(-14px) rotateZ(1.5deg);}}
+@keyframes logofloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
 @keyframes halo{0%,100%{opacity:.7;transform:scale(1);}50%{opacity:1;transform:scale(1.1);}}
 h1.headline{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04;max-width:16ch;margin-bottom:22px;color:#fff;text-shadow:0 3px 40px rgba(0,0,0,.45);}
 .grad{background:linear-gradient(125deg,#d49bff 0%,#fff 40%,var(--gl) 82%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
