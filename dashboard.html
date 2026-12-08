@@ -1943,11 +1943,14 @@ button{font-family:var(--body);cursor:pointer}
     btn.disabled=false; btn.textContent=t;
     if(!r.ok){ fb.style.color='#ff8b8b'; fb.textContent='Erreur : '+(r.error||''); return; }
     g('pub-legende').value=''; g('pub-date').value=''; g('pub-file').value=''; PUB_IMG=null; var pv=g('pub-preview'); if(pv) pv.innerHTML='';
-    fb.style.color='#7BC93A'; fb.textContent='Publication envoyée dans l\'espace du client ✅';
+    fb.style.color='#7BC93A'; fb.textContent='Publication envoyée dans l\'espace du client ✅ — il recevra un email récap 10 à 15 min après ta dernière action.';
     loadPublications();
   };
+  function fmtDT(iso){ try{ var d=new Date(iso); if(isNaN(d.getTime())) return ''; return d.toLocaleDateString('fr-FR',{ weekday:'short', day:'numeric', month:'short' })+' à '+d.toLocaleTimeString('fr-FR',{ hour:'2-digit', minute:'2-digit' }).replace(':','\u00a0h\u00a0'); }catch(e){ return ''; } }
+  function toLocalInput(iso){ var d=iso?new Date(iso):new Date(Date.now()+86400000); if(isNaN(d.getTime())) return ''; var z=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+(iso?z(d.getHours())+':'+z(d.getMinutes()):'18:30'); }
   function pubStatusView(c){
     if(c.statut==='publie') return { txt:'🎉 Publié', bg:'rgba(63,169,255,.16)', col:'#3fa9ff' };
+    if(c.statut==='programme') return { txt:'📅 Programmée · '+fmtDT(c.programmee_at), bg:'rgba(123,31,162,.22)', col:'#d7a6f0' };
     if(c.reponse_client==='valide') return { txt:'✅ Client a validé', bg:'rgba(99,175,33,.18)', col:'#7BC93A' };
     if(c.reponse_client==='a_modifier') return { txt:'✍️ Modif demandée', bg:'rgba(232,163,61,.18)', col:'#e8a33d' };
     return { txt:'⏳ En attente du client', bg:'rgba(154,147,165,.16)', col:'#b9b1c6' };
@@ -1955,7 +1958,7 @@ button{font-family:var(--body);cursor:pointer}
   function renderPublications(){
     var el = g('pubs-list'); if(!el) return;
     var rows = (PUBS||[]).slice();
-    var nb = g('nav-pubs-n'); var waiting = rows.filter(function(c){ return c.reponse_client && c.statut!=='publie'; }).length;
+    var nb = g('nav-pubs-n'); var waiting = rows.filter(function(c){ return c.reponse_client && c.statut!=='publie' && c.statut!=='programme'; }).length;
     if(nb){ nb.textContent = waiting; nb.style.display = waiting ? '' : 'none'; }
     var head='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:.85rem;color:#9a93a5">'+rows.length+' publication'+(rows.length>1?'s':'')+(waiting?' · <b style="color:#7BC93A">'+waiting+' à traiter</b>':'')+'</span><button type="button" class="dv-addline" onclick="loadPublications()">↻ Rafraîchir</button></div>';
     if(!rows.length){ el.innerHTML = head+'<p class="empty">Aucune publication. Crée le premier post ci-dessus — il apparaîtra dans l\'espace du client.</p>'; schedulePubPoll(); return; }
@@ -1964,12 +1967,18 @@ button{font-family:var(--body);cursor:pointer}
       var sv = pubStatusView(c);
       var comm = c.commentaire_client ? '<div style="margin-top:10px;font-size:.85rem;color:#e8a33d">💬 '+esc(c.commentaire_client)+'</div>' : '';
       var dnote = c.date_client ? '<div style="margin-top:6px;font-size:.83rem;color:#e8a33d">📅 Le client propose plutôt le '+esc(fmtDate(c.date_client))+'</div>' : '';
-      var actPub = (c.reponse_client==='valide' && c.statut!=='publie') ? '<button type="button" class="btn-primary" style="flex:1" onclick="pubMarkPublished(\''+esc(c.id)+'\',this)">Marquer publié</button>' : '';
+      var canProg = (c.reponse_client==='valide' || c.statut==='programme') && c.statut!=='publie';
+      var actPub = canProg ? '<button type="button" class="dv-addline" style="flex:1" onclick="pubToggleProg(\''+esc(c.id)+'\')">📅 '+(c.statut==='programme'?'Changer l\'heure':'Marquer programmée')+'</button><button type="button" class="btn-primary" style="flex:1" onclick="pubMarkPublished(\''+esc(c.id)+'\',this)">Marquer publié</button>' : '';
+      var progForm = canProg ? '<div id="pubprog-'+esc(c.id)+'" style="display:none;margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)">'+
+        '<label style="display:block;font-size:.8rem;color:#9a93a5;margin-bottom:6px">Date et heure programmées dans Meta Business Suite</label>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><input type="datetime-local" id="pubprog-dt-'+esc(c.id)+'" value="'+esc(toLocalInput(c.programmee_at))+'" style="flex:1;min-width:190px;background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 10px;font:inherit">'+
+        '<button type="button" class="btn-primary" onclick="pubSaveProg(\''+esc(c.id)+'\',this)">Enregistrer</button></div>'+
+        '<div style="font-size:.76rem;color:#9a93a5;margin-top:6px">Le client le verra dans son espace et dans son prochain email récap.</div></div>' : '';
       return '<div class="card" style="margin-bottom:14px">'+
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><b style="font-size:.9rem">'+esc(nom)+'</b>'+
           '<span style="background:'+sv.bg+';color:'+sv.col+';font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:20px">'+sv.txt+'</span></div>'+
         postMockup({ commerce:nom, reseau:c.reseau, imageUrl:c.image_url, legende:c.legende, date:c.date_proposee })+
-        comm+dnote+
+        comm+dnote+progForm+
         '<div style="display:flex;gap:10px;margin-top:14px">'+actPub+
           '<button type="button" class="dv-addline" title="Supprimer la publication" onclick="pubDelete(\''+esc(c.id)+'\',this)">🗑</button></div>'+
         '</div>';
@@ -1980,6 +1989,15 @@ button{font-family:var(--body);cursor:pointer}
     if(btn){ btn.disabled=true; btn.textContent='…'; }
     var r = await api('/admin/update-publication', { id:id, statut:'publie' });
     if(r.ok){ loadPublications(); } else { if(btn){ btn.disabled=false; btn.textContent='Marquer publié'; } alert('Erreur : '+(r.error||'')); }
+  };
+  window.pubToggleProg = function(id){ var f=g('pubprog-'+id); if(f) f.style.display = f.style.display==='none' ? '' : 'none'; };
+  window.pubSaveProg = async function(id, btn){
+    var inp=g('pubprog-dt-'+id); var v=inp?inp.value:'';
+    var d=v?new Date(v):null;
+    if(!d || isNaN(d.getTime())){ alert('Choisis la date et l\'heure de programmation.'); return; }
+    if(btn){ btn.disabled=true; btn.textContent='…'; }
+    var r = await api('/admin/update-publication', { id:id, statut:'programme', programmee_at:d.toISOString() });
+    if(r.ok){ loadPublications(); } else { if(btn){ btn.disabled=false; btn.textContent='Enregistrer'; } alert('Erreur : '+(r.error||'')); }
   };
   window.pubDelete = async function(id, btn){
     if(!confirm('Supprimer cette publication ? (irréversible)')) return;

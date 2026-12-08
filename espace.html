@@ -950,6 +950,7 @@ button{font-family:var(--body);cursor:pointer}
   window.reloadPubsClient = function(){ loadPubsClient(); }; // bouton Rafraîchir (script en IIFE)
   function pubReseauLabel(r){ return r==='facebook'?'Facebook':(r==='linkedin'?'LinkedIn':'Instagram'); }
   function pubInitiale(n){ n=(n||'').trim(); return n?n.charAt(0).toUpperCase():'•'; }
+  function fmtProgFR(iso){ try{ var d=new Date(iso); if(isNaN(d.getTime())) return ''; var s=d.toLocaleDateString('fr-FR',{ weekday:'long', day:'numeric', month:'long' })+' à '+d.toLocaleTimeString('fr-FR',{ hour:'2-digit', minute:'2-digit' }).replace(':','\u00a0h\u00a0'); return s.charAt(0).toUpperCase()+s.slice(1); }catch(e){ return ''; } }
   function fmtDateFR(d){ if(!d) return ''; try{ var dt=new Date(d); if(isNaN(dt.getTime())) return String(d); return dt.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}); }catch(e){ return String(d); } }
   // Mockup « façon post » — identique au dashboard (le client voit le rendu réel).
   function postMockup(o){
@@ -994,14 +995,15 @@ button{font-family:var(--body);cursor:pointer}
     var head='<div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button type="button" onclick="reloadPubsClient()" style="font-size:.8rem;font-weight:600;color:var(--acc);background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer">↻ Rafraîchir</button></div>';
     if(!rows.length){ list.innerHTML=head+'<p class="pub-empty">Aucune publication pour l\'instant.<br>DWT vous préviendra dès qu\'un post est prêt à valider.</p>'; return; }
     list.innerHTML=head+rows.map(function(c,i){
-      var published=c.statut==='publie';
+      var published=c.statut==='publie', programmed=c.statut==='programme' && c.programmee_at;
       var mock=postMockup({ commerce:CLIENT.commerce, reseau:c.reseau, imageUrl:c.image_url, legende:c.legende, date:(c.date_client||c.date_proposee) });
       var banner='';
       if(published) banner='<div class="pub-state ok">🎉 Publié</div>';
+      else if(programmed) banner='<div class="pub-state ok">📅 Programmée · '+esc(fmtProgFR(c.programmee_at))+'</div><p style="text-align:center;font-size:.82rem;color:var(--muted,#9a93a5);margin:4px 0 0">Elle partira toute seule, rien à faire de votre côté.</p>';
       else if(c.reponse_client==='valide') banner='<div class="pub-state ok">✅ Vous avez validé'+(c.date_client?' · vous proposez le '+esc(fmtDateFR(c.date_client)):'')+'</div>';
       else if(c.reponse_client==='a_modifier') banner='<div class="pub-state warn">✍️ Modification demandée — DWT revient vers vous</div>';
       var actions='';
-      if(!published){
+      if(!published && !programmed){
         var dp=c.date_client||c.date_proposee||'';
         actions='<div class="pub-actions">'+
           '<label class="pub-lab">Une autre date vous conviendrait mieux ?<input type="date" id="pubdate-'+i+'" value="'+esc(dp)+'"></label>'+
