@@ -524,7 +524,9 @@ h2.sec-h{font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.
 .af-field input{background:rgba(255,255,255,.75);border:1.5px solid rgba(79,15,92,.16);border-radius:12px;padding:13px 16px;font-family:var(--body);font-size:.94rem;color:var(--ink-d);outline:none;transition:border-color .2s,background .2s;}
 .af-field input::placeholder{color:#b3a8be;}
 .af-field input:focus{border-color:rgba(123,31,162,.5);background:#fff;}
-.af-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.af-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
+.af-field{min-width:0;}.af-field input{width:100%;min-width:0;box-sizing:border-box;}
+#audit{scroll-margin-top:110px;}
 .af-field label .opt{font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mut-d);}
 @media(max-width:520px){.af-row{grid-template-columns:1fr;}}
 .af-consent{display:flex;gap:10px;align-items:flex-start;cursor:pointer;}
@@ -574,7 +576,7 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
       <a href="qui-sommes-nous.html">Qui sommes-nous</a>
       <a href="contact.html">Contact</a>
     </div>
-    <a href="contact.html" class="nav-cta">Audit de visibilité offert</a>
+    <a href="#audit" class="nav-cta">Audit de visibilité offert</a>
   </div>
 </nav>
 
@@ -875,7 +877,7 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
 <!-- ═══ 9. CTA FINAL — AUDIT DE VISIBILITÉ OFFERT (lead-gen) ═══ -->
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="audit-block glass-l reveal">
+    <div class="audit-block glass-l reveal" id="audit">
       <div>
         <div class="kicker">Première étape</div>
         <h2>Votre audit de visibilité locale — <span class="free">offert.</span></h2>
@@ -1363,7 +1365,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   menu.className='dwt-mmenu'; menu.id='dwtMobileMenu'; menu.setAttribute('aria-label','Menu mobile');
   var html='';
   links.forEach(function(l){var cur=(l[0]===here)?' class="cur" aria-current="page"':'';html+='<a href="'+l[0]+'"'+cur+'>'+l[1]+'</a>';});
-  html+='<a href="contact.html" class="cta">Audit de visibilité offert</a>';
+  html+='<a href="#audit" class="cta">Audit de visibilité offert</a>';
   menu.innerHTML=html;
   document.body.appendChild(menu);
   function close(){btn.setAttribute('aria-expanded','false');menu.classList.remove('open');}
