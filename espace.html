@@ -228,6 +228,34 @@ button{font-family:var(--body);cursor:pointer}
 .pub-head h3{margin:0 0 4px;font-size:1.15rem}
 .pub-sub{color:var(--mut);font-size:.88rem;margin:0 0 18px}
 .pub-card{max-width:420px;margin:0 auto 26px}
+/* Calendrier des publications */
+.pcal{max-width:560px;margin:0 auto 26px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:16px 16px 14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pcal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pcal-top h4{margin:0;font-family:var(--disp);font-weight:700;font-size:1.05rem;text-transform:capitalize}
+.pcal-nav{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);font-size:1.1rem;cursor:pointer;line-height:1}
+.pcal-nav:hover{background:rgba(255,255,255,.1)}
+.pcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pcal-dow{text-align:center;font-size:.7rem;font-weight:600;color:var(--mut);padding:2px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.pcal-day{position:relative;min-height:54px;border-radius:10px;padding:5px 4px 4px;background:rgba(255,255,255,.025);border:1px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;color:var(--ink)}
+.pcal-day.out{opacity:.28}
+.pcal-day.today{border-color:rgba(123,201,58,.55)}
+.pcal-day.has{cursor:pointer;background:rgba(123,31,162,.18)}
+.pcal-day.has:hover,.pcal-day.sel{background:rgba(123,31,162,.36);border-color:rgba(212,155,255,.5)}
+.pcal-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.pcal-dot{width:9px;height:9px;border-radius:50%}
+.pcal-dot.ring{background:transparent!important;border:2px solid currentColor}
+.pcal-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:.8rem;color:var(--mut)}
+.pcal-legend span{display:inline-flex;align-items:center;gap:5px}
+.pcal-list{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.pcal-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:6px;cursor:pointer;font-size:.84rem}
+.pcal-item:hover{background:rgba(255,255,255,.08)}
+.pcal-item b{font-weight:600}
+.pcal-st{margin-left:auto;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pcal-st.prog{color:var(--gl);background:rgba(99,175,33,.14)}
+.pcal-st.val{color:#ffd27a;background:rgba(255,190,60,.12)}
+.pcal-st.pub{color:#9fd7ff;background:rgba(63,169,255,.14)}
+.home-pub{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.84rem}
+.home-pub:last-of-type{border-bottom:0}
 .pub-mock-wrap{display:flex;justify-content:center}
 .pub-state{text-align:center;font-size:.9rem;font-weight:600;margin:12px 0 2px}
 .pub-state.ok{color:var(--gl)}
@@ -284,7 +312,7 @@ button{font-family:var(--body);cursor:pointer}
 
     <section class="tab-panel on" data-panel="dashboard">
       <div class="grid">
-        <div class="card"><h3>Vos publications</h3><p>Vos prochains posts programmés apparaîtront ici.</p><span class="soon">Bientôt</span></div>
+        <div class="card" id="home-pubs-card"><h3>Vos publications</h3><div id="home-pubs-body"><p>Vos prochains posts programmés apparaîtront ici.</p></div></div>
         <div class="card" id="home-site-card"><h3>Votre site</h3><p id="home-site-txt">Aperçu et demandes de modification de votre site.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><span class="soon" id="home-site-badge">Bientôt</span><button type="button" class="btn-sec btn-sm" id="home-site-go" style="display:none" onclick="switchTab('site',document.querySelector('[data-tab=site]'))">Voir mon site</button></div></div>
         <div class="card"><h3>Suivi mensuel</h3><p>Vos résultats, dès que les premières données arrivent.</p><span class="soon">Bientôt</span></div>
       </div>
@@ -1037,8 +1065,9 @@ button{font-family:var(--body);cursor:pointer}
     var list=g('pubs-list-client'); if(!list) return;
     var rows=PUBS_CLIENT||[];
     var head='<div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button type="button" onclick="reloadPubsClient()" style="font-size:.8rem;font-weight:600;color:var(--acc);background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer">↻ Rafraîchir</button></div>';
+    renderHomePubs();
     if(!rows.length){ list.innerHTML=head+'<p class="pub-empty">Aucune publication pour l\'instant.<br>DWT vous préviendra dès qu\'un post est prêt à valider.</p>'; return; }
-    list.innerHTML=head+rows.map(function(c,i){
+    list.innerHTML=head+pcalHtml()+rows.map(function(c,i){
       var published=c.statut==='publie', programmed=c.statut==='programme' && c.programmee_at;
       var mock=postMockup({ commerce:CLIENT.commerce, reseau:c.reseau, imageUrl:c.image_url, medias:c.medias, format:c.format, legende:c.legende, date:(c.date_client||c.date_proposee) });
       var banner='';
@@ -1056,8 +1085,74 @@ button{font-family:var(--body);cursor:pointer}
           '<button type="button" class="pub-mod" onclick="pubClientRespond(\''+esc(c.id)+'\','+i+',\'a_modifier\')">✍️ Demander une modif</button></div>'+
           '<div class="pub-fb" id="pubfb-'+i+'"></div></div>';
       }
-      return '<div class="pub-card"><div class="pub-mock-wrap">'+mock+'</div>'+banner+actions+'</div>';
+      return '<div class="pub-card" id="pubcard-'+i+'" style="scroll-margin-top:90px"><div class="pub-mock-wrap">'+mock+'</div>'+banner+actions+'</div>';
     }).join('');
+  }
+
+  // ===== CALENDRIER DES PUBLICATIONS (vue mois) + aperçu accueil =====
+  var PCAL_MOIS=null, PCAL_SEL=null;
+  var PCAL_COUL={ instagram:'#e1306c', facebook:'#1877f2', tiktok:'#25f4ee', linkedin:'#0a66c2' };
+  function pcalJour(d){ var x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
+  function pcalItems(){
+    return (PUBS_CLIENT||[]).map(function(c,i){
+      var st = c.statut==='publie' ? 'pub' : ((c.statut==='programme' && c.programmee_at) ? 'prog' : 'val');
+      var quand = (st!=='val' && c.programmee_at) ? c.programmee_at : (c.date_client||c.date_proposee||null);
+      if(!quand) return null;
+      var jour = /^\d{4}-\d{2}-\d{2}$/.test(quand) ? quand : pcalJour(quand);
+      var heure = (st!=='val' && c.programmee_at) ? new Date(c.programmee_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':',' h ') : '';
+      return { i:i, c:c, st:st, jour:jour, heure:heure, reseau:c.reseau||'instagram' };
+    }).filter(Boolean).sort(function(a,b){ return (a.jour+a.heure)<(b.jour+b.heure)?-1:1; });
+  }
+  function pcalFormat(f){ return f==='story'?'Story':(f==='reel'?'Réel':(f==='carrousel'?'Carrousel':'Post')); }
+  function pcalStatut(st){ return st==='prog'?'<span class="pcal-st prog">Programmée</span>':(st==='pub'?'<span class="pcal-st pub">Publiée</span>':'<span class="pcal-st val">À valider</span>'); }
+  function pcalLigne(it){
+    return '<div class="pcal-item" onclick="pcalVoir('+it.i+')"><span class="pcal-dot" style="background:'+(PCAL_COUL[it.reseau]||'#d49bff')+'"></span>'+
+      '<span><b>'+esc(pubReseauLabel(it.reseau))+'</b> · '+esc(pcalFormat(it.c.format))+(it.heure?' · '+esc(it.heure):'')+'</span>'+pcalStatut(it.st)+'</div>';
+  }
+  function pcalHtml(){
+    var items=pcalItems();
+    var auj=pcalJour(new Date());
+    if(!PCAL_MOIS){
+      var proch=items.find(function(x){ return x.jour>=auj; });
+      var base=proch?new Date(proch.jour+'T12:00:00'):new Date();
+      PCAL_MOIS=new Date(base.getFullYear(), base.getMonth(), 1);
+    }
+    var y=PCAL_MOIS.getFullYear(), m=PCAL_MOIS.getMonth();
+    var parJour={}; items.forEach(function(x){ (parJour[x.jour]=parJour[x.jour]||[]).push(x); });
+    var debut=new Date(y,m,1), dec=(debut.getDay()+6)%7, d0=new Date(y,m,1-dec);
+    var nbSem=Math.ceil((dec+new Date(y,m+1,0).getDate())/7);
+    var cells=['L','M','M','J','V','S','D'].map(function(j){ return '<div class="pcal-dow">'+j+'</div>'; }).join('');
+    for(var k=0;k<nbSem*7;k++){
+      var dt=new Date(d0.getFullYear(), d0.getMonth(), d0.getDate()+k), key=pcalJour(dt), its=parJour[key]||[];
+      var cls='pcal-day'+(dt.getMonth()!==m?' out':'')+(key===auj?' today':'')+(its.length?' has':'')+(key===PCAL_SEL?' sel':'');
+      var dots=its.map(function(x){ var col=PCAL_COUL[x.reseau]||'#d49bff'; return '<span class="pcal-dot'+(x.st==='val'?' ring':'')+'" style="background:'+col+';color:'+col+'" title="'+esc(pubReseauLabel(x.reseau))+'"></span>'; }).join('');
+      cells+='<div class="'+cls+'"'+(its.length?' onclick="pcalJourClic(\''+key+'\')"':'')+'><span>'+dt.getDate()+'</span><div class="pcal-dots">'+dots+'</div></div>';
+    }
+    var titre=PCAL_MOIS.toLocaleDateString('fr-FR',{ month:'long', year:'numeric' });
+    var reseaux={ instagram:1, facebook:1, tiktok:1 }; items.forEach(function(x){ reseaux[x.reseau]=1; });
+    var legende='<b style="color:var(--ink);font-weight:600;width:100%">Légende</b>'+Object.keys(reseaux).map(function(r){ return '<span><i class="pcal-dot" style="background:'+(PCAL_COUL[r]||'#d49bff')+'"></i>'+esc(pubReseauLabel(r))+'</span>'; }).join('')+
+      '<span><i class="pcal-dot" style="background:var(--mut)"></i>Programmée</span><span><i class="pcal-dot ring" style="color:var(--mut)"></i>À valider</span>';
+    var liste='';
+    if(PCAL_SEL && parJour[PCAL_SEL]){
+      var dsel=new Date(PCAL_SEL+'T12:00:00').toLocaleDateString('fr-FR',{ weekday:'long', day:'numeric', month:'long' });
+      liste='<div class="pcal-list"><div style="font-size:.8rem;color:var(--mut);margin-bottom:8px">'+esc(dsel.charAt(0).toUpperCase()+dsel.slice(1))+'</div>'+parJour[PCAL_SEL].map(pcalLigne).join('')+'</div>';
+    }
+    return '<div class="pcal" id="pcal"><div class="pcal-top"><button type="button" class="pcal-nav" onclick="pcalNav(-1)" aria-label="Mois précédent">‹</button><h4>'+esc(titre)+'</h4><button type="button" class="pcal-nav" onclick="pcalNav(1)" aria-label="Mois suivant">›</button></div>'+
+      '<div class="pcal-grid">'+cells+'</div><div class="pcal-legend">'+legende+'</div>'+liste+'</div>';
+  }
+  function pcalMaj(){ var el=g('pcal'); if(el) el.outerHTML=pcalHtml(); }
+  window.pcalNav=function(n){ PCAL_MOIS=new Date(PCAL_MOIS.getFullYear(), PCAL_MOIS.getMonth()+n, 1); PCAL_SEL=null; pcalMaj(); };
+  window.pcalJourClic=function(k){ PCAL_SEL=(PCAL_SEL===k)?null:k; pcalMaj(); };
+  window.pcalVoir=function(i){ var el=g('pubcard-'+i); if(el){ el.scrollIntoView({ behavior:'smooth', block:'start' }); el.style.transition='box-shadow .3s'; el.style.boxShadow='0 0 0 2px rgba(212,155,255,.7)'; el.style.borderRadius='16px'; setTimeout(function(){ el.style.boxShadow=''; }, 1600); } };
+  function renderHomePubs(){
+    var body=g('home-pubs-body'); if(!body) return;
+    var auj=pcalJour(new Date());
+    var proch=pcalItems().filter(function(x){ return x.jour>=auj && x.st!=='pub'; }).slice(0,3);
+    if(!proch.length){ body.innerHTML='<p>Aucune publication prévue pour le moment.</p>'; return; }
+    body.innerHTML=proch.map(function(x){
+      var d=new Date(x.jour+'T12:00:00').toLocaleDateString('fr-FR',{ weekday:'short', day:'numeric', month:'short' });
+      return '<div class="home-pub"><span class="pcal-dot" style="background:'+(PCAL_COUL[x.reseau]||'#d49bff')+'"></span><span><b>'+esc(d)+'</b>'+(x.heure?' · '+esc(x.heure):'')+' · '+esc(pubReseauLabel(x.reseau))+'</span>'+pcalStatut(x.st)+'</div>';
+    }).join('')+'<button type="button" class="btn-sec btn-sm" style="margin-top:10px" onclick="switchTab(\'posts\',document.querySelector(\'[data-tab=posts]\'))">Voir le calendrier</button>';
   }
   window.pubClientRespond = async function(id, i, reponse){
     var fb=g('pubfb-'+i), dateEl=g('pubdate-'+i), commEl=g('pubcomm-'+i);
