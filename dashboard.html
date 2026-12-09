@@ -538,8 +538,9 @@ button{font-family:var(--body);cursor:pointer}
         </div>
         <div class="nc-row">
           <div class="field"><label for="pub-date">Date proposée</label><input id="pub-date" type="date" onchange="pubRenderPreview()"></div>
-          <div class="field"><label for="pub-file">Visuel (image)</label><input id="pub-file" type="file" accept="image/*" onchange="pubPickImage(this)"></div>
+          <div class="field"><label for="pub-format">Format</label><select id="pub-format" onchange="pubRenderPreview()"><option value="post">Post</option><option value="carrousel">Carrousel</option><option value="story">Story</option><option value="reel">Réel</option></select></div>
         </div>
+        <div class="field"><label for="pub-file">Visuels — 1 à 10 images, ou 1 vidéo (MP4/MOV, max 50 Mo)</label><input id="pub-file" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple onchange="pubPickFiles(this)"></div>
         <div class="field"><label for="pub-legende">Légende</label><textarea id="pub-legende" rows="4" placeholder="Le texte du post…" oninput="pubRenderPreview()"></textarea></div>
         <div id="pub-preview"></div>
         <button class="btn-primary" id="pub-create-btn" type="button" onclick="createPublication()" style="margin-top:12px">Envoyer dans l'espace du client</button>
@@ -736,7 +737,7 @@ button{font-family:var(--body);cursor:pointer}
         { id:'p1', client_id:(DATA.clients[0]&&DATA.clients[0].id)||'demo-1', reseau:'instagram', legende:'Nouvelle carte de printemps 🌸 Venez découvrir nos desserts de saison, faits maison chaque matin.', image_url:'', date_proposee:'2026-07-12', statut:'a_valider', reponse_client:null, commentaire_client:null, date_client:null, created_at:'2026-07-07T09:00:00Z' },
         { id:'p2', client_id:(DATA.clients[0]&&DATA.clients[0].id)||'demo-1', reseau:'facebook', legende:'Ouverture exceptionnelle ce dimanche de 9 h à 13 h !', image_url:'', date_proposee:'2026-07-09', statut:'a_valider', reponse_client:'valide', commentaire_client:'Parfait ! Juste décaler à dimanche prochain si possible.', date_client:'2026-07-13', created_at:'2026-07-07T08:00:00Z' }
       ])) };
-      if (path === '/admin/create-publication'){ if(!DEMO_PUBS) DEMO_PUBS=[]; var np={ id:'p'+Date.now(), client_id:body.client_id, reseau:body.reseau||'instagram', legende:body.legende||'', image_url:body.image||'', date_proposee:body.date_proposee||null, statut:'a_valider', reponse_client:null, commentaire_client:null, date_client:null, created_at:new Date().toISOString() }; DEMO_PUBS.unshift(np); return { ok:true, data:np }; }
+      if (path === '/admin/create-publication'){ if(!DEMO_PUBS) DEMO_PUBS=[]; var np={ id:'p'+Date.now(), client_id:body.client_id, reseau:body.reseau||'instagram', legende:body.legende||'', image_url:'', medias:body.medias||null, format:body.format||'post', date_proposee:body.date_proposee||null, statut:'a_valider', reponse_client:null, commentaire_client:null, date_client:null, created_at:new Date().toISOString() }; DEMO_PUBS.unshift(np); return { ok:true, data:np }; }
       if (path === '/admin/update-publication'){ if(DEMO_PUBS){ for(var pi=0;pi<DEMO_PUBS.length;pi++){ if(DEMO_PUBS[pi].id===body.id){ for(var kk in body){ if(kk!=='id') DEMO_PUBS[pi][kk]=body[kk]; } } } } return { ok:true, data:{ updated:true } }; }
       if (path === '/admin/delete-publication'){ if(DEMO_PUBS){ DEMO_PUBS=DEMO_PUBS.filter(function(x){ return x.id!==body.id; }); } return { ok:true, data:{ deleted:true } }; }
       if (path === '/create-devis'){
@@ -1877,7 +1878,6 @@ button{font-family:var(--body);cursor:pointer}
   // ===== PUBLICATIONS (posts à faire valider par le client) =====
   var PUBS = [];
   var PUB_POLL = null;
-  var PUB_IMG = null;
   window.loadPublications = function(){ return loadPublications(); }; // exposé pour le bouton Rafraîchir (script en IIFE)
   function schedulePubPoll(){
     if(PUB_POLL){ clearTimeout(PUB_POLL); PUB_POLL=null; }
@@ -1886,15 +1886,30 @@ button{font-family:var(--body);cursor:pointer}
   }
   function pubReseauLabel(r){ return r==='facebook'?'Facebook':(r==='linkedin'?'LinkedIn':'Instagram'); }
   function pubInitiale(nom){ nom=(nom||'').trim(); return nom ? nom.charAt(0).toUpperCase() : '•'; }
+  // Médias d'une publication : image seule, carrousel (glisser) ou vidéo verticale (Story / Réel).
+  function pubMediaHtml(o){
+    var ms = (o.medias && o.medias.length) ? o.medias : (o.imageUrl ? [{ type:'image', url:o.imageUrl }] : []);
+    if(!ms.length) return '<div style="width:100%;padding-bottom:75%;background:#eceef1;position:relative"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa0a6;font-size:13px">Visuel à venir</span></div>';
+    var vertical = o.format==='story' || o.format==='reel' || ms.some(function(m){ return m.type==='video'; });
+    var ratio = vertical ? '177.78%' : '100%';
+    var slides = ms.map(function(m){
+      var inner = m.type==='video'
+        ? '<video src="'+esc(m.url)+'"'+(m.poster?' poster="'+esc(m.poster)+'"':'')+' controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>'
+        : '<img src="'+esc(m.url)+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';
+      return '<div style="position:relative;flex:0 0 100%;scroll-snap-align:start;padding-bottom:'+ratio+';background:#111">'+inner+'</div>';
+    }).join('');
+    var pill = 'position:absolute;top:10px;z-index:2;pointer-events:none;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px';
+    var badge = ms.length>1 ? '<div style="'+pill+';right:10px">'+ms.length+' visuels · glissez →</div>' : '';
+    var chip = (o.format==='story'||o.format==='reel') ? '<div style="'+pill+';left:10px">'+(o.format==='story'?'Story':'Réel')+'</div>' : '';
+    return '<div style="position:relative">'+badge+chip+'<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none">'+slides+'</div></div>';
+  }
   // Aperçu « façon post » (mockup) — partagé dashboard + espace client.
   function postMockup(o){
     var reseau=o.reseau||'instagram';
     var avaBg = reseau==='facebook' ? 'linear-gradient(135deg,#1877f2,#0a56c2)'
               : reseau==='linkedin' ? 'linear-gradient(135deg,#0a66c2,#004182)'
               : 'linear-gradient(45deg,#f09433,#e6683c 28%,#dc2743 55%,#cc2366 75%,#bc1888)';
-    var img = o.imageUrl
-      ? '<div style="position:relative;width:100%;padding-bottom:100%;background:#f0f0f0"><img src="'+esc(o.imageUrl)+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>'
-      : '<div style="width:100%;padding-bottom:75%;background:#eceef1;position:relative"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa0a6;font-size:13px">Visuel à venir</span></div>';
+    var img = pubMediaHtml(o);
     var ic='fill:none;stroke:#262626;stroke-width:1.8';
     var heart='<svg width="23" height="23" viewBox="0 0 24 24" style="'+ic+'"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
     var chat='<svg width="23" height="23" viewBox="0 0 24 24" style="'+ic+'"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg>';
@@ -1915,17 +1930,51 @@ button{font-family:var(--body);cursor:pointer}
   }
   window.pubRenderPreview = function(){
     var cid=g('pub-client')?g('pub-client').value:''; var cl=clientById(cid);
-    var o={ commerce: cl?(cl.commerce||((cl.prenom||'')+' '+(cl.nom||''))):'Mon commerce', reseau:g('pub-reseau')?g('pub-reseau').value:'instagram', imageUrl:PUB_IMG, legende:g('pub-legende')?g('pub-legende').value:'', date:g('pub-date')?g('pub-date').value:'' };
+    var o={ commerce: cl?(cl.commerce||((cl.prenom||'')+' '+(cl.nom||''))):'Mon commerce', reseau:g('pub-reseau')?g('pub-reseau').value:'instagram', medias:PUB_FILES.map(function(x){ return { type:x.type, url:x.preview }; }), format:g('pub-format')?g('pub-format').value:'post', legende:g('pub-legende')?g('pub-legende').value:'', date:g('pub-date')?g('pub-date').value:'' };
     var pv=g('pub-preview'); if(pv) pv.innerHTML='<div style="font-size:.78rem;color:#9a93a5;margin:10px 0 8px">Aperçu — ce que verra le client :</div>'+postMockup(o);
   };
-  window.pubPickImage = function(input){
-    var f = input.files && input.files[0];
-    if(!f){ PUB_IMG=null; pubRenderPreview(); return; }
-    if(f.size > 2500000){ alert('Visuel trop lourd (max ~2,5 Mo). Compresse l\'image et réessaie.'); input.value=''; PUB_IMG=null; pubRenderPreview(); return; }
-    var rd = new FileReader();
-    rd.onload = function(){ PUB_IMG = rd.result; pubRenderPreview(); };
-    rd.readAsDataURL(f);
+  var PUB_FILES = []; // [{ file, type:'image'|'video', preview:objectURL }]
+  function pubClearFiles(){ PUB_FILES.forEach(function(x){ try{ URL.revokeObjectURL(x.preview); }catch(e){} }); PUB_FILES=[]; }
+  window.pubPickFiles = function(input){
+    pubClearFiles();
+    var fs = Array.prototype.slice.call((input.files)||[]);
+    if(!fs.length){ pubRenderPreview(); return; }
+    var vids = fs.filter(function(f){ return /^video\//.test(f.type); });
+    var err = '';
+    if(vids.length && fs.length>1) err='Une vidéo s\'envoie seule (pas de mélange vidéo + images).';
+    else if(fs.length>10) err='10 visuels maximum par carrousel.';
+    else fs.forEach(function(f){
+      if(/^video\//.test(f.type) && f.size>50*1024*1024) err='Vidéo trop lourde (max 50 Mo).';
+      if(/^image\//.test(f.type) && f.size>10*1024*1024) err='Image trop lourde (max 10 Mo).';
+      if(!/^(image|video)\//.test(f.type)) err='Format non reconnu : '+f.name;
+    });
+    if(err){ alert(err); input.value=''; pubRenderPreview(); return; }
+    PUB_FILES = fs.map(function(f){ return { file:f, type:/^video\//.test(f.type)?'video':'image', preview:URL.createObjectURL(f) }; });
+    var fmt=g('pub-format');
+    if(fmt){ if(vids.length && (fmt.value==='post'||fmt.value==='carrousel')) fmt.value='story'; else if(!vids.length && fs.length>1) fmt.value='carrousel'; else if(!vids.length && fs.length===1 && fmt.value==='carrousel') fmt.value='post'; }
+    pubRenderPreview();
   };
+  // Image d'aperçu d'une vidéo (1re seconde) — sert de vignette dans l'espace et l'email récap.
+  function videoPoster(file){
+    return new Promise(function(res){
+      var v=document.createElement('video'), url=URL.createObjectURL(file), fini=false;
+      function done(b){ if(fini) return; fini=true; try{ URL.revokeObjectURL(url); }catch(e){} res(b); }
+      v.muted=true; v.playsInline=true; v.preload='auto'; v.src=url;
+      v.onloadeddata=function(){ try{ v.currentTime=Math.min(0.8,(v.duration||2)/2); }catch(e){ done(null); } };
+      v.onseeked=function(){ try{ var w=v.videoWidth||540,h=v.videoHeight||960,sc=Math.min(1,960/Math.max(w,h)); var c=document.createElement('canvas'); c.width=Math.round(w*sc); c.height=Math.round(h*sc); c.getContext('2d').drawImage(v,0,0,c.width,c.height); c.toBlob(function(b){ done(b); },'image/jpeg',0.82); }catch(e){ done(null); } };
+      v.onerror=function(){ done(null); };
+      setTimeout(function(){ done(null); },10000);
+    });
+  }
+  // Envoi direct navigateur -> stockage (URL signée par le Worker) : pas de limite de taille du Worker.
+  async function pubUpload(client_id, blob){
+    var u = await api('/admin/media-upload-url', { client_id:client_id, mime:blob.type, size:blob.size });
+    if(!u.ok || !u.data) throw new Error(u.error||'URL d\'envoi indisponible');
+    var fd=new FormData(); fd.append('cacheControl','3600'); fd.append('', blob);
+    var r=await fetch(u.data.upload_url, { method:'PUT', body:fd, headers:{ apikey:SUPABASE_ANON, Authorization:'Bearer '+SUPABASE_ANON } });
+    if(!r.ok){ var t=await r.text().catch(function(){ return ''; }); throw new Error('envoi du fichier ('+r.status+') '+t.slice(0,120)); }
+    return u.data.public_url;
+  }
   async function loadPublications(){
     var sel = g('pub-client');
     if(sel){ var cur=sel.value; sel.innerHTML = '<option value="">— choisir un client —</option>' + DATA.clients.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.commerce||((c.prenom||'')+' '+(c.nom||'')))+'</option>'; }).join(''); if(cur) sel.value=cur; }
@@ -1939,12 +1988,25 @@ button{font-family:var(--body);cursor:pointer}
     var date_proposee = g('pub-date').value || null, legende = g('pub-legende').value.trim();
     var fb = g('pub-fb'); fb.textContent='';
     if(!client_id){ fb.style.color='#ff8b8b'; fb.textContent='Choisis un client.'; return; }
-    if(!legende && !PUB_IMG){ fb.style.color='#ff8b8b'; fb.textContent='Ajoute au moins un visuel ou une légende.'; return; }
-    var btn = g('pub-create-btn'); btn.disabled=true; var t=btn.textContent; btn.textContent='Création…';
-    var r = await api('/admin/create-publication', { client_id:client_id, reseau:reseau, date_proposee:date_proposee, legende:legende, image:PUB_IMG });
+    if(!legende && !PUB_FILES.length){ fb.style.color='#ff8b8b'; fb.textContent='Ajoute au moins un visuel ou une légende.'; return; }
+    var format = g('pub-format') ? g('pub-format').value : 'post';
+    var btn = g('pub-create-btn'); btn.disabled=true; var t=btn.textContent;
+    var medias = [];
+    try{
+      for(var i=0;i<PUB_FILES.length;i++){
+        var x=PUB_FILES[i];
+        btn.textContent='Envoi '+(i+1)+'/'+PUB_FILES.length+(x.type==='video'?' (vidéo)…':'…');
+        if(MODE!=='live'){ medias.push({ type:x.type, url:x.preview }); continue; }
+        var m={ type:x.type, url: await pubUpload(client_id, x.file) };
+        if(x.type==='video'){ var pb=await videoPoster(x.file); if(pb){ try{ m.poster=await pubUpload(client_id, pb); }catch(e){} } }
+        medias.push(m);
+      }
+    }catch(e){ btn.disabled=false; btn.textContent=t; fb.style.color='#ff8b8b'; fb.textContent='Erreur : '+(e&&e.message?e.message:e); return; }
+    btn.textContent='Création…';
+    var r = await api('/admin/create-publication', { client_id:client_id, reseau:reseau, date_proposee:date_proposee, legende:legende, medias:medias, format:format });
     btn.disabled=false; btn.textContent=t;
     if(!r.ok){ fb.style.color='#ff8b8b'; fb.textContent='Erreur : '+(r.error||''); return; }
-    g('pub-legende').value=''; g('pub-date').value=''; g('pub-file').value=''; PUB_IMG=null; var pv=g('pub-preview'); if(pv) pv.innerHTML='';
+    g('pub-legende').value=''; g('pub-date').value=''; g('pub-file').value=''; if(MODE==='live') pubClearFiles(); else PUB_FILES=[]; if(g('pub-format')) g('pub-format').value='post'; var pv=g('pub-preview'); if(pv) pv.innerHTML='';
     fb.style.color='#7BC93A'; fb.textContent='Publication envoyée dans l\'espace du client ✅ — il recevra un email récap 10 à 15 min après ta dernière action.';
     loadPublications();
   };
@@ -1979,7 +2041,7 @@ button{font-family:var(--body);cursor:pointer}
       return '<div class="card" style="margin-bottom:14px">'+
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><b style="font-size:.9rem">'+esc(nom)+'</b>'+
           '<span style="background:'+sv.bg+';color:'+sv.col+';font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:20px">'+sv.txt+'</span></div>'+
-        postMockup({ commerce:nom, reseau:c.reseau, imageUrl:c.image_url, legende:c.legende, date:c.date_proposee })+
+        postMockup({ commerce:nom, reseau:c.reseau, imageUrl:c.image_url, medias:c.medias, format:c.format, legende:c.legende, date:c.date_proposee })+
         comm+dnote+progForm+
         '<div style="display:flex;gap:10px;margin-top:14px">'+actPub+
           '<button type="button" class="dv-addline" title="Supprimer la publication" onclick="pubDelete(\''+esc(c.id)+'\',this)">🗑</button></div>'+
