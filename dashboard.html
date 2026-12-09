@@ -567,7 +567,7 @@ button{font-family:var(--body);cursor:pointer}
           <div class="field"><label for="nc-commerce">Commerce *</label><input id="nc-commerce" oninput="ncCommerce()" placeholder="Cake Délice"></div>
           <div class="nc-row">
             <div class="field"><label for="nc-slug">Slug (URL mini-site)</label><input id="nc-slug" oninput="ncSlugEdit()" placeholder="cake-delice"></div>
-            <div class="field"><label for="nc-pack">Pack</label>
+            <div class="field"><label for="nc-pack">Pack *</label>
               <select id="nc-pack" onchange="ncPreview()">
                 <option value="">— choisir —</option>
                 <option>Social Only</option>
@@ -579,7 +579,7 @@ button{font-family:var(--body);cursor:pointer}
             </div>
           </div>
           <div class="nc-row">
-            <div class="field"><label for="nc-secteur">Secteur</label><input id="nc-secteur" placeholder="pâtisserie, boucherie…"></div>
+            <div class="field"><label for="nc-secteur">Secteur *</label><input id="nc-secteur" placeholder="pâtisserie, boucherie…"></div>
             <div class="field"><label for="nc-ville">Ville</label><input id="nc-ville" oninput="ncPreview()" placeholder="Paris"></div>
           </div>
           <button class="btn-primary" id="nc-btn" type="button" onclick="createClient()">Créer le compte client</button>
@@ -1677,11 +1677,12 @@ button{font-family:var(--body);cursor:pointer}
 
   window.createClient = async function(){
     var msg=g('nc-msg'); msg.style.color='#ff8b8b';
-    var prenom=ncVal('nc-prenom'), nom=ncVal('nc-nom'), email=ncVal('nc-email'), commerce=ncVal('nc-commerce');
+    var prenom=ncVal('nc-prenom'), nom=ncVal('nc-nom'), email=ncVal('nc-email').replace(/\s+/g,'').toLowerCase(), commerce=ncVal('nc-commerce');
     var siret=ncVal('nc-siret').replace(/\s+/g,'');
     if(!prenom || !nom || !email || !commerce){ msg.textContent='Prénom, nom, email et commerce sont requis.'; return; }
     if(!/.+@.+\..+/.test(email)){ msg.textContent='Email invalide.'; return; }
     if(!/^\d{14}$/.test(siret)){ msg.textContent='SIRET invalide : 14 chiffres attendus.'; return; }
+    if(!ncVal('nc-secteur') || !ncVal('nc-pack')){ msg.textContent='Secteur et pack sont requis.'; return; }
     var payload={ prenom:prenom, nom:nom, email:email, commerce:commerce, siret:siret, slug:(ncVal('nc-slug')||ncSlugify(commerce)), secteur:ncVal('nc-secteur'), ville:ncVal('nc-ville'), pack:ncVal('nc-pack'), devis_id:(CONVERT_DEVIS||null) };
     var btn=g('nc-btn'); btn.disabled=true; var old=btn.textContent; btn.textContent='Création…';
     msg.style.color='var(--gl)'; msg.textContent='';
