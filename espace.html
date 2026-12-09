@@ -6,6 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pj.js"></script>
 <style>
 :root{
   --v:#7B1FA2; --vd:#4F0F5C; --vdd:#2D0636;
@@ -218,6 +219,7 @@ button{font-family:var(--body);cursor:pointer}
 .msg-compose textarea{flex:1;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);font-size:.88rem;font-family:var(--body);resize:vertical}
 .msg-compose textarea:focus{outline:none;border-color:var(--acc);background:rgba(255,255,255,.08)}
 .msg-compose .btn-primary{width:auto;margin-top:0;padding:11px 18px;white-space:nowrap}
+@media(max-width:560px){.msg-compose{flex-wrap:wrap}.msg-compose textarea{flex:1 1 100%;order:-1}.msg-compose .btn-primary{margin-left:auto}}
 .suivi-list{margin:0 0 14px;padding-left:18px;color:var(--mut);font-size:.9rem}
 .suivi-list li{margin:5px 0}
 @media(max-width:880px){.suivi-grid{grid-template-columns:1fr}}
@@ -385,9 +387,12 @@ button{font-family:var(--body);cursor:pointer}
       <div class="suivi-grid">
         <div class="card">
           <h3>Messages avec DWT</h3>
-          <p class="card-sub">Une question, une remarque&nbsp;? Écrivez-nous ici.</p>
+          <p class="card-sub">Une question, une remarque&nbsp;? Écrivez-nous ici, avec une capture d'écran si besoin (3 maximum).</p>
           <div class="msg-thread" id="msg-thread"><p class="modif-empty">Aucun message pour l'instant.</p></div>
-          <div class="msg-compose">
+          <div class="pj-prev" id="msg-pj-prev" aria-live="polite"></div>
+          <div class="msg-compose" id="msg-compose">
+            <button type="button" class="pj-btn" id="msg-pj-btn" aria-label="Joindre une capture d'écran (3 maximum)" title="Joindre une capture d'écran (3 maximum)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L8 19"/></svg></button>
+            <input type="file" id="msg-pj-input" accept="image/*" multiple hidden>
             <textarea id="msg-input" rows="2" placeholder="Votre message à DWT..."></textarea>
             <button class="btn-primary" type="button" id="msg-btn" onclick="suiviSendMsg()">Envoyer</button>
           </div>
@@ -1184,29 +1189,61 @@ button{font-family:var(--body);cursor:pointer}
       thread.innerHTML = rows.map(function(n){
         var fromCl=msgFromClient(n.direction), L=fromCl ? null : msgLieuDe(n);
         var lieu=L ? '<div class="msg-lieu"><b>Endroit</b>'+esc(L.lieu)+(L.page?'<br><button type="button" class="msg-voir" onclick="msgVoirEndroit(\''+esc(String(n.id))+'\')">Voir l\'endroit</button>':'')+'</div>' : '';
-        return '<div class="msg-bubble '+(fromCl?'msg-client':'msg-dwt')+'"><div class="who">'+(fromCl?'Vous':'DWT Digital')+'</div>'+lieu+'<p>'+esc(L ? L.reste : (n.contenu||n.titre||''))+'</p></div>';
+        var npj=Array.isArray(n.pieces_jointes) ? n.pieces_jointes.length : 0;
+        var corps=L ? L.reste : (n.contenu||(npj?'':n.titre)||'');
+        return '<div class="msg-bubble '+(fromCl?'msg-client':'msg-dwt')+'"><div class="who">'+(fromCl?'Vous':'DWT Digital')+'</div>'+lieu+(npj?DWTPJ.grille(n.id, npj):'')+(corps?'<p>'+esc(corps)+'</p>':'')+'</div>';
       }).join('');
       thread.scrollTop=thread.scrollHeight;
+      if(window.DWTPJ) DWTPJ.remplir(thread, pjUrls);
     }catch(e){ thread.innerHTML='<p class="modif-empty">Impossible de charger les messages.</p>'; }
+  }
+
+  // ===== CAPTURES D'ÉCRAN DANS LES MESSAGES (bucket privé « messages », via le Worker) =====
+  var PJ=null;
+  async function jeton(){ var s=await sb.auth.getSession(); return (s && s.data && s.data.session) ? s.data.session.access_token : null; }
+  async function workerPost(path, body){
+    var tok=await jeton(); if(!tok) throw new Error('Session expirée, reconnectez-vous.');
+    var r=await fetch(DWT_WORKER+path,{ method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+tok }, body:JSON.stringify(body||{}) });
+    var j=await r.json().catch(function(){ return null; });
+    if(!r.ok) throw new Error((j && j.error) || ('HTTP '+r.status));
+    return j && j.data;
+  }
+  function pjUrls(ids){ return workerPost('/msg-media', { ids:ids }); }
+  function pjInit(){
+    if(PJ || !window.DWTPJ || !g('msg-pj-input')) return;
+    PJ=DWTPJ.composer({ bouton:g('msg-pj-btn'), input:g('msg-pj-input'), apercu:g('msg-pj-prev'), zone:g('msg-compose'), saisie:g('msg-input'),
+      onErreur:function(m){ var fb=g('msg-feedback'); if(fb){ fb.style.color='#ff8b8b'; fb.textContent=m; } } });
   }
 
   window.suiviSendMsg = async function(){
     var fb=g('msg-feedback'), inp=g('msg-input'); var txt=inp.value.trim();
     fb.style.color='var(--gl)'; fb.textContent='';
     if(!CLIENT.id){ fb.style.color='#ff8b8b'; fb.textContent='Profil non chargé.'; return; }
-    if(!txt){ fb.style.color='#ff8b8b'; fb.textContent='Écrivez un message.'; return; }
-    var btn=g('msg-btn'); btn.disabled=true;
+    var npj=PJ ? PJ.nombre() : 0;
+    if(!txt && !npj){ fb.style.color='#ff8b8b'; fb.textContent='Écrivez un message ou joignez une capture.'; return; }
+    if(PJ && !PJ.pret()){ fb.style.color='var(--gl)'; fb.textContent='Préparation des images en cours…'; return; }
+    var btn=g('msg-btn'); btn.disabled=true; if(PJ) PJ.occupe(true);
     try{
-      var ins=await sb.from('notifications').insert({ client_id:CLIENT.id, type:'message', titre:'Message client', contenu:txt, direction:'client_to_ceo' });
+      var chemins=[], blobs=PJ ? PJ.blobs() : [];
+      for(var i=0;i<blobs.length;i++){
+        fb.textContent='Envoi de l\'image '+(i+1)+' sur '+blobs.length+'…';
+        var u=await workerPost('/client/msg-upload-url', { mime:blobs[i].type, size:blobs[i].size });
+        await DWTPJ.envoyer(u.upload_url, blobs[i], SUPABASE_ANON);
+        chemins.push(u.path);
+      }
+      var row={ client_id:CLIENT.id, type:'message', titre:'Message client', contenu:txt, direction:'client_to_ceo' };
+      if(chemins.length) row.pieces_jointes=chemins;
+      var ins=await sb.from('notifications').insert(row);
       if(ins.error) throw ins.error;
       notifierDWT();
-      inp.value=''; fb.style.color='var(--gl)'; fb.textContent='Message envoyé ✓';
+      inp.value=''; if(PJ) PJ.vider(); fb.style.color='var(--gl)'; fb.textContent='Message envoyé ✓';
       loadNotifs();
-    }catch(e){ fb.style.color='#ff8b8b'; fb.textContent='Erreur : '+(e&&e.message?e.message:e); }
-    btn.disabled=false;
+    }catch(e){ fb.style.color='#ff8b8b'; fb.textContent='Erreur\u00a0: '+(e&&e.message?e.message:e); }
+    btn.disabled=false; if(PJ) PJ.occupe(false);
   };
 
   async function bootstrap(){
+    pjInit();
     var pass = g('login-pass');
     if (pass) pass.addEventListener('keydown', function(e){ if (e.key === 'Enter') window.dwtLogin(); });
     if (!sb){ var ee = g('login-err'); if (ee) ee.textContent = 'Connexion indisponible (réseau ou bloqueur ?). Rechargez la page.'; return; }

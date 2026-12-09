@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="templates/site-engine.js"></script>
+<script src="pj.js"></script>
 <style>
 :root{
   --v:#7B1FA2; --vd:#4F0F5C; --vdd:#2D0636;
@@ -449,7 +450,10 @@ button{font-family:var(--body);cursor:pointer}
             <button type="button" class="dem-voir" id="msg-pointer" onclick="msgPointer()">Montrer un endroit de son site</button>
             <div class="msg-endroit-choix" id="msg-endroit-choix"></div>
           </div>
-          <div class="composer">
+          <div class="pj-prev" id="msg-pj-prev" aria-live="polite"></div>
+          <div class="composer" id="msg-composer">
+            <button type="button" class="pj-btn" id="msg-pj-btn" aria-label="Joindre une image (3 maximum)" title="Joindre une image (3 maximum)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L8 19"/></svg></button>
+            <input type="file" id="msg-pj-input" accept="image/*" multiple hidden>
             <textarea id="msg-input" rows="2" placeholder="Votre réponse à ce client…" disabled></textarea>
             <button class="btn-primary" id="msg-send" type="button" onclick="sendMessage()" disabled>Envoyer</button>
           </div>
@@ -678,7 +682,7 @@ button{font-family:var(--body);cursor:pointer}
       notifications: [
         { id:'n1', client_id:'demo-1', contenu:'Bonjour, est-ce que vous pourriez publier un post pour la fête des mères ?', direction:'client_to_ceo', lu:true, created_at:'2026-06-23T10:02:00Z' },
         { id:'n2', client_id:'demo-1', contenu:'Bien sûr Lise, je prépare une proposition et je vous la montre demain.', direction:'ceo_to_client', lu:true, created_at:'2026-06-23T10:31:00Z' },
-        { id:'n3', client_id:'demo-1', contenu:'Super, merci ! Vous pourriez aussi mettre en avant les macarons ?', direction:'client_to_ceo', lu:false, created_at:'2026-06-24T08:15:00Z' },
+        { id:'n3', client_id:'demo-1', contenu:'Super, merci ! Vous pourriez aussi mettre en avant les macarons ? Je vous mets 2 captures de ce que je vois.', direction:'client_to_ceo', lu:false, created_at:'2026-06-24T08:15:00Z', pieces_jointes:['demo-1/capture-1.png','demo-1/capture-2.png'] },
         { id:'n4', client_id:'demo-3', contenu:'Est-ce qu\'on peut voir les statistiques du mois quand vous avez un moment ?', direction:'client_to_ceo', lu:true, created_at:'2026-06-22T17:45:00Z' },
         { id:'n5', client_id:'demo-3', contenu:'Oui, je vous prépare un récap clair en début de semaine prochaine.', direction:'ceo_to_client', lu:true, created_at:'2026-06-22T18:10:00Z' }
       ],
@@ -687,6 +691,16 @@ button{font-family:var(--body);cursor:pointer}
         { id:'dv-2', numero:'DWT-2026-002', prospect_nom:'Ahmed', prospect_commerce:'Resto du Coin', prospect_email:'', prospect_tel:'06 98 76 54 32', pack:'Premium', lignes:[{label:'Pack Premium', type:'mensuel', qty:1, prix_unitaire:950},{label:'Création de logo', type:'one-shot', qty:1, prix_unitaire:250}], total_mensuel:950, total_oneshot:250, statut:'brouillon', created_at:'2026-06-24T09:30:00Z', valid_until:'2026-07-24' }
       ]
     };
+  }
+
+  // Fausse capture d'écran pour l'aperçu démo (aucun fichier réel)
+  function demoCapture(i){
+    var c=['#C2185B','#7B1FA2'][i%2];
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="390" height="760" viewBox="0 0 390 760"><rect width="390" height="760" fill="#fff"/><rect width="390" height="64" fill="'+c+'"/>'+
+      '<rect x="20" y="22" width="120" height="20" rx="6" fill="#fff" opacity=".85"/><rect x="20" y="96" width="350" height="220" rx="16" fill="#f3e6ee"/>'+
+      '<rect x="20" y="340" width="260" height="22" rx="6" fill="#222"/><rect x="20" y="376" width="340" height="12" rx="6" fill="#bbb"/><rect x="20" y="398" width="300" height="12" rx="6" fill="#bbb"/>'+
+      '<rect x="20" y="440" width="160" height="44" rx="22" fill="'+c+'"/><text x="195" y="600" font-family="system-ui" font-size="22" fill="#999" text-anchor="middle">Capture démo '+(i+1)+'</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   }
 
   // ===== APPEL API ADMIN (Worker) — abstrait demo/live =====
@@ -716,6 +730,7 @@ button{font-family:var(--body);cursor:pointer}
       if (path === '/admin/update-modification') return { ok:true, data:{ updated:true } }; // la mutation locale est faite par l'appelant
       if (path === '/admin/notifications') return { ok:true, data: DATA.notifications };
       if (path === '/admin/send-message') return { ok:true, data:{ sent:true } }; // l'ajout local est fait par l'appelant
+      if (path === '/msg-media'){ var mm={}; (body.ids||[]).forEach(function(id){ var n=null; DATA.notifications.forEach(function(x){ if(String(x.id)===String(id)) n=x; }); if(n && n.pieces_jointes) mm[id]=n.pieces_jointes.map(function(p,i){ return demoCapture(i); }); }); return { ok:true, data:mm }; }
       if (path === '/create-client'){
         var nid = 'demo-' + (DATA.clients.length + 1);
         var pwd = genPwd();
@@ -1547,7 +1562,7 @@ button{font-family:var(--body);cursor:pointer}
     convs.sort(function(a,b){ var ta=a.last?String(a.last.created_at||''):''; var tb=b.last?String(b.last.created_at||''):''; return tb.localeCompare(ta); });
     if(!convs.length){ box.innerHTML='<p class="empty">Aucun client.</p>'; return; }
     box.innerHTML=convs.map(function(o){
-      var prev=o.last?msgTexte(o.last):'Pas encore de message';
+      var prev=o.last?(msgTexte(o.last)||(o.last.pieces_jointes&&o.last.pieces_jointes.length?'📷 Capture d\u2019écran':'')):'Pas encore de message';
       var dot=o.unread?'<span class="cv-dot"></span>':'';
       return '<div class="conv'+(MSG_ACTIVE===o.c.id?' on':'')+'" onclick="selectConv(\''+esc(o.c.id)+'\')">'+
         '<div class="cv-ava">'+esc(initials(o.c))+'</div>'+
@@ -1575,11 +1590,14 @@ button{font-family:var(--body);cursor:pointer}
         var who=inc ? (c?(c.prenom||'Client'):'Client') : 'DWT';
         var L=msgLieuDe(n);
         var lieu=L ? '<div class="mb-lieu"><b>Endroit</b>'+esc(L.lieu)+(L.page?'<br><button type="button" class="dem-voir" onclick="msgLieuVoir(\''+esc(n.id)+'\')">Voir l\'endroit</button>':'')+'</div>' : '';
-        return '<div class="mb '+(inc?'mb-in':'mb-out')+'"><div class="who">'+esc(who)+'</div>'+lieu+'<p>'+esc(L?L.reste:(n.contenu||''))+'</p><span class="t">'+esc(fmtTime(n.created_at))+'</span></div>';
+        var npj=Array.isArray(n.pieces_jointes) ? n.pieces_jointes.length : 0, corps=L?L.reste:(n.contenu||'');
+        return '<div class="mb '+(inc?'mb-in':'mb-out')+'"><div class="who">'+esc(who)+'</div>'+lieu+(npj&&window.DWTPJ?DWTPJ.grille(n.id, npj):'')+(corps?'<p>'+esc(corps)+'</p>':'')+'<span class="t">'+esc(fmtTime(n.created_at))+'</span></div>';
       }).join('');
       thread.scrollTop=thread.scrollHeight;
+      if(window.DWTPJ) DWTPJ.remplir(thread, pjUrls);
     }
     if(ta) ta.disabled=false; if(btn) btn.disabled=false;
+    pjInit(); var pb=g('msg-pj-btn'); if(pb) pb.disabled=false;
     msgLieuMaj();
   }
 
@@ -1594,7 +1612,7 @@ button{font-family:var(--body);cursor:pointer}
   }
 
   window.selectConv=function(cid){
-    if(MSG_ACTIVE!==cid) MSG_LIEU=null;
+    if(MSG_ACTIVE!==cid){ MSG_LIEU=null; if(PJ) PJ.vider(); } // jamais d'image d'un client envoyée à un autre
     MSG_ACTIVE=cid;
     // marque les messages entrants comme lus (visuel ; persistance reelle a brancher cote Worker)
     DATA.notifications.forEach(function(n){ if(n.client_id===cid && fromClient(n.direction)) n.lu=true; });
@@ -1605,18 +1623,44 @@ button{font-family:var(--body);cursor:pointer}
     renderThread();
   };
 
+  // ===== IMAGES DANS LA MESSAGERIE (bucket privé « messages » : URLs signées par le Worker) =====
+  var PJ=null;
+  function pjInit(){
+    if(PJ || !window.DWTPJ || !g('msg-pj-input')) return;
+    PJ=DWTPJ.composer({ bouton:g('msg-pj-btn'), input:g('msg-pj-input'), apercu:g('msg-pj-prev'), zone:g('msg-composer'), saisie:g('msg-input'),
+      onErreur:function(m){ var fb=g('msg-feedback'); if(fb){ fb.style.color='#ff8b8b'; fb.textContent=m; } } });
+  }
+  async function pjUrls(ids){ var r=await api('/msg-media', { ids:ids }); if(!r.ok) throw new Error(r.error||'images'); return r.data||{}; }
+
   window.sendMessage=async function(){
     var ta=g('msg-input'), fb=g('msg-feedback'), btn=g('msg-send');
     if(!MSG_ACTIVE) return;
-    var txt=ta.value.trim();
-    if(!txt){ if(fb){ fb.style.color='#ff8b8b'; fb.textContent='Écrivez un message.'; } return; }
-    btn.disabled=true;
+    var txt=ta.value.trim(), cible=MSG_ACTIVE, npj=PJ ? PJ.nombre() : 0;
+    if(!txt && !npj){ if(fb){ fb.style.color='#ff8b8b'; fb.textContent='Écrivez un message ou joignez une image.'; } return; }
+    if(PJ && !PJ.pret()){ if(fb){ fb.style.color='var(--gl)'; fb.textContent='Préparation des images en cours…'; } return; }
+    btn.disabled=true; if(PJ) PJ.occupe(true);
+    var chemins=[], locales=[], blobs=PJ ? PJ.blobs() : [];
+    try{
+      for(var i=0;i<blobs.length;i++){
+        if(fb){ fb.style.color='var(--gl)'; fb.textContent='Envoi de l\'image '+(i+1)+' sur '+blobs.length+'…'; }
+        if(MODE==='demo'){ chemins.push('demo/'+i); locales.push(URL.createObjectURL(blobs[i])); continue; }
+        var u=await api('/admin/msg-upload-url', { client_id:cible, mime:blobs[i].type, size:blobs[i].size });
+        if(!u.ok || !u.data) throw new Error(u.error||'URL d\'envoi indisponible');
+        await DWTPJ.envoyer(u.data.upload_url, blobs[i], SUPABASE_ANON);
+        chemins.push(u.data.path); locales.push(URL.createObjectURL(blobs[i]));
+      }
+    }catch(e){ if(fb){ fb.style.color='#ff8b8b'; fb.textContent='Erreur\u00a0: '+((e&&e.message)||e); } btn.disabled=false; if(PJ) PJ.occupe(false); return; }
     if(MSG_LIEU) txt='Endroit : '+MSG_LIEU.lieu+'\nPage : '+MSG_LIEU.page+'\n\n'+txt;
-    var res=await api('/admin/send-message',{ client_id:MSG_ACTIVE, contenu:txt });
+    var corps={ client_id:cible, contenu:txt }; if(chemins.length) corps.pieces_jointes=chemins;
+    var res=await api('/admin/send-message', corps);
+    if(PJ) PJ.occupe(false);
     if(!res.ok){ if(fb){ fb.style.color='#ff8b8b'; fb.textContent='Erreur : '+esc(res.error||''); } btn.disabled=false; return; }
     var now=''; try{ now=new Date().toISOString(); }catch(e){}
-    DATA.notifications.push({ id:'tmp-'+(DATA.notifications.length+1), client_id:MSG_ACTIVE, contenu:txt, direction:'ceo_to_client', lu:true, created_at:now });
-    ta.value=''; btn.disabled=false; MSG_LIEU=null;
+    var tmpId='tmp-'+(DATA.notifications.length+1)+'-'+Date.now();
+    var nouv={ id:tmpId, client_id:cible, contenu:txt, direction:'ceo_to_client', lu:true, created_at:now };
+    if(chemins.length){ nouv.pieces_jointes=chemins; DWTPJ.memoriser(tmpId, locales); }
+    DATA.notifications.push(nouv);
+    ta.value=''; btn.disabled=false; MSG_LIEU=null; if(PJ) PJ.vider();
     renderConvList();
     renderThread();
     if(fb){ fb.style.color='var(--gl)'; fb.textContent=(MODE==='demo'?'Réponse ajoutée (démo)':'Réponse envoyée ✓'); }
