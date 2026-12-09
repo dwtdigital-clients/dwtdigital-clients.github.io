@@ -524,6 +524,9 @@ h2.sec-h{font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.
 .af-field input{background:rgba(255,255,255,.75);border:1.5px solid rgba(79,15,92,.16);border-radius:12px;padding:13px 16px;font-family:var(--body);font-size:.94rem;color:var(--ink-d);outline:none;transition:border-color .2s,background .2s;}
 .af-field input::placeholder{color:#b3a8be;}
 .af-field input:focus{border-color:rgba(123,31,162,.5);background:#fff;}
+.af-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.af-field label .opt{font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mut-d);}
+@media(max-width:520px){.af-row{grid-template-columns:1fr;}}
 .af-consent{display:flex;gap:10px;align-items:flex-start;cursor:pointer;}
 .af-consent input{width:16px;height:16px;margin-top:3px;accent-color:var(--v);cursor:pointer;flex-shrink:0;}
 .af-consent span{font-size:.72rem;color:var(--mut-d);line-height:1.5;}
@@ -887,6 +890,10 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
         <div class="af-field"><label for="af-com">Votre commerce</label><input id="af-com" name="commerce" type="text" placeholder="Boulangerie du Marché" required></div>
         <div class="af-field"><label for="af-ville">Ville</label><input id="af-ville" name="ville" type="text" placeholder="Vincennes" required></div>
         <div class="af-field"><label for="af-email">Votre email</label><input id="af-email" name="email" type="email" placeholder="vous@exemple.fr" required></div>
+        <div class="af-row">
+          <div class="af-field"><label for="af-site">Site web <span class="opt">· facultatif</span></label><input id="af-site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="moncommerce.fr"></div>
+          <div class="af-field"><label for="af-insta">Instagram <span class="opt">· facultatif</span></label><input id="af-insta" name="instagram" type="text" autocomplete="off" placeholder="@moncommerce"></div>
+        </div>
         <label class="af-consent"><input type="checkbox" id="af-rgpd"><span>J'accepte que DWT Digital me contacte au sujet de mon audit. Vos données ne sont jamais revendues.</span></label>
         <button type="submit" class="btn btn-primary af-btn" id="afBtn">Recevoir mon audit de visibilité →</button>
         <p class="af-micro">Sous 24 h · <b>Gratuit</b> · Sans engagement</p>
@@ -1230,11 +1237,12 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
       var com=aForm.querySelector("[name=commerce]").value.trim();
       var ville=aForm.querySelector("[name=ville]").value.trim();
       var email=aForm.querySelector("[name=email]").value.trim();
+      var site=aForm.querySelector("[name=site]").value.trim(), insta=aForm.querySelector("[name=instagram]").value.trim();
       if(!com||!email){aErr.textContent="Indiquez au moins votre commerce et votre email.";aErr.style.display="block";return;}
       if(!document.getElementById("af-rgpd").checked){aErr.textContent="Merci de cocher la case de consentement.";aErr.style.display="block";return;}
       aErr.style.display="none";
       aBtn.disabled=true;aBtn.textContent="Envoi en cours…";
-      fetch(AHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({commerce:com,ville:ville,email:email,source:"site-home-audit"})})
+      fetch(AHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({commerce:com,ville:ville,email:email,site:site,instagram:insta,source:"site-home-audit"})})
         .then(function(r){return r.ok?r:Promise.reject(r.status);})
         .then(function(){
           Array.prototype.forEach.call(aForm.children,function(c){ if(c!==aOk) c.style.display="none"; });
