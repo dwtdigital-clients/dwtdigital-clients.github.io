@@ -918,6 +918,62 @@ button{font-family:var(--body);cursor:pointer}
     renderMessagerie();
     renderDevis();
     dvInitForm();
+    if(MODE==='live') rtDemarrer();
+  }
+
+  // ===== TEMPS RÉEL : messages et demandes des clients sans recharger la page =====
+  // Supabase Realtime (instantané) + relève de secours toutes les 15 s quand la page est visible.
+  var RT={ canal:null, enCours:false, encore:false, sigN:null, sigM:null };
+  var TITRE_DASH=document.title;
+  function ongletActif(){ var p=document.querySelector('.tab-panel.on'); return p ? p.getAttribute('data-panel') : ''; }
+  function rtTitre(){
+    var n=DATA.notifications.filter(function(x){ return fromClient(x.direction) && !x.lu; }).length;
+    document.title=(n?'('+n+') ':'')+TITRE_DASH;
+  }
+  async function rtRafraichir(){
+    if(MODE!=='live') return;
+    if(RT.enCours){ RT.encore=true; return; }
+    RT.enCours=true;
+    try{
+      var rn=await api('/admin/notifications', {});
+      if(rn.ok && Array.isArray(rn.data)){
+        var sigN=rn.data.map(function(n){ return n.id; }).sort().join(',');
+        if(sigN!==RT.sigN){
+          var lus={}; DATA.notifications.forEach(function(n){ if(n.lu) lus[n.id]=1; });
+          var avant=msgsFor(MSG_ACTIVE).map(function(n){ return n.id; }).join(',');
+          var regarde = ongletActif()==='messagerie' && !document.hidden;
+          rn.data.forEach(function(n){ if(lus[n.id] || (regarde && n.client_id===MSG_ACTIVE)) n.lu=true; });
+          DATA.notifications=rn.data; RT.sigN=sigN;
+          recomputeCounts(); renderKpis(DATA.clients);
+          var grid=g('clients-grid'); if(grid && DATA.clients.length) grid.innerHTML=DATA.clients.map(clientCard).join('');
+          renderConvList();
+          if(msgsFor(MSG_ACTIVE).map(function(n){ return n.id; }).join(',')!==avant) renderThread();
+          rtTitre();
+        }
+      }
+      var rm=await api('/admin/modifications', {});
+      if(rm.ok && Array.isArray(rm.data)){
+        var sigM=rm.data.map(function(m){ return m.id; }).sort().join(',');
+        if(sigM!==RT.sigM){ RT.sigM=sigM; DATA.modifications=rm.data; recomputeCounts(); renderKpis(DATA.clients); renderDemandes(); }
+      }
+    }catch(e){}
+    RT.enCours=false;
+    if(RT.encore){ RT.encore=false; rtRafraichir(); }
+  }
+  function rtDemarrer(){
+    if(RT.canal) return;
+    RT.sigN=DATA.notifications.map(function(n){ return n.id; }).sort().join(',');
+    RT.sigM=DATA.modifications.map(function(m){ return m.id; }).sort().join(',');
+    RT.canal=true;
+    try{
+      if(sb) RT.canal=sb.channel('dwt-admin-direct')
+        .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications' }, function(){ rtRafraichir(); })
+        .on('postgres_changes', { event:'INSERT', schema:'public', table:'modifications' }, function(){ rtRafraichir(); })
+        .subscribe();
+    }catch(e){}
+    setInterval(function(){ if(!document.hidden) rtRafraichir(); }, 15000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) rtRafraichir(); });
+    rtTitre();
   }
 
   // ===== ONGLET CLIENTS =====
@@ -1621,6 +1677,7 @@ button{font-family:var(--body);cursor:pointer}
     var grid=g('clients-grid'); if(grid && DATA.clients.length){ grid.innerHTML=DATA.clients.map(clientCard).join(''); }
     renderConvList();
     renderThread();
+    if(typeof rtTitre==='function') rtTitre();
   };
 
   // ===== IMAGES DANS LA MESSAGERIE (bucket privé « messages » : URLs signées par le Worker) =====

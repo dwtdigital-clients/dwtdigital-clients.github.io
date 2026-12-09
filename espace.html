@@ -270,7 +270,7 @@ button{font-family:var(--body);cursor:pointer}
     <a class="snav-item" data-tab="site" onclick="switchTab('site',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Mon site</span></a>
     <a class="snav-item" data-tab="identity" onclick="switchTab('identity',this)"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 5 5.6.8-4 4 1 5.6L12 20l-5 2.4 1-5.6-4-4 5.6-.8z"/></svg><span>Identité</span></a>
     <a class="snav-item" data-tab="connect" onclick="switchTab('connect',this)"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 8.5l3 8M16.5 8.5l-3 8"/></svg><span>Réseaux</span></a>
-    <a class="snav-item" data-tab="suivi" onclick="switchTab('suivi',this)"><svg viewBox="0 0 24 24"><path d="M3 18l5-6 4 3 5-7 4 5"/><path d="M3 21h18"/></svg><span>Suivi</span></a>
+    <a class="snav-item" data-tab="suivi" onclick="switchTab('suivi',this)"><svg viewBox="0 0 24 24"><path d="M3 18l5-6 4 3 5-7 4 5"/><path d="M3 21h18"/></svg><span>Suivi</span><span class="snav-badge" id="nav-suivi-n" style="display:none"></span></a>
     <button class="snav-logout" type="button" onclick="dwtLogout()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Déconnexion</span></button>
   </aside>
 
@@ -431,6 +431,7 @@ button{font-family:var(--body);cursor:pointer}
     var panels = document.querySelectorAll('.tab-panel');
     for (var j=0;j<panels.length;j++){ panels[j].classList.toggle('on', panels[j].getAttribute('data-panel')===id); }
     if(id==='posts' && typeof loadPubsClient==='function'){ loadPubsClient(); } // recharge les publications à l'ouverture
+    if(id==='suivi' && typeof window.rtLu==='function') window.rtLu();
   };
 
   window.dwtLogin = async function(){
@@ -498,6 +499,7 @@ button{font-family:var(--body);cursor:pointer}
     loadModifs();
     loadNotifs();
     loadPubsClient();
+    rtDemarrer();
   }
 
   // ===== ONGLET IDENTITÉ (palette) =====
@@ -1173,6 +1175,35 @@ button{font-family:var(--body);cursor:pointer}
   };
   window.lieuFermer=function(){ var b=g('lv'); if(b){ b.classList.remove('on'); var fr=g('lv-frame'); if(fr){ fr.onload=null; fr.src='about:blank'; } } };
 
+  // ===== TEMPS RÉEL : les messages de DWT arrivent sans recharger la page =====
+  // Supabase Realtime (instantané, la base ne transmet que les lignes de CE client) + relève de secours toutes les 15 s.
+  var NOTIF_SIG=null, RT_CANAL=null, RT_NON_LUS=0, TITRE=document.title;
+  function rtBadge(){
+    var b=g('nav-suivi-n'); if(b){ b.textContent=RT_NON_LUS; b.style.display=RT_NON_LUS?'':'none'; }
+    document.title=(RT_NON_LUS?'('+RT_NON_LUS+') ':'')+TITRE;
+  }
+  function suiviVisible(){ var p=document.querySelector('.tab-panel[data-panel="suivi"]'); return !!(p && p.classList.contains('on')) && !document.hidden; }
+  window.rtLu=function(){ RT_NON_LUS=0; rtBadge(); };
+  function rtNouveaux(arr){
+    if(!arr.length) return;
+    if(!suiviVisible()){ RT_NON_LUS+=arr.filter(function(n){ return n.type==='message'; }).length; rtBadge(); }
+    // une publication proposée ou une demande mise à jour : on rafraîchit aussi ces onglets
+    if(arr.some(function(n){ return n.type!=='message'; })){
+      try{ if(typeof loadPubsClient==='function') loadPubsClient(); }catch(e){}
+      try{ if(typeof loadModifs==='function') loadModifs(); }catch(e){}
+    }
+  }
+  function rtDemarrer(){
+    if(RT_CANAL || !sb || !CLIENT.id) return;
+    try{
+      RT_CANAL=sb.channel('notifs-'+CLIENT.id)
+        .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications', filter:'client_id=eq.'+CLIENT.id }, function(){ loadNotifs(); })
+        .subscribe();
+    }catch(e){ RT_CANAL=true; }
+    setInterval(function(){ if(!document.hidden) loadNotifs(); }, 15000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ loadNotifs(); if(suiviVisible()) window.rtLu(); } });
+  }
+
   // ===== ONGLET SUIVI (messages avec DWT) =====
   function msgFromClient(dir){ return String(dir||'').toLowerCase().indexOf('client')===0; }
 
@@ -1184,6 +1215,13 @@ button{font-family:var(--body);cursor:pointer}
       if(r.error) throw r.error;
       var rows=(r.data||[]).slice();
       rows.sort(function(a,b){ return String(a.created_at||a.created||a.id||'').localeCompare(String(b.created_at||b.created||b.id||'')); });
+      // Rien de nouveau : on ne retouche pas le fil (pas de clignotement des images)
+      var sig=rows.map(function(n){ return String(n.id)+(Array.isArray(n.pieces_jointes)?n.pieces_jointes.length:''); }).join(',');
+      if(sig===NOTIF_SIG) return;
+      var premier=(NOTIF_SIG===null), connus={};
+      MSGS.forEach(function(n){ connus[n.id]=1; });
+      NOTIF_SIG=sig;
+      if(!premier) rtNouveaux(rows.filter(function(n){ return !connus[n.id] && !msgFromClient(n.direction); }));
       if(!rows.length){ thread.innerHTML='<p class="modif-empty">Aucun message pour l\'instant.</p>'; return; }
       MSGS=rows;
       thread.innerHTML = rows.map(function(n){
