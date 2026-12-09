@@ -747,6 +747,7 @@ button{font-family:var(--body);cursor:pointer}
       if (path === '/admin/regenerate-audit'){ for(var ai=0; ai<0; ai++){} return { ok:true, data:{ audit:'(démo) audit régénéré ✅' } }; }
       if (path === '/admin/delete-contact') return { ok:true, data:{ deleted:true } };
       if (path === '/admin/send-audit') return { ok:true, data:{ sent:true } };
+      if (path === '/admin/rapport-test'){ return { ok:true, data:{ to:'contact@dwtdigital.fr (démo)', cur:{ visiteurs:0 } } }; }
       if (path === '/admin/reset-client-password'){ var rc=clientById(body.client_id)||{}; return { ok:true, data:{ email:rc.email||'client@demo.fr', temp_password:genPwd() } }; }
       if (path === '/admin/publications') return { ok:true, data: (DEMO_PUBS || (DEMO_PUBS = [
         { id:'p1', client_id:(DATA.clients[0]&&DATA.clients[0].id)||'demo-1', reseau:'instagram', legende:'Nouvelle carte de printemps 🌸 Venez découvrir nos desserts de saison, faits maison chaque matin.', image_url:'', date_proposee:'2026-07-12', statut:'a_valider', reponse_client:null, commentaire_client:null, date_client:null, created_at:'2026-07-07T09:00:00Z' },
@@ -1040,9 +1041,18 @@ button{font-family:var(--body);cursor:pointer}
       '<div class="cc-meta">'+meta+'</div>'+
       '<div class="cc-foot">'+pal+pendHtml+'</div>'+
       '<div class="cc-site" data-site="'+esc(c.id)+'" onclick="event.stopPropagation()"></div>'+
-      '<div style="margin-top:10px;display:flex;justify-content:flex-end"><button type="button" onclick="event.stopPropagation();resetClientAccess(\''+esc(c.id)+'\')" title="Régénérer le mot de passe d\'accès du client" style="font-size:.74rem;font-weight:600;color:#d49bff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">🔑 Réinitialiser l\'accès</button></div>'+
+      '<div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px"><button type="button" onclick="event.stopPropagation();rapportTest(\''+esc(c.id)+'\',this)" title="M\'envoyer (à DWT, pas au client) le rapport hebdo des 7 derniers jours" style="font-size:.74rem;font-weight:600;color:#9fe36a;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">📊 Rapport test</button><button type="button" onclick="event.stopPropagation();resetClientAccess(\''+esc(c.id)+'\')" title="Régénérer le mot de passe d\'accès du client" style="font-size:.74rem;font-weight:600;color:#d49bff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">🔑 Réinitialiser l\'accès</button></div>'+
       '</div>';
   }
+  window.rapportTest = async function(id, btn){
+    var c = clientById(id), t = btn ? btn.textContent : '';
+    if(btn){ btn.disabled = true; btn.textContent = 'Envoi…'; }
+    var r = await api('/admin/rapport-test', { client_id:id, envoyer:true });
+    if(btn){ btn.disabled = false; btn.textContent = t; }
+    if(!r.ok){ alert('Rapport non envoyé : '+(r.error||'erreur')); return; }
+    var d = r.data || {};
+    alert('Rapport test de '+((c&&c.commerce)||'ce client')+' envoyé à '+(d.to||'DWT')+' (7 derniers jours : '+((d.cur&&d.cur.visiteurs)||0)+' visiteurs). Le client ne reçoit rien.');
+  };
   window.resetClientAccess = async function(id){
     var c = clientById(id);
     if(!confirm('Générer un NOUVEAU mot de passe d\'accès pour '+((c&&c.commerce)||'ce client')+' ?\nL\'ancien ne fonctionnera plus.')) return;
