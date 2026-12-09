@@ -244,6 +244,10 @@ button{font-family:var(--body);cursor:pointer}
 .pcal-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
 .pcal-dot{width:9px;height:9px;border-radius:50%}
 .pcal-dot.ring{background:transparent!important;border:2px solid currentColor}
+.pcal-ico{display:inline-flex;width:18px;height:18px;flex:none;border-radius:5px}
+.pcal-ico svg{width:100%;height:100%;display:block}
+.pcal-ico.val{opacity:.4;outline:1.5px dashed rgba(255,210,122,.9);outline-offset:1px}
+.pcal-day .pcal-ico{width:16px;height:16px}
 .pcal-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:.8rem;color:var(--mut)}
 .pcal-legend span{display:inline-flex;align-items:center;gap:5px}
 .pcal-list{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
@@ -1092,6 +1096,14 @@ button{font-family:var(--body);cursor:pointer}
   // ===== CALENDRIER DES PUBLICATIONS (vue mois) + aperçu accueil =====
   var PCAL_MOIS=null, PCAL_SEL=null;
   var PCAL_COUL={ instagram:'#e1306c', facebook:'#1877f2', tiktok:'#25f4ee', linkedin:'#0a66c2' };
+
+  var PCAL_SVG={
+    instagram:'<svg viewBox="0 0 24 24"><defs><linearGradient id="pcal-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".62" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#pcal-ig)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg>',
+    facebook:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.5 24v-8.6h2.8l.4-3.3h-3.2V10c0-.95.27-1.6 1.63-1.6h1.7V5.46c-.3-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25v2.5H7.45v3.3h2.77V24z" fill="#fff"/></svg>',
+    tiktok:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#000"/><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="rgba(255,255,255,.35)"/><g transform="translate(3.6 3.4) scale(.7)"><path transform="translate(-.9 -.7)" fill="#25f4ee" d="M16.6 5.8a3.9 3.9 0 0 1-.9-2.3h-2.8v11.3a2.4 2.4 0 1 1-1.7-2.3V9.6a5.2 5.2 0 1 0 4.5 5.2V9a6.6 6.6 0 0 0 3.8 1.2V7.4a3.9 3.9 0 0 1-2.9-1.6z"/><path transform="translate(.9 .7)" fill="#fe2c55" d="M16.6 5.8a3.9 3.9 0 0 1-.9-2.3h-2.8v11.3a2.4 2.4 0 1 1-1.7-2.3V9.6a5.2 5.2 0 1 0 4.5 5.2V9a6.6 6.6 0 0 0 3.8 1.2V7.4a3.9 3.9 0 0 1-2.9-1.6z"/><path fill="#fff" d="M16.6 5.8a3.9 3.9 0 0 1-.9-2.3h-2.8v11.3a2.4 2.4 0 1 1-1.7-2.3V9.6a5.2 5.2 0 1 0 4.5 5.2V9a6.6 6.6 0 0 0 3.8 1.2V7.4a3.9 3.9 0 0 1-2.9-1.6z"/></g></svg>',
+    linkedin:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.5h-2.6V19h2.6zM5.8 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19.5 13.7c0-2.6-1.4-4.4-3.8-4.4-1.2 0-2 .6-2.4 1.3V9.5h-2.5V19h2.6v-4.9c0-1.3.5-2.3 1.7-2.3s1.6 1 1.6 2.4V19h2.8z"/></svg>'
+  };
+  function pcalLogo(r, val){ return '<span class="pcal-ico'+(val?' val':'')+'" title="'+esc(pubReseauLabel(r))+(val?' · à valider':'')+'">'+(PCAL_SVG[r]||PCAL_SVG.instagram)+'</span>'; }
   function pcalJour(d){ var x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
   function pcalItems(){
     return (PUBS_CLIENT||[]).map(function(c,i){
@@ -1106,7 +1118,7 @@ button{font-family:var(--body);cursor:pointer}
   function pcalFormat(f){ return f==='story'?'Story':(f==='reel'?'Réel':(f==='carrousel'?'Carrousel':'Post')); }
   function pcalStatut(st){ return st==='prog'?'<span class="pcal-st prog">Programmée</span>':(st==='pub'?'<span class="pcal-st pub">Publiée</span>':'<span class="pcal-st val">À valider</span>'); }
   function pcalLigne(it){
-    return '<div class="pcal-item" onclick="pcalVoir('+it.i+')"><span class="pcal-dot" style="background:'+(PCAL_COUL[it.reseau]||'#d49bff')+'"></span>'+
+    return '<div class="pcal-item" onclick="pcalVoir('+it.i+')">'+pcalLogo(it.reseau)+''+
       '<span><b>'+esc(pubReseauLabel(it.reseau))+'</b> · '+esc(pcalFormat(it.c.format))+(it.heure?' · '+esc(it.heure):'')+'</span>'+pcalStatut(it.st)+'</div>';
   }
   function pcalHtml(){
@@ -1125,13 +1137,13 @@ button{font-family:var(--body);cursor:pointer}
     for(var k=0;k<nbSem*7;k++){
       var dt=new Date(d0.getFullYear(), d0.getMonth(), d0.getDate()+k), key=pcalJour(dt), its=parJour[key]||[];
       var cls='pcal-day'+(dt.getMonth()!==m?' out':'')+(key===auj?' today':'')+(its.length?' has':'')+(key===PCAL_SEL?' sel':'');
-      var dots=its.map(function(x){ var col=PCAL_COUL[x.reseau]||'#d49bff'; return '<span class="pcal-dot'+(x.st==='val'?' ring':'')+'" style="background:'+col+';color:'+col+'" title="'+esc(pubReseauLabel(x.reseau))+'"></span>'; }).join('');
+      var dots=its.map(function(x){ return pcalLogo(x.reseau, x.st==='val'); }).join('');
       cells+='<div class="'+cls+'"'+(its.length?' onclick="pcalJourClic(\''+key+'\')"':'')+'><span>'+dt.getDate()+'</span><div class="pcal-dots">'+dots+'</div></div>';
     }
     var titre=PCAL_MOIS.toLocaleDateString('fr-FR',{ month:'long', year:'numeric' });
     var reseaux={ instagram:1, facebook:1, tiktok:1 }; items.forEach(function(x){ reseaux[x.reseau]=1; });
-    var legende='<b style="color:var(--ink);font-weight:600;width:100%">Légende</b>'+Object.keys(reseaux).map(function(r){ return '<span><i class="pcal-dot" style="background:'+(PCAL_COUL[r]||'#d49bff')+'"></i>'+esc(pubReseauLabel(r))+'</span>'; }).join('')+
-      '<span><i class="pcal-dot" style="background:var(--mut)"></i>Programmée</span><span><i class="pcal-dot ring" style="color:var(--mut)"></i>À valider</span>';
+    var legende='<b style="color:var(--ink);font-weight:600;width:100%">Légende</b>'+Object.keys(reseaux).map(function(r){ return '<span>'+pcalLogo(r)+esc(pubReseauLabel(r))+'</span>'; }).join('')+
+      '<span style="width:100%;height:0"></span><span style="white-space:nowrap">'+pcalLogo('instagram')+'Logo net = programmée</span><span style="white-space:nowrap">'+pcalLogo('instagram',true)+'Logo pâle = à valider</span>';
     var liste='';
     if(PCAL_SEL && parJour[PCAL_SEL]){
       var dsel=new Date(PCAL_SEL+'T12:00:00').toLocaleDateString('fr-FR',{ weekday:'long', day:'numeric', month:'long' });
@@ -1151,7 +1163,7 @@ button{font-family:var(--body);cursor:pointer}
     if(!proch.length){ body.innerHTML='<p>Aucune publication prévue pour le moment.</p>'; return; }
     body.innerHTML=proch.map(function(x){
       var d=new Date(x.jour+'T12:00:00').toLocaleDateString('fr-FR',{ weekday:'short', day:'numeric', month:'short' });
-      return '<div class="home-pub"><span class="pcal-dot" style="background:'+(PCAL_COUL[x.reseau]||'#d49bff')+'"></span><span><b>'+esc(d)+'</b>'+(x.heure?' · '+esc(x.heure):'')+' · '+esc(pubReseauLabel(x.reseau))+'</span>'+pcalStatut(x.st)+'</div>';
+      return '<div class="home-pub">'+pcalLogo(x.reseau)+'<span><b>'+esc(d)+'</b>'+(x.heure?' · '+esc(x.heure):'')+' · '+esc(pubReseauLabel(x.reseau))+'</span>'+pcalStatut(x.st)+'</div>';
     }).join('')+'<button type="button" class="btn-sec btn-sm" style="margin-top:10px" onclick="switchTab(\'posts\',document.querySelector(\'[data-tab=posts]\'))">Voir le calendrier</button>';
   }
   window.pubClientRespond = async function(id, i, reponse){
