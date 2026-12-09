@@ -96,8 +96,9 @@
   <!-- ===== APP ===== -->
   <section id="app" class="hide">
     <header>
-      <div class="brand"><div class="logo">D</div><div><h1>Statistiques du site</h1><div class="sub" id="periodLabel">30 derniers jours</div></div></div>
+      <div class="brand"><div class="logo">D</div><div><h1 id="siteTitle">Statistiques du site</h1><div class="sub" id="periodLabel">30 derniers jours</div></div></div>
       <div style="display:flex;align-items:center;gap:10px">
+        <select id="siteSel" class="seg glass" aria-label="Site" style="color:var(--ink,#fff);font:inherit;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)"><option value="dwtdigital.fr">dwtdigital.fr</option></select>
         <div class="seg glass" role="tablist">
           <button data-d="7">7 j</button>
           <button data-d="30" class="on">30 j</button>
@@ -143,8 +144,9 @@
   var SUPABASE_URL = 'https://hamhhnulwmqpixazffoc.supabase.co';
   var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhbWhobnVsd21xcGl4YXpmZm9jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwNzEzOTgsImV4cCI6MjA5NTY0NzM5OH0.bJfSJccRR6TXg-uDjf9Jo_vc9pdWX6NGWQwSCESkpHY';
   var WORKER_BASE = 'https://dwt-admin.darellwilliampro1.workers.dev';
-  var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ storageKey:'dwt-admin-auth' } }); // même session que le dashboard CEO
   var days = 30;
+  var site = 'dwtdigital.fr';
 
   var $ = function(id){ return document.getElementById(id); };
   function show(el){ el.classList.remove('hide'); }
@@ -164,7 +166,7 @@
     if(!t){ showLogin(''); return; }
     var r;
     try{
-      r = await fetch(WORKER_BASE + '/admin/stats?days=' + days, {
+      r = await fetch(WORKER_BASE + '/admin/stats?days=' + days + '&site=' + encodeURIComponent(site), {
         method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + t }, body:'{}'
       });
     }catch(e){ showApp(); erreur('Impossible de joindre le serveur des statistiques. Vérifie ta connexion puis recharge la page.'); return; }
@@ -182,6 +184,10 @@
     $('kConv').textContent= fmt(d.conversions);
     $('kTot').textContent = fmt(d.total);
     $('periodLabel').textContent = d.days + ' derniers jours';
+    $('siteTitle').textContent = 'Statistiques · ' + site;
+    var sel = $('siteSel'), known = {}; known[site] = 1; known['dwtdigital.fr'] = 1;
+    (d.sites || []).forEach(function(x){ known[x.k] = 1; });
+    sel.innerHTML = Object.keys(known).sort().map(function(k){ var kk = String(k).replace(/[<>&"]/g,''); return '<option value="'+kk+'"'+(kk===site?' selected':'')+'>'+kk+'</option>'; }).join('');
 
     // chart par jour (remplit tous les jours de la période, même à 0)
     var series = [];
@@ -200,7 +206,7 @@
 
     rows('sources', d.topSources, 'Aucune source pour l\'instant.');
     rows('pages', d.topPages, 'Aucune page vue pour l\'instant.');
-    chips('events', d.events, 'Aucune conversion encore. Un envoi de formulaire ou un clic « Audit » apparaîtra ici.');
+    chips('events', d.events, 'Aucune conversion encore. Une commande, un appel, un clic « Commander » ou « Audit » apparaîtra ici.', EVT);
     chips('devices', d.devices, 'Pas de données appareil.');
   }
 
@@ -216,16 +222,20 @@
     }).join('');
   }
 
-  function chips(id, obj, empty){
+  var EVT = { form_submit:'Formulaire envoyé', audit_click:'Clic « Audit »', commande:'Commande envoyée', appel:'Clic Appeler', email:'Clic Email', reseau:'Clic réseau social', itineraire:'Clic Itinéraire', cta_clic:'Clic Commander / Réserver' };
+  function chips(id, obj, empty, labels){
     var el = $(id);
     var keys = obj ? Object.keys(obj) : [];
     if(!keys.length){ el.innerHTML = '<div class="muted">'+empty+'</div>'; return; }
     keys.sort(function(a,b){ return obj[b]-obj[a]; });
     el.innerHTML = keys.map(function(k){
-      var kk = String(k).replace(/[<>&]/g,'');
+      var kk = String((labels && labels[k]) || k).replace(/[<>&]/g,'');
       return '<div class="chip">'+kk+' <b>'+fmt(obj[k])+'</b></div>';
     }).join('');
   }
+
+  // site
+  $('siteSel').addEventListener('change', function(){ site = this.value || 'dwtdigital.fr'; load(); });
 
   // période
   Array.prototype.forEach.call(document.querySelectorAll('.seg [data-d]'), function(b){

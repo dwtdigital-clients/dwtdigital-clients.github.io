@@ -4,6 +4,13 @@
 (function () {
   "use strict";
   var ENDPOINT = "https://dwt-admin.darellwilliampro1.workers.dev/track";
+  // Sites clients : <script src="https://dwtdigital.fr/tracker.js" data-mode="exempt" defer></script>
+  // Mode « exempt » = mesure d'audience exemptée de consentement (CNIL) : aucun cookie, aucun stockage
+  // sur l'appareil, IP jamais conservée (hash du jour côté serveur), statistiques anonymes pour CE site uniquement.
+  var SCRIPT = document.currentScript;
+  var EXEMPT = !!(SCRIPT && SCRIPT.getAttribute("data-mode") === "exempt");
+  // Les aperçus privés hébergés sur dwtdigital.fr (/apercu-…) ne sont jamais comptés.
+  if (/^\/apercu-/.test(location.pathname || "")) return;
 
   function source() {
     try {
@@ -38,6 +45,7 @@
   // Respecte le bandeau de consentement : on ne mesure QUE si le visiteur a cliqué « Tout accepter ».
   // Refus ("essential") ou choix non fait (null) => aucune mesure.
   function consentOK() {
+    if (EXEMPT) return true;
     try {
       var c = (typeof window !== "undefined" && window.dwtConsent) ? window.dwtConsent : (localStorage.getItem("dwt-consent") || "");
       return c === "all";
@@ -49,6 +57,7 @@
     try {
       var payload = JSON.stringify({
         event: event || "pageview",
+        site: (location.hostname || "").replace(/^www\./, ""),
         page: location.pathname || "/",
         referrer: (document.referrer || "").slice(0, 300),
         source: source(),
@@ -63,11 +72,14 @@
 
   // Retrait / gestion du consentement (droit RGPD) : efface le choix et réaffiche la bannière.
   // Appelable depuis un lien « Gérer mes cookies ». Dispo sur toutes les pages (tracker.js global).
-  window.dwtManageCookies = function () {
+  if (!EXEMPT) window.dwtManageCookies = function () {
     try { localStorage.removeItem("dwt-consent"); } catch (e) {}
     try { window.dwtConsent = null; } catch (e) {}
     location.reload();
   };
+
+  // API pour les pages : window.dwtTrack("commande") après un envoi réussi.
+  window.dwtTrack = function (ev) { send(String(ev || "").slice(0, 40) || "pageview"); };
 
   // 1) vue de page — une seule fois par page, et seulement avec le consentement
   var pageComptee = false;
@@ -87,10 +99,27 @@
   // 2) evenements cles — delegation, sans toucher aux handlers existants
   document.addEventListener("submit", function (e) {
     var f = e.target;
-    if (f && (f.id === "contactForm" || (f.querySelector && f.querySelector("#consentement, [name='consentement']")))) send("form_submit");
+    if (!f) return;
+    // Sites clients : un formulaire qui confirme lui-même son succès appelle window.dwtTrack("commande")
+    // (data-dwt-succes sur le <form>) → on ne compte pas la simple tentative.
+    if (EXEMPT) { if (!f.hasAttribute("data-dwt-succes")) send("form_submit"); return; }
+    if (f.id === "contactForm" || (f.querySelector && f.querySelector("#consentement, [name='consentement']"))) send("form_submit");
   }, true);
 
-  document.addEventListener("click", function (e) {
+  // Sites clients : les gestes qui comptent pour un commerçant (appel, email, réseaux, bouton « Commander »…)
+  if (EXEMPT) document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a, button") : null;
+    if (!a) return;
+    var href = (a.getAttribute("href") || "").toLowerCase();
+    var txt = (a.textContent || "").toLowerCase();
+    if (href.indexOf("tel:") === 0) return send("appel");
+    if (href.indexOf("mailto:") === 0) return send("email");
+    if (/instagram\.com|facebook\.com|tiktok\.com|linkedin\.com|youtube\.com|pinterest\./.test(href)) return send("reseau");
+    if (/maps\.app|google\.[a-z.]+\/maps|waze\.com/.test(href)) return send("itineraire");
+    if (a.tagName === "A" && /commander|r[ée]server|devis|prendre rendez-vous/.test(txt + " " + href)) return send("cta_clic");
+  }, true);
+
+  if (!EXEMPT) document.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest("a, button") : null;
     if (!el) return;
     var t = ((el.textContent || "") + " " + (el.getAttribute("href") || "") + " " + (el.getAttribute("data-dwt") || "")).toLowerCase();
