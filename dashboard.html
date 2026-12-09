@@ -533,12 +533,12 @@ button{font-family:var(--body);cursor:pointer}
 
     <!-- ONGLET PUBLICATIONS -->
     <section class="tab-panel" data-panel="publications">
-      <div class="sec-head"><h2>Publications</h2><p class="card-sub">Crée les posts, le client les valide et cale les dates dans son espace. Une fois validé, tu publies via Meta Business Suite.</p></div>
+      <div class="sec-head"><h2>Publications</h2><p class="card-sub">Crée les posts, le client les valide et cale les dates dans son espace. Une fois validé, tu publies via Meta Business Suite (ou la Suite d’outils TikTok).</p></div>
       <div class="card" style="margin-bottom:18px">
         <h3>Nouvelle publication</h3>
         <div class="nc-row">
           <div class="field"><label for="pub-client">Client *</label><select id="pub-client" onchange="pubRenderPreview()"><option value="">— choisir un client —</option></select></div>
-          <div class="field"><label for="pub-reseau">Réseau</label><select id="pub-reseau" onchange="pubRenderPreview()"><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="linkedin">LinkedIn</option></select></div>
+          <div class="field"><label for="pub-reseau">Réseau</label><select id="pub-reseau" onchange="pubRenderPreview()"><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="linkedin">LinkedIn</option><option value="tiktok">TikTok</option></select></div>
         </div>
         <div class="nc-row">
           <div class="field"><label for="pub-date">Date proposée</label><input id="pub-date" type="date" onchange="pubRenderPreview()"></div>
@@ -1220,7 +1220,7 @@ button{font-family:var(--body);cursor:pointer}
   };
 
   function slugify(s){
-    return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+    return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,62);
   }
   function validSlug(s){ return /^[a-z0-9](?:[a-z0-9-]{0,60}[a-z0-9])?$/.test(s); }
@@ -1744,7 +1744,7 @@ button{font-family:var(--body);cursor:pointer}
   var NC_SLUG_TOUCHED = false;
   function ncVal(id){ var e=g(id); return e ? e.value.trim() : ''; }
   function genPwd(){ var ch='abcdefghijkmnpqrstuvwxyz23456789', s=''; for(var i=0;i<10;i++){ s+=ch.charAt(Math.floor(Math.random()*ch.length)); } return s; }
-  function ncSlugify(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  function ncSlugify(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
 
   window.ncSlugEdit = function(){ NC_SLUG_TOUCHED = true; ncPreview(); };
   window.ncCommerce = function(){
@@ -2002,13 +2002,13 @@ button{font-family:var(--body);cursor:pointer}
     var panel=document.querySelector('.tab-panel[data-panel="publications"]');
     if(panel && panel.classList.contains('on')){ PUB_POLL=setTimeout(function(){ loadPublications(); }, 10000); }
   }
-  function pubReseauLabel(r){ return r==='facebook'?'Facebook':(r==='linkedin'?'LinkedIn':'Instagram'); }
+  function pubReseauLabel(r){ return r==='facebook'?'Facebook':(r==='linkedin'?'LinkedIn':(r==='tiktok'?'TikTok':'Instagram')); }
   function pubInitiale(nom){ nom=(nom||'').trim(); return nom ? nom.charAt(0).toUpperCase() : '•'; }
   // Médias d'une publication : image seule, carrousel (glisser) ou vidéo verticale (Story / Réel).
   function pubMediaHtml(o){
     var ms = (o.medias && o.medias.length) ? o.medias : (o.imageUrl ? [{ type:'image', url:o.imageUrl }] : []);
     if(!ms.length) return '<div style="width:100%;padding-bottom:75%;background:#eceef1;position:relative"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa0a6;font-size:13px">Visuel à venir</span></div>';
-    var vertical = o.format==='story' || o.format==='reel' || ms.some(function(m){ return m.type==='video'; });
+    var vertical = o.format==='story' || o.format==='reel' || o.format==='tiktok' || ms.some(function(m){ return m.type==='video'; });
     var ratio = vertical ? '177.78%' : '100%';
     var slides = ms.map(function(m){
       var inner = m.type==='video'
@@ -2022,8 +2022,28 @@ button{font-family:var(--body);cursor:pointer}
     return '<div style="position:relative">'+badge+chip+'<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none">'+slides+'</div></div>';
   }
   // Aperçu « façon post » (mockup) — partagé dashboard + espace client.
+  // Mockup « façon TikTok » : vidéo plein écran 9:16, icônes à droite, @compte + légende en bas.
+  function tiktokMockup(o){
+    var handle=(o.commerce||'moncommerce').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'moncommerce';
+    var ico=function(p,l){ return '<div style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)"><svg width="30" height="30" viewBox="0 0 24 24" style="fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))">'+p+'</svg>'+l+'</div>'; };
+    var heart=ico('<path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.1 2 5 4.4 2.6 7.5 2.6c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1C19.6 2.6 22 5 22 8.1c0 3.8-3.4 6.9-8.6 11.6L12 21z"/>','J’aime');
+    var com=ico('<path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l4-1.9c1.1.3 2.3.5 3.6.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/>','Commenter');
+    var fav=ico('<path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/>','Favoris');
+    var share=ico('<path d="M14 4l8 7.5-8 7.5v-4.5c-5.5 0-9 1.6-12 5.5 1.1-5.6 4.4-10.5 12-11.5V4z"/>','Partager');
+    var media=pubMediaHtml(Object.assign({}, o, { format:'tiktok' }));
+    var legende=o.legende?'<div style="font-size:12.5px;line-height:1.4;color:#fff;white-space:pre-wrap;word-break:break-word;max-height:7.2em;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.7)">'+esc(o.legende)+'</div>':'';
+    var dateline=o.date?'<div style="padding:9px 14px;font-size:11px;color:#8e8e8e;background:#fff">Publication prévue : '+esc(fmtDateFR(o.date))+'</div>':'';
+    return '<div style="max-width:300px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.30);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;background:#000">'+
+      '<div style="position:relative">'+media+
+        '<div style="position:absolute;top:10px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:700;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)">Pour toi</div>'+
+        '<div style="position:absolute;right:8px;bottom:112px;display:flex;flex-direction:column;gap:14px;pointer-events:none">'+heart+com+fav+share+'</div>'+
+        '<div style="position:absolute;left:12px;right:62px;bottom:52px;pointer-events:none"><div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:4px;text-shadow:0 1px 3px rgba(0,0,0,.7)">@'+esc(handle)+'</div>'+legende+'</div>'+
+      '</div>'+dateline+
+    '</div>';
+  }
   function postMockup(o){
     var reseau=o.reseau||'instagram';
+    if(reseau==='tiktok') return tiktokMockup(o);
     var avaBg = reseau==='facebook' ? 'linear-gradient(135deg,#1877f2,#0a56c2)'
               : reseau==='linkedin' ? 'linear-gradient(135deg,#0a66c2,#004182)'
               : 'linear-gradient(45deg,#f09433,#e6683c 28%,#dc2743 55%,#cc2366 75%,#bc1888)';
