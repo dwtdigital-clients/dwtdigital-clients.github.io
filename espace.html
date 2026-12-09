@@ -214,6 +214,8 @@ button{font-family:var(--body);cursor:pointer}
 .lv-frame{flex:1;width:100%;border:0;background:#fff}
 @media(max-width:640px){.lv{padding:0}.lv-box{height:100%;border-radius:0}}
 .msg-dwt{align-self:flex-start;background:linear-gradient(135deg,rgba(123,31,162,.32),rgba(99,175,33,.16));border:1px solid rgba(212,155,255,.25);border-bottom-left-radius:4px}
+.msg-etat{align-self:flex-end;margin:-4px 6px 0;font-size:.68rem;font-weight:600;letter-spacing:.02em;color:var(--mut)}
+.msg-etat.vu{color:var(--gl)}
 .msg-client{align-self:flex-end;background:rgba(255,255,255,.07);border:1px solid var(--border);border-bottom-right-radius:4px}
 .msg-compose{display:flex;gap:9px;align-items:flex-end}
 .msg-compose textarea{flex:1;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);font-size:.88rem;font-family:var(--body);resize:vertical}
@@ -1198,6 +1200,7 @@ button{font-family:var(--body);cursor:pointer}
     try{
       RT_CANAL=sb.channel('notifs-'+CLIENT.id)
         .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications', filter:'client_id=eq.'+CLIENT.id }, function(){ loadNotifs(); })
+        .on('postgres_changes', { event:'UPDATE', schema:'public', table:'notifications', filter:'client_id=eq.'+CLIENT.id }, function(){ loadNotifs(); }) // « Vu » dès que DWT lit
         .subscribe();
     }catch(e){ RT_CANAL=true; }
     setInterval(function(){ if(!document.hidden) loadNotifs(); }, 15000);
@@ -1216,7 +1219,7 @@ button{font-family:var(--body);cursor:pointer}
       var rows=(r.data||[]).slice();
       rows.sort(function(a,b){ return String(a.created_at||a.created||a.id||'').localeCompare(String(b.created_at||b.created||b.id||'')); });
       // Rien de nouveau : on ne retouche pas le fil (pas de clignotement des images)
-      var sig=rows.map(function(n){ return String(n.id)+(Array.isArray(n.pieces_jointes)?n.pieces_jointes.length:''); }).join(',');
+      var sig=rows.map(function(n){ return String(n.id)+(Array.isArray(n.pieces_jointes)?n.pieces_jointes.length:'')+(msgFromClient(n.direction)&&n.lu?'v':''); }).join(',');
       if(sig===NOTIF_SIG) return;
       var premier=(NOTIF_SIG===null), connus={};
       MSGS.forEach(function(n){ connus[n.id]=1; });
@@ -1224,12 +1227,15 @@ button{font-family:var(--body);cursor:pointer}
       if(!premier) rtNouveaux(rows.filter(function(n){ return !connus[n.id] && !msgFromClient(n.direction); }));
       if(!rows.length){ thread.innerHTML='<p class="modif-empty">Aucun message pour l\'instant.</p>'; return; }
       MSGS=rows;
-      thread.innerHTML = rows.map(function(n){
+      // « Vu » / « Envoyé » sous le dernier message du client (DWT l'a ouvert dans son dashboard = lu)
+      var dernierCl=-1; rows.forEach(function(n, i){ if(msgFromClient(n.direction)) dernierCl=i; });
+      thread.innerHTML = rows.map(function(n, i){
         var fromCl=msgFromClient(n.direction), L=fromCl ? null : msgLieuDe(n);
         var lieu=L ? '<div class="msg-lieu"><b>Endroit</b>'+esc(L.lieu)+(L.page?'<br><button type="button" class="msg-voir" onclick="msgVoirEndroit(\''+esc(String(n.id))+'\')">Voir l\'endroit</button>':'')+'</div>' : '';
         var npj=Array.isArray(n.pieces_jointes) ? n.pieces_jointes.length : 0;
         var corps=L ? L.reste : (n.contenu||(npj?'':n.titre)||'');
-        return '<div class="msg-bubble '+(fromCl?'msg-client':'msg-dwt')+'"><div class="who">'+(fromCl?'Vous':'DWT Digital')+'</div>'+lieu+(npj?DWTPJ.grille(n.id, npj):'')+(corps?'<p>'+esc(corps)+'</p>':'')+'</div>';
+        return '<div class="msg-bubble '+(fromCl?'msg-client':'msg-dwt')+'"><div class="who">'+(fromCl?'Vous':'DWT Digital')+'</div>'+lieu+(npj?DWTPJ.grille(n.id, npj):'')+(corps?'<p>'+esc(corps)+'</p>':'')+'</div>'+
+          (i===dernierCl ? (n.lu ? '<div class="msg-etat vu">Vu</div>' : '<div class="msg-etat">Envoyé</div>') : '');
       }).join('');
       thread.scrollTop=thread.scrollHeight;
       if(window.DWTPJ) DWTPJ.remplir(thread, pjUrls);
