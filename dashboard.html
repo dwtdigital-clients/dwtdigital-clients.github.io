@@ -644,7 +644,7 @@ button{font-family:var(--body);cursor:pointer}
   // Base du Worker admin (secrets + check ADMIN_EMAILS). Vide tant que pas deploye -> mode demo force.
   var WORKER_BASE = 'https://dwt-admin.darellwilliampro1.workers.dev';
 
-  var sb = (typeof supabase !== 'undefined' && supabase.createClient) ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON) : null;
+  var sb = (typeof supabase !== 'undefined' && supabase.createClient) ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ storageKey:'dwt-admin-auth' } }) : null; // session admin séparée de l'espace client (même domaine)
 
   // ===== ETAT =====
   var MODE = 'demo';          // 'demo' | 'live'
@@ -1930,7 +1930,8 @@ button{font-family:var(--body);cursor:pointer}
     var sel = g('pub-client');
     if(sel){ var cur=sel.value; sel.innerHTML = '<option value="">— choisir un client —</option>' + DATA.clients.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.commerce||((c.prenom||'')+' '+(c.nom||'')))+'</option>'; }).join(''); if(cur) sel.value=cur; }
     var r = await api('/admin/publications', {});
-    PUBS = r.ok ? (r.data||[]) : [];
+    if(!r.ok){ var el0=g('pubs-list'); if(el0) el0.innerHTML='<p class="empty" style="color:#ff8b8b">Impossible de charger les publications ('+esc(r.error||'erreur')+'). Déconnecte-toi puis reconnecte-toi.</p>'; return; }
+    PUBS = r.data||[];
     renderPublications();
   }
   window.createPublication = async function(){
