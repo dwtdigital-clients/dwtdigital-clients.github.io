@@ -942,7 +942,9 @@ button{font-family:var(--body);cursor:pointer}
           var lus={}; DATA.notifications.forEach(function(n){ if(n.lu) lus[n.id]=1; });
           var avant=msgsFor(MSG_ACTIVE).map(function(n){ return n.id; }).join(',');
           var regarde = ongletActif()==='messagerie' && !document.hidden;
-          rn.data.forEach(function(n){ if(lus[n.id] || (regarde && n.client_id===MSG_ACTIVE)) n.lu=true; });
+          var aMarquer=false;
+          rn.data.forEach(function(n){ if(lus[n.id]) n.lu=true; else if(regarde && n.client_id===MSG_ACTIVE && fromClient(n.direction) && !n.lu){ n.lu=true; aMarquer=true; } });
+          if(aMarquer) api('/admin/mark-read', { client_id:MSG_ACTIVE });
           DATA.notifications=rn.data; RT.sigN=sigN;
           recomputeCounts(); renderKpis(DATA.clients);
           var grid=g('clients-grid'); if(grid && DATA.clients.length) grid.innerHTML=DATA.clients.map(clientCard).join('');
@@ -1667,11 +1669,16 @@ button{font-family:var(--body);cursor:pointer}
     renderThread();
   }
 
+  function marquerLu(cid){
+    var aMarquer=false;
+    DATA.notifications.forEach(function(n){ if(n.client_id===cid && fromClient(n.direction) && !n.lu){ n.lu=true; aMarquer=true; } });
+    if(aMarquer && MODE==='live') api('/admin/mark-read', { client_id:cid });
+  }
   window.selectConv=function(cid){
     if(MSG_ACTIVE!==cid){ MSG_LIEU=null; if(PJ) PJ.vider(); } // jamais d'image d'un client envoyée à un autre
     MSG_ACTIVE=cid;
-    // marque les messages entrants comme lus (visuel ; persistance reelle a brancher cote Worker)
-    DATA.notifications.forEach(function(n){ if(n.client_id===cid && fromClient(n.direction)) n.lu=true; });
+    // marque les messages entrants comme lus, et l'enregistre (reste lu après rechargement)
+    marquerLu(cid);
     recomputeCounts();
     renderKpis(DATA.clients);
     var grid=g('clients-grid'); if(grid && DATA.clients.length){ grid.innerHTML=DATA.clients.map(clientCard).join(''); }
