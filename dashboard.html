@@ -2097,7 +2097,14 @@ button{font-family:var(--body);cursor:pointer}
   function schedulePubPoll(){
     if(PUB_POLL){ clearTimeout(PUB_POLL); PUB_POLL=null; }
     var panel=document.querySelector('.tab-panel[data-panel="publications"]');
-    if(panel && panel.classList.contains('on')){ PUB_POLL=setTimeout(function(){ loadPublications(); }, 10000); }
+    if(panel && panel.classList.contains('on')){ PUB_POLL=setTimeout(function(){ if(pubUserBusy()){ schedulePubPoll(); return; } loadPublications(); }, 10000); }
+  }
+  // Pas de rafraîchissement auto pendant que Darell saisit une heure ou regarde une vidéo (sinon le formulaire se referme).
+  function pubUserBusy(){
+    var list=g('pubs-list'); if(!list) return false;
+    var a=document.activeElement; if(a && a!==document.body && list.contains(a)) return true;
+    if([].some.call(list.querySelectorAll('[id^="pubprog-"]'), function(f){ return f.tagName==='DIV' && f.style.display!=='none'; })) return true;
+    return [].some.call(list.querySelectorAll('video'), function(v){ return !v.paused && !v.ended; });
   }
   function pubReseauLabel(r){ return r==='facebook'?'Facebook':(r==='linkedin'?'LinkedIn':(r==='tiktok'?'TikTok':'Instagram')); }
   function pubInitiale(nom){ nom=(nom||'').trim(); return nom ? nom.charAt(0).toUpperCase() : '•'; }
