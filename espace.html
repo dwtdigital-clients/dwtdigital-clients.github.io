@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="pj.js"></script>
+<script src="radar-view.js"></script>
 <style>
 :root{
   --v:#7B1FA2; --vd:#4F0F5C; --vdd:#2D0636;
@@ -93,55 +94,7 @@ button{font-family:var(--body);cursor:pointer}
 }
 
 /* ===== ONGLET RADAR ===== */
-.rd-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
-.rd-head h3{font-family:var(--disp);font-weight:800;font-size:1.45rem;margin:0;line-height:1.2}
-.rd-sem{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.rd-hist{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.84rem}
-.card .rd-resume{font-size:1rem;line-height:1.55;color:var(--ink);margin:0}
-.rd-lbl{font-family:var(--disp);font-weight:700;font-size:1.05rem;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
-.rd-lbl::after{content:"";flex:1;height:1px;background:var(--border)}
-.rd-th{position:relative;display:block;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#4F0F5C,#2D0636);aspect-ratio:9/16;flex:none;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.rd-th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-a.rd-th:hover img{transform:scale(1.04)}
-.rd-th .emo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
-.rd-th .play{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(11,6,16,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:.9}
-.rd-th .play::after{content:"";border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-.rd-badge{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 9px;border-radius:10px;background:rgba(11,6,16,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.72rem;line-height:1.25}
-.rd-badge b{display:block;font-family:var(--disp);font-weight:800;font-size:1.05rem;color:var(--gl)}
-.rd-ideas{display:grid;gap:16px}
-.card.rd-i{padding:0;overflow:hidden}
-.rd-i-top{padding:14px 20px;background:linear-gradient(120deg,rgba(123,31,162,.5),rgba(45,6,54,.15));border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.rd-i-top .k{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gl)}
-.rd-i-top h4{font-family:var(--disp);font-weight:800;font-size:1.08rem;margin:0}
-.rd-i-body{padding:18px 20px 20px;display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
-.rd-sm{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
-.rd-acc{font-family:var(--disp);font-weight:800;font-size:1.25rem;line-height:1.3;color:#fff;margin:4px 0 16px}
-.rd-plans{list-style:none;counter-reset:pl;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.rd-plans li{counter-increment:pl;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:.86rem;line-height:1.4;color:var(--ink)}
-.rd-plans li::before{content:counter(pl);display:flex;width:22px;height:22px;margin-bottom:6px;border-radius:50%;background:rgba(212,155,255,.18);color:var(--acc);font-size:.72rem;font-weight:700;align-items:center;justify-content:center}
-.rd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.rd-chip{font-size:.8rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--ink)}
-.rd-more{margin-top:12px;font-size:.84rem;color:var(--mut)}
-.rd-more summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none}
-.rd-more summary::-webkit-details-marker{display:none}
-.rd-more summary::before{content:"+ "}
-.rd-more[open] summary::before{content:"– "}
-.rd-more p{margin:8px 0 0;line-height:1.5}
-.rd-insp{display:block;margin-top:8px;font-size:.74rem;color:var(--mut);text-align:center;text-decoration:none}
-.rd-tends{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card.rd-t{padding:14px;display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start}
-.rd-t h4{font-family:var(--disp);font-weight:700;font-size:.98rem;margin:2px 0 6px;line-height:1.3}
-.card.rd-t p{font-size:.86rem;line-height:1.45;margin:0}
-.card.rd-t .pr{margin-top:8px;color:var(--gl);font-weight:600;font-size:.84rem}
-.card.rd-chez{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}
-.card.rd-chez p{margin:0;font-size:.92rem;line-height:1.55;color:var(--ink)}
-.rd-t .rd-th .play,.rd-chez .rd-th .play{display:none}
-.rd-t .rd-badge,.rd-chez .rd-badge{left:5px;right:5px;bottom:5px;padding:4px 6px;font-size:.6rem;border-radius:8px}
-.rd-t .rd-badge b,.rd-chez .rd-badge b{font-size:.92rem}
-.rd-src{margin-top:22px;font-size:.8rem;color:var(--mut);line-height:1.8}
-.rd-src a{color:var(--acc);text-decoration:none}
-@media(max-width:700px){.rd-i-body{grid-template-columns:110px 1fr;gap:14px;padding:14px}.rd-acc{font-size:1.08rem}.rd-plans{grid-template-columns:1fr}.rd-plans li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px}.rd-plans li::before{margin:0;flex:none}}
-@media(max-width:420px){.rd-i-body{grid-template-columns:1fr}.rd-i-body .rd-th{max-width:150px}}
+/* styles dans radar-view.js (partagés avec l'aperçu du dashboard) */
 
 /* ===== ONGLET IDENTITÉ ===== */
 .card-sub{color:var(--mut);font-size:.88rem;margin:0 0 16px}
@@ -604,40 +557,8 @@ a.rd-th:hover img{transform:scale(1.04)}
     var hc=g('home-radar-card'); if(hc){ hc.style.display=''; g('home-radar-txt').textContent = RADARS[0].contenu.resume || ''; }
     renderRadar(0);
   }
-  function rdSemaine(iso){
-    try{ var d=new Date(iso+'T12:00:00Z'), f=new Date(d.getTime()+6*864e5), o={ day:'numeric', month:'long' }; return 'Semaine du '+d.toLocaleDateString('fr-FR',o)+' au '+f.toLocaleDateString('fr-FR',o); }catch(e){ return ''; }
-  }
-  function rdUrl(u){ return /^https:\/\/[^\s"'<>]+$/.test(String(u||'')) ? String(u) : ''; }
-  // Vignette 9:16 : miniature de la vidéo (cliquable) ou pictogramme si pas d'image
-  function rdThumb(img, url, badge, emo){
-    var b='';
-    if(badge){ var p=String(badge).split(' · '); b='<div class="rd-badge">'+(p.length>1?'<b>'+esc(p[0])+'</b>'+esc(p[1]):'<b>'+esc(p[0])+'</b>')+'</div>'; }
-    var inner = rdUrl(img) ? '<img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">'+(rdUrl(url)?'<span class="play"></span>':'') : '<span class="emo">'+(emo||'✨')+'</span>';
-    return rdUrl(url) ? '<a class="rd-th" href="'+esc(url)+'" target="_blank" rel="noopener" title="Voir la vidéo">'+inner+b+'</a>' : '<div class="rd-th">'+inner+b+'</div>';
-  }
-  window.renderRadar = function(k){
-    var x = RADARS[k], c = x && x.contenu; if(!c) return;
-    var hist = RADARS.length>1 ? '<select class="rd-hist" onchange="renderRadar(+this.value)">'+RADARS.map(function(r,i){ return '<option value="'+i+'"'+(i===k?' selected':'')+'>'+esc(rdSemaine(r.semaine))+'</option>'; }).join('')+'</select>' : '';
-    var h = '<div class="rd-head"><div><div class="rd-sem">'+esc(rdSemaine(x.semaine))+'</div><h3>Vos 3 vidéos à filmer cette semaine</h3></div>'+hist+'</div>'+
-      (c.resume?'<div class="card"><p class="rd-resume">'+esc(c.resume)+'</p></div>':'')+
-      '<div class="rd-lbl">🎥 Prêtes à filmer</div><div class="rd-ideas">'+(c.idees||[]).map(function(d,i){
-        var chip=function(ic,v){ return v?'<span class="rd-chip">'+ic+' '+esc(v)+'</span>':''; };
-        var plus=[d.texte_ecran?'<p><b>Texte à l’écran :</b> '+esc(d.texte_ecran)+'</p>':'', d.pourquoi?'<p><b>Pourquoi ça peut marcher :</b> '+esc(d.pourquoi)+'</p>':''].join('');
-        return '<div class="card rd-i"><div class="rd-i-top"><span class="k">Idée '+(i+1)+'</span><h4>'+esc(d.titre)+'</h4></div><div class="rd-i-body">'+
-          '<div>'+rdThumb(d.image, d.inspiration_url, d.badge, '🎬')+(d.compte&&rdUrl(d.inspiration_url)?'<a class="rd-insp" href="'+esc(d.inspiration_url)+'" target="_blank" rel="noopener">Inspiré de '+esc(d.compte)+'</a>':'')+'</div>'+
-          '<div><div class="rd-sm">Votre phrase d’accroche</div><div class="rd-acc">« '+esc(d.accroche)+' »</div>'+
-          '<div class="rd-sm">Ce qu’on filme</div><ol class="rd-plans">'+(d.plans||[]).slice(0,4).map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ol>'+
-          '<div class="rd-chips">'+chip('⏱',d.duree)+chip('📅',d.quand)+chip('🎵',d.son)+'</div>'+
-          (plus?'<details class="rd-more"><summary>Plus de détails</summary>'+plus+'</details>':'')+'</div></div></div>';
-      }).join('')+'</div>'+
-      '<div class="rd-lbl">📈 Ce qui marche en ce moment</div><div class="rd-tends">'+(c.tendances||[]).map(function(t,i){
-        return '<div class="card rd-t">'+rdThumb(t.image, t.video_url, t.badge, rdUrl(t.video_url)?'🎬':'🗓️')+'<div><h4>'+esc(t.titre)+'</h4><p>'+esc(t.constat)+'</p>'+(t.pour_vous?'<p class="pr">→ '+esc(t.pour_vous)+'</p>':'')+
-          (t.preuve?'<details class="rd-more"><summary>Les chiffres</summary><p>'+esc(t.preuve)+'</p></details>':'')+'</div></div>';
-      }).join('')+'</div>'+
-      (c.chez_vous?'<div class="rd-lbl">⭐ Chez vous</div><div class="card rd-chez">'+rdThumb(c.chez_vous_image, c.chez_vous_video_url, c.chez_vous_badge, '⭐')+'<p>'+esc(c.chez_vous)+'</p></div>':'')+
-      ((c.sources||[]).length ? '<details class="rd-more rd-src"><summary>Sources</summary><p>'+(c.sources||[]).filter(function(s){ return rdUrl(s.url); }).map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.titre||s.url)+'</a>'; }).join(' · ')+'</p></details>' : '');
-    g('radar-body').innerHTML = h;
-  };
+  // Affichage partagé avec l'aperçu du dashboard : radar-view.js
+  window.renderRadar = function(k){ if(window.RadarView) RadarView.render(g('radar-body'), RADARS, k, 'renderRadar'); };
 
   // ===== ONGLET IDENTITÉ (palette) =====
   var S = { palette:{ primary:'#7B1FA2', secondary:'#63AF21', bg:'#141019' }, identity:false };

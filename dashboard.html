@@ -1931,6 +1931,7 @@ button{font-family:var(--body);cursor:pointer}
       var pubLbl = x.statut==='publie' ? '✅ Déjà publié (enregistrer les corrections)' : '🚀 Publier pour le client';
       var actions = '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
         '<button type="button" class="dv-addline" onclick="radarSave('+i+',this)">💾 Enregistrer</button>'+
+        '<button type="button" class="dv-addline" onclick="radarApercu('+i+',this)">👁 Aperçu client</button>'+
         '<button type="button" class="dv-addline" onclick="radarTest('+i+',this)">✉ Test à moi</button>'+
         (x.statut==='brouillon' ? '<button type="button" class="dv-addline" onclick="radarRegen(\''+x.id+'\',this)">↻ Régénérer</button>' : '')+
         (x.statut==='brouillon' ? '<button type="button" class="btn-primary" style="flex:1" onclick="radarPublier('+i+',this)">'+pubLbl+'</button>' : '')+'</div>';
@@ -1955,6 +1956,19 @@ button{font-family:var(--body);cursor:pointer}
   function radarFb(i, txt, ok){ var e=g('rd'+i+'-fb'); if(e){ e.style.color = ok ? '#7BC93A' : '#e06666'; e.textContent = txt; } }
   async function radarSaveRaw(i){ var r = await api('/admin/radar-update', { id:RADAR[i].id, contenu:radarLire(i) }); if(r.ok) RADAR[i].contenu = radarLire(i); return r; }
   window.radarSave = async function(i, btn){ btn.disabled=true; var r = await radarSaveRaw(i); btn.disabled=false; radarFb(i, r.ok ? 'Enregistré ✓' : 'Échec : '+(r.error||''), r.ok); };
+  // Aperçu de la mise en forme côté client (espace ordi/téléphone + e-mail), avec les corrections non enregistrées
+  window.radarApercu = async function(i, btn){
+    var x = RADAR[i], cl = x.clients || {}, c = radarLire(i);
+    var w = window.open('about:blank', '_blank'); // ouvert tout de suite (sinon bloqué comme pop-up)
+    btn.disabled = true;
+    var r = await api('/admin/radar-email-apercu', { id:x.id, contenu:c });
+    btn.disabled = false;
+    try{
+      localStorage.setItem('dwt_radar_apercu', JSON.stringify({ semaine:x.semaine, contenu:c, commerce:cl.commerce||'', prenom:cl.prenom||'',
+        email: r.ok && r.data ? r.data : null, email_err: r.ok ? '' : (r.error||'erreur') }));
+    }catch(e){ if(w) w.close(); radarFb(i, 'Aperçu impossible : '+e.message); return; }
+    if(w) w.location.href = 'radar-apercu.html'; else window.open('radar-apercu.html', '_blank');
+  };
   window.radarTest = async function(i, btn){ btn.disabled=true; var s = await radarSaveRaw(i); if(!s.ok){ btn.disabled=false; radarFb(i,'Échec enregistrement : '+(s.error||'')); return; } var r = await api('/admin/radar-test', { id:RADAR[i].id }); btn.disabled=false; radarFb(i, r.ok ? 'Test envoyé à '+(r.data&&r.data.to||'contact@dwtdigital.fr')+' ✓' : 'Échec : '+(r.error||''), r.ok); };
   window.radarRegen = async function(id, btn){ if(!confirm('Régénérer ce Radar ? Le brouillon actuel (et tes corrections) sera remplacé.')) return; btn.disabled=true; var r = await api('/admin/radar-regenerer', { id:id }); if(r.ok) loadRadar(); else { btn.disabled=false; alert('Échec : '+(r.error||'')); } };
   window.radarPublier = async function(i, btn){
