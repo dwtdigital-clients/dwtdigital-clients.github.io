@@ -408,6 +408,7 @@ button{font-family:var(--body);cursor:pointer}
     <a class="snav-item" data-tab="devis" onclick="switchTab('devis',this)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg><span>Devis</span></a>
     <a class="snav-item" data-tab="audits" onclick="switchTab('audits',this)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Audits</span><span class="snav-badge" id="nav-audits-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="publications" onclick="switchTab('publications',this)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 3v3M16 3v3"/></svg><span>Publications</span><span class="snav-badge" id="nav-pubs-n" style="display:none"></span></a>
+    <a class="snav-item" data-tab="radar" onclick="switchTab('radar',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg><span>Radar</span><span class="snav-badge" id="nav-radar-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="nouveau" onclick="switchTab('nouveau',this)"><svg viewBox="0 0 24 24"><circle cx="11" cy="8" r="3.4"/><path d="M4.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 7v6M22 10h-6"/></svg><span>Nouveau client</span></a>
     <a class="snav-item" href="/stats.html"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 16v-4M13 16V8M18 16v-6"/></svg><span>Statistiques</span></a>
     <a class="snav-item" href="/apercu-cakedelice-qw4mkdfl/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Aperçu Cake Délice</span></a>
@@ -551,6 +552,12 @@ button{font-family:var(--body);cursor:pointer}
         <div id="pub-fb" style="margin-top:10px;font-size:.86rem"></div>
       </div>
       <div class="dv-list" id="pubs-list"><p class="empty">Chargement…</p></div>
+    </section>
+
+    <!-- ONGLET RADAR TENDANCES -->
+    <section class="tab-panel" data-panel="radar">
+      <div class="sec-head"><h2>Radar tendances</h2><p class="card-sub">Chaque lundi, un brouillon par client (3 tendances + 3 idées prêtes à filmer). Tu relis, tu corriges si besoin, puis « Publier » : il apparaît dans l'espace du client et part par e-mail. Rien ne part sans ce clic.</p></div>
+      <div class="dv-list" id="radar-list"><p class="empty">Chargement…</p></div>
     </section>
 
     <!-- ONGLET NOUVEAU CLIENT -->
@@ -792,6 +799,7 @@ button{font-family:var(--body);cursor:pointer}
     // ouvrir Audits = recharger (voir les nouveaux + statuts à jour)
     if (id==='audits' && typeof loadAudits==='function'){ loadAudits(); }
     if (id==='publications' && typeof loadPublications==='function'){ loadPublications(); }
+    if (id==='radar' && typeof loadRadar==='function'){ loadRadar(); }
   };
 
   // ===== CONNEXION =====
@@ -1882,6 +1890,81 @@ button{font-family:var(--body);cursor:pointer}
 
   // ── ONGLET AUDITS : demandes d'audit reçues du site (contacts type='audit') ──
   var AUDIT_POLL = null;
+  // ===== RADAR TENDANCES =====
+  var RADAR = [], RADAR_POLL = null;
+  async function loadRadar(){
+    var r = await api('/admin/radar', {});
+    RADAR = r.ok && Array.isArray(r.data) ? r.data : [];
+    if(!r.ok){ var el0=g('radar-list'); if(el0) el0.innerHTML='<p class="empty">Erreur : '+esc(r.error||'')+'</p>'; return; }
+    renderRadar();
+  }
+  window.loadRadar = loadRadar;
+  function radarBadge(st){
+    var m = { collecte:['⏳ En file','#e8a33d','232,163,61'], generation:['⏳ Rédaction…','#e8a33d','232,163,61'], brouillon:['📝 À relire','#3fa9ff','63,169,255'], publie:['✅ Publié','#7BC93A','99,175,33'], erreur:['⚠️ Erreur','#e06666','220,80,80'] }[st] || [st,'#9a93a5','150,150,150'];
+    return '<span style="background:rgba('+m[2]+',.18);color:'+m[1]+';font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:20px">'+m[0]+'</span>';
+  }
+  function rIn(id, lab, val, rows){
+    var v = esc(val||'').replace(/"/g,'&quot;'); // value="…" : un guillemet droit couperait le texte
+    return '<div class="field" style="margin:0 0 8px"><label style="font-size:.74rem">'+lab+'</label>'+
+      (rows ? '<textarea id="'+id+'" rows="'+rows+'" style="font-size:.86rem">'+v+'</textarea>' : '<input id="'+id+'" type="text" value="'+v+'" style="font-size:.86rem">')+'</div>';
+  }
+  function renderRadar(){
+    var el = g('radar-list'); if(!el) return;
+    var aRelire = RADAR.filter(function(x){ return x.statut==='brouillon'; }).length;
+    var enCours = RADAR.filter(function(x){ return x.statut==='collecte' || x.statut==='generation'; }).length;
+    var nb = g('nav-radar-n'); if(nb){ nb.textContent = aRelire; nb.style.display = aRelire ? '' : 'none'; }
+    var head = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><span style="font-size:.85rem;color:#9a93a5">'+RADAR.length+' rapport'+(RADAR.length>1?'s':'')+(aRelire?' · <b style="color:#3fa9ff">'+aRelire+' à relire</b>':'')+(enCours?' · <b style="color:#e8a33d">'+enCours+' en cours</b>':'')+'</span><button type="button" class="dv-addline" onclick="loadRadar()">↻ Rafraîchir</button></div>';
+    if(!RADAR.length){ el.innerHTML = head+'<p class="empty">Aucun Radar pour l\'instant. Ils arrivent après la collecte du dimanche soir (script sur ton Mac).</p>'; return; }
+    el.innerHTML = head + RADAR.map(function(x, i){
+      var cl = x.clients || {}, c = x.contenu || null;
+      var top = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>'+esc(cl.commerce||'—')+' · semaine du '+esc(fmtDate(x.semaine))+'</b>'+radarBadge(x.statut)+'</div>'+
+        '<p style="margin:4px 0 10px;font-size:.82rem;color:#9a93a5">'+(x.genere_at?'Rédigé '+esc(fmtDate(x.genere_at)):'')+(x.publie_at?' · publié '+esc(fmtDate(x.publie_at)):'')+(x.envoye_at?' · e-mail envoyé à '+esc(cl.email||''):'')+'</p>';
+      if(x.statut==='erreur') return '<div class="card" style="margin-bottom:14px">'+top+'<p style="color:#e06666;font-size:.86rem">'+esc(x.erreur||'')+'</p><button type="button" class="btn-primary" onclick="radarRegen(\''+x.id+'\',this)">↻ Régénérer</button></div>';
+      if(!c) return '<div class="card" style="margin-bottom:14px">'+top+'<p class="empty" style="margin:0">Rédaction en cours (quelques minutes)…</p></div>';
+      var P = 'rd'+i+'-';
+      var form = rIn(P+'resume','Résumé (1 à 2 phrases)',c.resume,2) + rIn(P+'chez','Chez vous',c.chez_vous,3) +
+        '<div style="font-weight:700;margin:12px 0 6px;color:#c9a6e0">3 tendances</div>' +
+        (c.tendances||[]).map(function(t,k){ return '<div style="border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;margin-bottom:8px">'+rImg(t.image,t.video_url,t.badge)+rIn(P+'t'+k+'titre','Tendance '+(k+1)+' — titre',t.titre)+rIn(P+'t'+k+'constat','Constat',t.constat,2)+rIn(P+'t'+k+'preuve','Preuve (chiffres)',t.preuve,2)+rIn(P+'t'+k+'pour','Pour vous',t.pour_vous,2)+'</div>'; }).join('') +
+        '<div style="font-weight:700;margin:12px 0 6px;color:#c9a6e0">3 idées prêtes à filmer</div>' +
+        (c.idees||[]).map(function(d,k){ return '<div style="border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;margin-bottom:8px">'+rImg(d.image,d.inspiration_url,d.badge)+rIn(P+'i'+k+'titre','Idée '+(k+1)+' — titre',d.titre)+rIn(P+'i'+k+'acc','Accroche (2 premières secondes)',d.accroche)+rIn(P+'i'+k+'plans','Plans à filmer (un par ligne)',(d.plans||[]).join('\n'),4)+rIn(P+'i'+k+'txt','Texte à l\'écran',d.texte_ecran)+rIn(P+'i'+k+'duree','Durée',d.duree)+rIn(P+'i'+k+'son','Son',d.son)+rIn(P+'i'+k+'quand','Quand publier',d.quand)+rIn(P+'i'+k+'pq','Pourquoi',d.pourquoi,2)+'</div>'; }).join('') +
+        '<div style="font-size:.8rem;color:#9a93a5;margin:6px 0 12px">Sources : '+(c.sources||[]).map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:#c9a6e0">'+esc(s.titre||s.url)+'</a>'; }).join(' · ')+'</div>';
+      var pubLbl = x.statut==='publie' ? '✅ Déjà publié (enregistrer les corrections)' : '🚀 Publier pour le client';
+      var actions = '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+        '<button type="button" class="dv-addline" onclick="radarSave('+i+',this)">💾 Enregistrer</button>'+
+        '<button type="button" class="dv-addline" onclick="radarTest('+i+',this)">✉ Test à moi</button>'+
+        (x.statut==='brouillon' ? '<button type="button" class="dv-addline" onclick="radarRegen(\''+x.id+'\',this)">↻ Régénérer</button>' : '')+
+        (x.statut==='brouillon' ? '<button type="button" class="btn-primary" style="flex:1" onclick="radarPublier('+i+',this)">'+pubLbl+'</button>' : '')+'</div>';
+      return '<details class="card" style="margin-bottom:14px"'+(x.statut==='brouillon'&&i===0?' open':'')+'><summary style="cursor:pointer;list-style:none">'+top+'<p style="font-size:.88rem;margin:0 0 6px">'+esc(c.resume||'')+'</p></summary>'+form+actions+'<div id="'+P+'fb" style="margin-top:8px;font-size:.84rem"></div></details>';
+    }).join('');
+    if(RADAR_POLL){ clearTimeout(RADAR_POLL); RADAR_POLL=null; }
+    if(enCours){ RADAR_POLL = setTimeout(loadRadar, 20000); }
+  }
+  // Miniature de la vidéo choisie par l'IA (pour vérifier qu'elle colle au texte)
+  function rImg(img,url,badge){
+    var ok=function(u){ return /^https:\/\/[^\s"'<>]+$/.test(String(u||'')); };
+    if(!ok(img)) return ok(url) ? '<div style="font-size:12px;margin-bottom:6px"><a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:#d49bff">Vidéo citée (sans miniature)</a></div>' : '<div style="font-size:12px;opacity:.6;margin-bottom:6px">Pas d\'image (tendance calendrier)</div>';
+    return '<a href="'+esc(url)+'" target="_blank" rel="noopener" style="display:flex;gap:10px;align-items:center;margin-bottom:8px;text-decoration:none;color:inherit"><img src="'+esc(img)+'" alt="" style="width:54px;height:96px;object-fit:cover;border-radius:8px"><span style="font-size:12px;opacity:.8">'+esc(badge||'')+'<br><span style="color:#d49bff">Voir la vidéo ↗</span></span></a>';
+  }
+  function radarLire(i){
+    var x = RADAR[i], c = JSON.parse(JSON.stringify(x.contenu||{})), P='rd'+i+'-', v=function(id){ var e=g(P+id); return e ? e.value.trim() : ''; };
+    c.resume = v('resume'); c.chez_vous = v('chez');
+    (c.tendances||[]).forEach(function(t,k){ t.titre=v('t'+k+'titre'); t.constat=v('t'+k+'constat'); t.preuve=v('t'+k+'preuve'); t.pour_vous=v('t'+k+'pour'); });
+    (c.idees||[]).forEach(function(d,k){ d.titre=v('i'+k+'titre'); d.accroche=v('i'+k+'acc'); d.plans=v('i'+k+'plans').split('\n').map(function(s){return s.trim();}).filter(Boolean); d.texte_ecran=v('i'+k+'txt'); d.duree=v('i'+k+'duree'); d.son=v('i'+k+'son'); d.quand=v('i'+k+'quand'); d.pourquoi=v('i'+k+'pq'); });
+    return c;
+  }
+  function radarFb(i, txt, ok){ var e=g('rd'+i+'-fb'); if(e){ e.style.color = ok ? '#7BC93A' : '#e06666'; e.textContent = txt; } }
+  async function radarSaveRaw(i){ var r = await api('/admin/radar-update', { id:RADAR[i].id, contenu:radarLire(i) }); if(r.ok) RADAR[i].contenu = radarLire(i); return r; }
+  window.radarSave = async function(i, btn){ btn.disabled=true; var r = await radarSaveRaw(i); btn.disabled=false; radarFb(i, r.ok ? 'Enregistré ✓' : 'Échec : '+(r.error||''), r.ok); };
+  window.radarTest = async function(i, btn){ btn.disabled=true; var s = await radarSaveRaw(i); if(!s.ok){ btn.disabled=false; radarFb(i,'Échec enregistrement : '+(s.error||'')); return; } var r = await api('/admin/radar-test', { id:RADAR[i].id }); btn.disabled=false; radarFb(i, r.ok ? 'Test envoyé à '+(r.data&&r.data.to||'contact@dwtdigital.fr')+' ✓' : 'Échec : '+(r.error||''), r.ok); };
+  window.radarRegen = async function(id, btn){ if(!confirm('Régénérer ce Radar ? Le brouillon actuel (et tes corrections) sera remplacé.')) return; btn.disabled=true; var r = await api('/admin/radar-regenerer', { id:id }); if(r.ok) loadRadar(); else { btn.disabled=false; alert('Échec : '+(r.error||'')); } };
+  window.radarPublier = async function(i, btn){
+    var x = RADAR[i], cl = x.clients || {};
+    if(!confirm('Publier ce Radar pour '+(cl.commerce||'le client')+' ?\n\n• visible tout de suite dans son espace client\n• e-mail envoyé à '+(cl.email||'?')+' (copie pour toi)')) return;
+    btn.disabled=true; var s = await radarSaveRaw(i); if(!s.ok){ btn.disabled=false; radarFb(i,'Échec enregistrement : '+(s.error||'')); return; }
+    var r = await api('/admin/radar-publier', { id:x.id, confirmer:true });
+    if(r.ok){ loadRadar(); } else { btn.disabled=false; radarFb(i, 'Échec : '+(r.error||'')); }
+  };
+
   async function loadAudits(){
     var r = await api('/admin/contacts', {});
     DATA.audits = r.ok ? (r.data || []).filter(function(c){ return (c.type||'') === 'audit'; }) : [];
