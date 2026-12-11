@@ -350,6 +350,32 @@ button{font-family:var(--body);cursor:pointer}
 .pubm-foot{padding:16px 22px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .pubm-btn{font-family:inherit;font-weight:600;font-size:.92rem;padding:12px 20px;border-radius:10px;border:none;cursor:pointer}
 .pubm-btn.primary{background:var(--g,#63AF21);color:#08240a}
+/* Rubrique Radar de la fiche client */
+.rdc-sw{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer}
+.rdc-sw input{width:20px;height:20px;accent-color:#63AF21;flex-shrink:0}
+.rdc-sw b{font-family:var(--disp);font-size:1rem}
+.rdc-sw small{display:block;color:var(--mut);font-size:.8rem;margin-top:2px}
+.rdc-chips{display:flex;gap:8px;flex-wrap:wrap}
+.rdc-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);font-size:.86rem;cursor:pointer}
+.rdc-chip input{accent-color:#7B1FA2}
+.pubm-field .rdc-chip{display:inline-flex;text-transform:none;letter-spacing:0;margin:0;font-size:.86rem;color:var(--ink)}
+.rdc-chip em{font-style:normal;font-size:.7rem;color:#e8a33d}
+.pubm-field textarea{width:100%;font-family:inherit;font-size:.92rem;padding:11px 13px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(255,255,255,.05);color:#fff;min-height:64px;resize:vertical}
+.rdc-refs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rdc-refs-head h4{margin:0;font-family:var(--disp);font-size:1rem}
+.rdc-tier{margin-top:12px}
+.rdc-tier>b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.rdc-ref{display:grid;grid-template-columns:22px minmax(0,1.3fr) repeat(4,minmax(0,.8fr));gap:10px;align-items:center;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);margin-bottom:6px;font-size:.84rem}
+.rdc-ref.on{border-color:rgba(123,201,58,.5);background:rgba(99,175,33,.08)}
+.rdc-ref.off{opacity:.45}
+.rdc-ref input{accent-color:#63AF21;width:17px;height:17px}
+.rdc-ref a{color:var(--ink);font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.rdc-ref .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rdc-ref .n small{display:block;color:var(--mut);font-size:.68rem}
+.rdc-ref .top{color:#7BC93A;font-size:.68rem;font-weight:700}
+.rdc-ref .src{color:#e8a33d;font-size:.68rem}
+.rdc-ref .x{background:none;border:none;color:var(--mut);cursor:pointer;font-size:.8rem;padding:0}
+@media(max-width:640px){.rdc-ref{grid-template-columns:22px 1fr 1fr}.rdc-ref .hide-s{display:none}}
 .pubm-btn.primary:disabled{opacity:.5;cursor:default}
 .pubm-btn.ghost{background:rgba(255,255,255,.08);color:#fff}
 .pubm-status{font-size:.86rem;color:rgba(255,255,255,.75)}
@@ -646,6 +672,21 @@ button{font-family:var(--body);cursor:pointer}
   </div>
 </div>
 
+<div class="pubm" id="rdc" aria-hidden="true">
+  <div class="pubm-panel" role="dialog" aria-modal="true" aria-label="Réglages Radar du client">
+    <div class="pubm-head">
+      <div><b id="rdc-title">Radar</b><small id="rdc-sub"></small></div>
+      <button type="button" class="pubm-x" onclick="rdcFermer()" aria-label="Fermer">×</button>
+    </div>
+    <div class="pubm-body" id="rdc-body"><p class="pubm-note">Chargement…</p></div>
+    <div class="pubm-foot">
+      <button type="button" class="pubm-btn primary" id="rdc-go" onclick="rdcEnregistrer()">Enregistrer</button>
+      <button type="button" class="pubm-btn ghost" onclick="rdcFermer()">Fermer</button>
+      <span class="pubm-status" id="rdc-status"></span>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -733,6 +774,20 @@ button{font-family:var(--body);cursor:pointer}
     }
     if (MODE === 'demo'){
       if (path === '/admin/clients') return { ok:true, data: DATA.clients };
+      if (path === '/admin/radar-config' || path === '/admin/radar-config-save' || path === '/admin/radar-chercher'){
+        var dcl = clientById(body.client_id) || {}; window.DEMO_RDC = window.DEMO_RDC || {};
+        var dcf = window.DEMO_RDC[body.client_id] || { actif:['Essential','Premium'].indexOf(dcl.pack)>=0, reseaux:['tiktok'], tiktok:'', instagram:'', metier:dcl.secteur||'', produits:'', objectif:'', inspirations:'', comptes_ref:[], nouveau:true };
+        if (path !== '/admin/radar-config'){ dcf = JSON.parse(JSON.stringify(body.config)); delete dcf.nouveau; delete dcf.trouves; }
+        if (path === '/admin/radar-chercher'){
+          var fx = [['temascake',41200,18900,9.8,24,2],['adopteuncake',8800,5200,7.1,9,4],['lapatisseriedebrunette',152000,31000,6.2,40,3],['foodloove_fr',2100000,96000,4.1,85,1],['my_delicious_bakery',6400,2100,11.5,6,6],['cook.nza',64000,22000,8.9,31,2],['vieuxcompte_gateaux',3100,900,3.2,1,120],['bentocakeatelier95',null,null,null,null,null]];
+          var n0 = dcf.comptes_ref.length;
+          fx.forEach(function(f){ if(dcf.comptes_ref.some(function(r){ return r.compte===f[0]; })) return; var d=new Date(Date.now()-f[5]*864e5).toISOString().slice(0,10);
+            dcf.comptes_ref.push({ reseau:'tiktok', compte:f[0], statut:'propose', source:'recherche', mesures: f[1]==null ? undefined : { abonnes:f[1], vues_med:f[2], interaction_pct:f[3], comm_med:f[4], derniere:d } }); });
+          dcf.trouves = dcf.comptes_ref.length - n0;
+        }
+        window.DEMO_RDC[body.client_id] = dcf;
+        return { ok:true, data:{ config: JSON.parse(JSON.stringify(dcf)), client: dcl, packs_inclus:['Essential','Premium'] } };
+      }
       if (path === '/admin/modifications') return { ok:true, data: DATA.modifications };
       if (path === '/admin/update-modification') return { ok:true, data:{ updated:true } }; // la mutation locale est faite par l'appelant
       if (path === '/admin/notifications') return { ok:true, data: DATA.notifications };
@@ -1043,13 +1098,14 @@ button{font-family:var(--body);cursor:pointer}
     if(c.pack) meta+='<span class="tag pack">'+esc(c.pack)+'</span>';
     if(c.ville) meta+='<span class="tag">'+esc(c.ville)+'</span>';
     if(c.slug) meta+='<span class="tag">/'+esc(c.slug)+'</span>';
+    if(c.radar_actif) meta+='<span class="tag" style="color:#7BC93A;border-color:rgba(123,201,58,.4)">📡 Radar</span>';
     return '<div class="client-card" data-id="'+esc(c.id)+'"'+(ENGINE ? ' onclick="openClient(\''+esc(c.id)+'\')"' : '')+'>'+
       '<div class="cc-top"><div class="cc-ava">'+esc(initials(c))+'</div>'+
       '<div class="cc-id"><b>'+esc(c.commerce||'Sans nom')+'</b><span>'+esc(c.prenom||'')+'</span></div></div>'+
       '<div class="cc-meta">'+meta+'</div>'+
       '<div class="cc-foot">'+pal+pendHtml+'</div>'+
       '<div class="cc-site" data-site="'+esc(c.id)+'" onclick="event.stopPropagation()"></div>'+
-      '<div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px"><button type="button" onclick="event.stopPropagation();rapportTest(\''+esc(c.id)+'\',this)" title="M\'envoyer (à DWT, pas au client) le rapport hebdo des 7 derniers jours" style="font-size:.74rem;font-weight:600;color:#9fe36a;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">📊 Rapport test</button><button type="button" onclick="event.stopPropagation();resetClientAccess(\''+esc(c.id)+'\')" title="Régénérer le mot de passe d\'accès du client" style="font-size:.74rem;font-weight:600;color:#d49bff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">🔑 Réinitialiser l\'accès</button></div>'+
+      '<div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button type="button" onclick="event.stopPropagation();rdcOuvrir(\''+esc(c.id)+'\')" title="Réglages du Radar tendances de ce client" style="font-size:.74rem;font-weight:600;color:#7BC93A;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">📡 Radar</button><button type="button" onclick="event.stopPropagation();rapportTest(\''+esc(c.id)+'\',this)" title="M\'envoyer (à DWT, pas au client) le rapport hebdo des 7 derniers jours" style="font-size:.74rem;font-weight:600;color:#9fe36a;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">📊 Rapport test</button><button type="button" onclick="event.stopPropagation();resetClientAccess(\''+esc(c.id)+'\')" title="Régénérer le mot de passe d\'accès du client" style="font-size:.74rem;font-weight:600;color:#d49bff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">🔑 Réinitialiser l\'accès</button></div>'+
       '</div>';
   }
   window.rapportTest = async function(id, btn){
@@ -1892,6 +1948,125 @@ button{font-family:var(--body);cursor:pointer}
   var AUDIT_POLL = null;
   // ===== RADAR TENDANCES =====
   var RADAR = [], RADAR_POLL = null;
+  // ===== RADAR : réglages par client (fiche client → bouton 📡 Radar, table radar_config) =====
+  var RDC = null; // { client, config, inclus }
+  var RDC_PALIERS = [[0,10000,'Moins de 10 000 abonnés'],[10000,100000,'10 000 à 100 000 abonnés'],[100000,1000000,'100 000 à 1 million d’abonnés'],[1000000,1e13,'Plus d’un million d’abonnés']];
+  function rdcA(t){ return esc(t).replace(/"/g,'&quot;'); }
+  function rdcNb(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+  function rdcK(n){ if(n==null) return '—'; if(n>=1e6) return String(Math.round(n/1e5)/10).replace('.',',')+' M'; if(n>=1e4) return Math.round(n/1e3)+' k'; return rdcNb(n); }
+  function rdcJours(d){ return d ? Math.max(0, Math.round((Date.now()-Date.parse(d+'T12:00:00Z'))/864e5)) : null; }
+  // Score « performance » : vues habituelles, interactions, commentaires — et compte actif (vidéo de moins de 45 jours)
+  function rdcScore(m){ if(!m || m.err || m.vues_med==null) return -1; var j=rdcJours(m.derniere); if(j==null || j>45) return -1; return m.vues_med*(1+(m.interaction_pct||0)/10) + 50*(m.comm_med||0); }
+  function rdcTops(refs){
+    var tops={};
+    RDC_PALIERS.forEach(function(p){ ['tiktok','instagram'].forEach(function(res){
+      refs.filter(function(r){ var m=r.mesures; return r.reseau===res && r.statut!=='refuse' && m && m.abonnes!=null && m.abonnes>=p[0] && m.abonnes<p[1] && rdcScore(m)>=0; })
+        .sort(function(a,b){ return rdcScore(b.mesures)-rdcScore(a.mesures); }).slice(0,2)
+        .forEach(function(r){ tops[r.reseau+':'+r.compte]=1; });
+    }); });
+    return tops;
+  }
+  function rdcLigne(r, i, tops){
+    var m=r.mesures||{}, on=r.statut==='valide', off=r.statut==='refuse', j=rdcJours(m.derniere);
+    var url = r.reseau==='instagram' ? 'https://www.instagram.com/'+encodeURIComponent(r.compte)+'/' : 'https://www.tiktok.com/@'+encodeURIComponent(r.compte);
+    var tags = (tops[r.reseau+':'+r.compte] ? '<span class="top">⭐ top 2 de sa taille</span> ' : '') + (r.source==='client' ? '<span class="src">inspiration du client</span> ' : '') +
+      (m.err ? '<span class="src">illisible ('+esc(m.err)+')</span>' : '') + (j!=null && j>45 ? '<span class="src">inactif depuis '+j+' j</span>' : '');
+    return '<div class="rdc-ref'+(on?' on':'')+(off?' off':'')+'"><input type="checkbox" id="rdc-ref-'+i+'"'+(on?' checked':'')+(off?' disabled':'')+' onchange="rdcMaj()" aria-label="Suivre @'+rdcA(r.compte)+'">'+
+      '<div><a href="'+url+'" target="_blank" rel="noopener">'+(r.reseau==='instagram'?'📷 ':'🎵 ')+'@'+esc(r.compte)+'</a>'+tags+'</div>'+
+      '<div class="n">'+rdcK(m.abonnes)+'<small>abonnés</small></div>'+
+      '<div class="n">'+rdcK(m.vues_med)+'<small>vues habituelles</small></div>'+
+      '<div class="n hide-s">'+(m.interaction_pct!=null ? String(m.interaction_pct).replace('.',',')+' %' : '—')+'<small>interactions</small></div>'+
+      '<div class="n hide-s" style="display:flex;justify-content:space-between;gap:6px"><span>'+(j!=null ? (j===0?'aujourd’hui':'il y a '+j+' j') : '—')+'<small>dernière vidéo</small></span>'+
+      '<button type="button" class="x" title="'+(off?'Remettre dans la liste':'Écarter ce compte')+'" onclick="rdcEcarter('+i+')">'+(off?'↺':'✕')+'</button></div></div>';
+  }
+  function rdcRendre(){
+    var cf=RDC.config, cl=RDC.client, inclus=RDC.inclus.indexOf(cl.pack)>=0;
+    var refs = cf.comptes_ref || (cf.comptes_ref=[]);
+    if(!Array.isArray(cf.reseaux) || !cf.reseaux.length) cf.reseaux=['tiktok'];
+    var tops = rdcTops(refs), nTops = Object.keys(tops).length;
+    var nVal = refs.filter(function(r){ return r.statut==='valide'; }).length;
+    var nAtt = refs.filter(function(r){ return r.statut!=='refuse' && r.reseau==='tiktok' && !r.mesures; }).length;
+    var v = function(k){ return rdcA(cf[k]||''); };
+    var res = function(k,lbl,em){ return '<label class="rdc-chip"><input type="checkbox" data-res="'+k+'"'+(cf.reseaux.indexOf(k)>=0?' checked':'')+'> '+lbl+(em?' <em>'+em+'</em>':'')+'</label>'; };
+    var h = '<label class="rdc-sw"><input type="checkbox" id="rdc-actif"'+(cf.actif?' checked':'')+'><span><b>Radar actif</b><small>'+
+      (inclus ? 'Inclus dans le pack '+esc(cl.pack)+'.' : 'Pas inclus dans '+(cl.pack ? 'le pack '+esc(cl.pack) : 'son pack')+' : option à 60 €/mois. Tant que c’est décoché, le client voit un aperçu flouté de l’option dans son espace.')+
+      (cf.nouveau ? ' <span style="color:#e8a33d">Pas encore enregistré.</span>' : '')+'</small></span></label>';
+    h += '<div class="pubm-field"><label>Réseaux suivis</label><div class="rdc-chips">'+res('tiktok','TikTok')+res('instagram','Instagram','bientôt')+'</div></div>';
+    h += '<div class="pubm-row"><div class="pubm-field"><label>Compte TikTok du client</label><input id="rdc-tiktok" placeholder="vide s’il n’en a pas" value="'+v('tiktok')+'"></div>'+
+         '<div class="pubm-field"><label>Compte Instagram du client</label><input id="rdc-instagram" placeholder="vide s’il n’en a pas" value="'+v('instagram')+'"></div></div>';
+    h += '<div class="pubm-row"><div class="pubm-field"><label>Métier</label><input id="rdc-metier" placeholder="ex. pâtissière à domicile" value="'+v('metier')+'"></div>'+
+         '<div class="pubm-field"><label>Produits phares</label><input id="rdc-produits" placeholder="ex. bento cakes, layer cakes" value="'+v('produits')+'"></div></div>';
+    h += '<div class="pubm-field"><label>Objectif du client</label><input id="rdc-objectif" list="rdc-obj-list" placeholder="ex. remplir les commandes de Noël" value="'+v('objectif')+'">'+
+         '<datalist id="rdc-obj-list"><option value="Remplir les commandes des fêtes"><option value="Se faire connaître dans sa ville"><option value="Faire venir du monde en boutique"><option value="Vendre davantage un produit précis"><option value="Fidéliser ses clients actuels"></datalist></div>';
+    h += '<div class="pubm-field"><label>Ses inspirations (facultatif)</label><textarea id="rdc-inspirations" placeholder="Comptes qu’il aime : @compte, liens TikTok ou Instagram…">'+esc(cf.inspirations||'')+'</textarea></div>';
+    h += '<div><div class="rdc-refs-head"><h4>Comptes de référence <span style="color:var(--mut);font-weight:400;font-size:.8rem">· '+nVal+' suivi'+(nVal>1?'s':'')+'</span></h4>'+
+         '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="dv-addline" style="margin:0" onclick="rdcChercher(this)">🔎 Trouver des références</button>'+
+         (nTops ? '<button type="button" class="dv-addline" style="margin:0;color:#7BC93A" onclick="rdcGarderTops()">✓ Suivre les ⭐ (2 meilleurs par taille)</button>' : '')+'</div></div>'+
+         '<p class="pubm-note" style="margin-top:6px">Les comptes cochés sont lus chaque dimanche soir : c’est là que le Radar voit ce qui marche dans le métier. ⭐ = les 2 plus performants de leur taille (vues habituelles, interactions, commentaires, compte actif).</p>';
+    if(nAtt) h += '<p class="pubm-note warn" style="margin-top:6px">'+nAtt+' compte'+(nAtt>1?'s':'')+' pas encore mesuré'+(nAtt>1?'s':'')+' : les chiffres arrivent dimanche soir, ou tout de suite avec <code>python3 ~/DWT/_live/radar/collecte.py --mesurer</code> sur le Mac.</p>';
+    var mis = {}, bloc = function(titre, idx){ if(!idx.length) return ''; return '<div class="rdc-tier"><b>'+titre+'</b>'+idx.map(function(i){ mis[i]=1; return rdcLigne(refs[i], i, tops); }).join('')+'</div>'; };
+    var actifs = refs.map(function(r,i){ return i; }).filter(function(i){ return refs[i].statut!=='refuse'; });
+    var tri = function(a,b){ return rdcScore((refs[b].mesures)||null) - rdcScore((refs[a].mesures)||null); };
+    RDC_PALIERS.slice().reverse().forEach(function(p){
+      h += bloc(p[2], actifs.filter(function(i){ var m=refs[i].mesures; return m && !m.err && m.abonnes!=null && m.abonnes>=p[0] && m.abonnes<p[1]; }).sort(tri));
+    });
+    h += bloc('Pas encore mesurés', actifs.filter(function(i){ return !mis[i]; }));
+    var ecartes = refs.map(function(r,i){ return i; }).filter(function(i){ return refs[i].statut==='refuse'; });
+    if(ecartes.length) h += '<details class="rdc-tier"><summary style="cursor:pointer;color:var(--mut);font-size:.8rem">'+ecartes.length+' compte'+(ecartes.length>1?'s':'')+' écarté'+(ecartes.length>1?'s':'')+'</summary>'+ecartes.map(function(i){ return rdcLigne(refs[i], i, tops); }).join('')+'</details>';
+    if(!refs.length) h += '<p class="empty" style="margin:10px 0 0">Aucun compte pour l’instant : clique sur « Trouver des références ».</p>';
+    h += '<div style="display:flex;gap:8px;margin-top:10px"><input id="rdc-ajout" placeholder="Ajouter un compte à la main : @compte ou lien" style="flex:1;font-family:inherit;font-size:.88rem;padding:9px 12px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(255,255,255,.05);color:#fff" onkeydown="if(event.key===\'Enter\'){event.preventDefault();rdcAjouter();}"><button type="button" class="dv-addline" style="margin:0" onclick="rdcAjouter()">+ Ajouter</button></div></div>';
+    g('rdc-body').innerHTML = h;
+  }
+  function rdcLire(){
+    var cf = RDC.config;
+    cf.actif = g('rdc-actif').checked;
+    cf.reseaux = [].slice.call(document.querySelectorAll('#rdc-body [data-res]')).filter(function(x){ return x.checked; }).map(function(x){ return x.getAttribute('data-res'); });
+    ['tiktok','instagram','metier','produits','objectif','inspirations'].forEach(function(k){ var e=g('rdc-'+k); if(e) cf[k]=e.value.trim(); });
+    (cf.comptes_ref||[]).forEach(function(r,i){ var e=g('rdc-ref-'+i); if(e && r.statut!=='refuse') r.statut = e.checked ? 'valide' : 'propose'; });
+    return cf;
+  }
+  function rdcStatut(t, ok){ var e=g('rdc-status'); e.textContent=t||''; e.style.color = ok===false ? '#e06666' : (ok ? '#7BC93A' : ''); }
+  window.rdcOuvrir = async function(id){
+    var c = clientById(id) || {};
+    g('rdc-title').textContent = 'Radar · '+(c.commerce||'client');
+    g('rdc-sub').textContent = [c.prenom, c.pack, c.ville].filter(Boolean).join(' · ');
+    g('rdc-body').innerHTML = '<p class="pubm-note">Chargement…</p>'; rdcStatut('');
+    var m=g('rdc'); m.classList.add('on'); m.setAttribute('aria-hidden','false');
+    var r = await api('/admin/radar-config', { client_id:id });
+    if(!r.ok){ g('rdc-body').innerHTML='<p class="pubm-note warn">'+esc(r.error||'Erreur')+'</p>'; return; }
+    RDC = { client:r.data.client||c, config:r.data.config||{}, inclus:r.data.packs_inclus||['Essential','Premium'] };
+    rdcRendre();
+  };
+  window.rdcFermer = function(){ var m=g('rdc'); m.classList.remove('on'); m.setAttribute('aria-hidden','true'); RDC=null; };
+  window.rdcMaj = function(){ rdcLire(); rdcRendre(); };
+  window.rdcEcarter = function(i){ rdcLire(); var r=RDC.config.comptes_ref[i]; r.statut = r.statut==='refuse' ? 'propose' : 'refuse'; rdcRendre(); };
+  window.rdcGarderTops = function(){ rdcLire(); var t=rdcTops(RDC.config.comptes_ref); RDC.config.comptes_ref.forEach(function(r){ if(t[r.reseau+':'+r.compte]) r.statut='valide'; }); rdcRendre(); rdcStatut('Pense à enregistrer.'); };
+  window.rdcAjouter = function(){
+    rdcLire(); var e=g('rdc-ajout'), s=(e.value||'').trim(); if(!s) return;
+    var ig=/instagram\.com/i.test(s), h=s.replace(/^https?:\/\/(www\.|m\.)?(tiktok\.com\/@|instagram\.com\/)/i,'').replace(/^@/,'').split(/[\/?#\s]/)[0].toLowerCase();
+    if(!/^[a-z0-9._]{2,30}$/.test(h)){ rdcStatut('Compte illisible : '+s, false); return; }
+    var res = ig ? 'instagram' : (/tiktok\.com/i.test(s) ? 'tiktok' : (RDC.config.reseaux[0]||'tiktok'));
+    if(RDC.config.comptes_ref.some(function(r){ return r.reseau===res && r.compte===h; })){ rdcStatut('@'+h+' est déjà dans la liste.'); return; }
+    RDC.config.comptes_ref.push({ reseau:res, compte:h, statut:'valide', source:'manuel' }); rdcRendre(); rdcStatut('@'+h+' ajouté. Pense à enregistrer.');
+  };
+  window.rdcChercher = async function(btn){
+    rdcLire(); if(!RDC.config.metier){ rdcStatut('Indique d’abord le métier du client.', false); return; }
+    var t=btn.textContent; btn.disabled=true; btn.textContent='Recherche… (≈ 10 s)';
+    var r = await api('/admin/radar-chercher', { client_id:RDC.client.id, config:RDC.config });
+    btn.disabled=false; btn.textContent=t;
+    if(!r.ok){ rdcStatut('Recherche impossible : '+(r.error||''), false); return; }
+    RDC.config = r.data.config; var n = r.data.config.trouves || 0; rdcRendre();
+    rdcStatut(n ? n+' compte'+(n>1?'s':'')+' trouvé'+(n>1?'s':'')+' et enregistré'+(n>1?'s':'')+'. Chiffres : dimanche soir (ou --mesurer).' : 'Aucun nouveau compte trouvé : ajoute-en à la main.', !!n);
+  };
+  window.rdcEnregistrer = async function(){
+    if(!RDC) return; rdcLire(); var b=g('rdc-go'); b.disabled=true; rdcStatut('Enregistrement…');
+    var r = await api('/admin/radar-config-save', { client_id:RDC.client.id, config:RDC.config });
+    b.disabled=false;
+    if(!r.ok){ rdcStatut('Échec : '+(r.error||''), false); return; }
+    RDC.config = r.data.config; rdcRendre(); rdcStatut('Enregistré ✓', true);
+    var c = clientById(RDC.client.id); if(c){ c.radar_actif = !!RDC.config.actif; var gr=g('clients-grid'); if(gr && DATA.clients.length){ gr.innerHTML = DATA.clients.map(clientCard).join(''); loadSites(); } }
+  };
+
   async function loadRadar(){
     var r = await api('/admin/radar', {});
     RADAR = r.ok && Array.isArray(r.data) ? r.data : [];

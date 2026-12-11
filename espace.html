@@ -95,6 +95,22 @@ button{font-family:var(--body);cursor:pointer}
 
 /* ===== ONGLET RADAR ===== */
 /* styles dans radar-view.js (partagés avec l'aperçu du dashboard) */
+/* Aperçu flouté de l'option Radar (clients sans Radar) */
+.rd-teaser{display:grid}
+.rd-teaser>*{grid-area:1/1;min-width:0}
+.rd-teaser-flou{filter:blur(7px) saturate(.9);opacity:.55;pointer-events:none;user-select:none;max-height:720px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.rd-teaser-carte{align-self:start;justify-self:center;margin:50px 0 30px;width:min(460px,calc(100% - 24px));position:relative;z-index:1;padding:26px 24px;border-radius:22px;text-align:center;
+  background:linear-gradient(160deg,rgba(79,15,92,.92),rgba(45,6,54,.94));border:1px solid rgba(212,155,255,.3);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rd-teaser-carte .k{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#7BC93A;font-weight:700}
+.rd-teaser-carte h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.45rem;line-height:1.2;margin:10px 0 8px}
+.rd-teaser-carte p{margin:0 0 14px;color:rgba(246,241,250,.78);font-size:.92rem;line-height:1.55}
+.rd-teaser-carte ul{list-style:none;padding:0;margin:0 0 18px;text-align:left;display:grid;gap:8px;font-size:.88rem}
+.rd-teaser-carte li{display:flex;gap:9px;align-items:flex-start}
+.rd-teaser-carte li span{flex-shrink:0}
+.rd-teaser-prix{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:14px}
+.rd-teaser-prix small{display:block;margin-top:4px;font-family:Poppins,sans-serif;font-weight:500;font-size:.8rem;color:rgba(246,241,250,.65)}
+.rd-teaser-carte button{width:100%;padding:13px 18px;border-radius:999px;border:none;font-weight:700;font-size:.95rem;color:#fff;cursor:pointer;background:linear-gradient(120deg,#7B1FA2,#63AF21)}
+.rd-teaser-fb{font-size:.82rem;margin-top:10px;min-height:1.2em}
 
 /* ===== ONGLET IDENTITÉ ===== */
 .card-sub{color:var(--mut);font-size:.88rem;margin:0 0 16px}
@@ -552,11 +568,45 @@ button{font-family:var(--body);cursor:pointer}
       var r = await sb.from('radar_rapports').select('id,semaine,contenu,publie_at').eq('client_id', CLIENT.id).eq('statut','publie').order('semaine',{ ascending:false }).limit(8);
       RADARS = (r && !r.error && Array.isArray(r.data)) ? r.data.filter(function(x){ return x.contenu; }) : [];
     }catch(e){ RADARS = []; }
-    if(!RADARS.length) return;
+    if(!RADARS.length){ radarTeaser(); return; }
     g('nav-radar').style.display='';
     var hc=g('home-radar-card'); if(hc){ hc.style.display=''; g('home-radar-txt').textContent = RADARS[0].contenu.resume || ''; }
     renderRadar(0);
   }
+  // Client SANS Radar (pas inclus dans son pack, option non activée) : aperçu flouté + « Ça m'intéresse »
+  var RADAR_PACKS_INCLUS = ['Essential','Premium'];
+  var RADAR_EXEMPLE = { resume:'Les fêtes approchent : vos clients choisissent maintenant. Voici 3 vidéos simples à filmer cette semaine.',
+    chez_vous:'Votre vidéo « avant / après » a fait 6 fois vos vues habituelles. On reprend ce format.', chez_vous_badge:'×6,2 · 4 800 vues',
+    tendances:[{ titre:'Le geste filmé de tout près', constat:'Dans votre métier, les gros plans sur le geste font 8 fois les vues habituelles.', pour_vous:'Approchez le téléphone de vos mains.', badge:'×8,4 · 52 300 vues' },
+      { titre:'Le avant / après en 10 secondes', constat:'Les vidéos courtes qui montrent le résultat final retiennent jusqu’au bout.', pour_vous:'Finissez toujours sur le résultat.', badge:'×5,1 · 18 900 vues' },
+      { titre:'Les commandes des fêtes', constat:'Les fêtes tombent dans 3 semaines : c’est maintenant que vos clients réservent.', pour_vous:'Dites jusqu’à quand on peut commander.' }],
+    idees:[{ titre:'Votre best-seller, vu du dessus', accroche:'POV : vous commandez chez le meilleur artisan de la ville', plans:['Filmez le produit nu','Montrez le geste clé','Révélez le résultat','Tendez-le à la caméra'], duree:'20 à 30 s', quand:'Mardi, 18 h', badge:'×8,4 · 52 300 vues' },
+      { titre:'Une journée en 15 secondes', accroche:'5 h du matin, l’atelier se réveille', plans:['Ouvrez la porte','Allumez la lumière','Montrez le premier geste'], duree:'15 s', quand:'Jeudi, 12 h' },
+      { titre:'Le compte à rebours des fêtes', accroche:'Plus que 10 jours pour commander', plans:['Montrez le calendrier','Présentez 3 produits','Annoncez la date limite'], duree:'20 s', quand:'Samedi, 10 h' }], sources:[] };
+  async function radarTeaser(){
+    if(RADAR_PACKS_INCLUS.indexOf(CLIENT.pack)>=0) return;   // inclus dans son pack : son premier Radar arrive, pas de pub
+    try{ var r=await sb.from('radar_config').select('actif').eq('client_id', CLIENT.id).maybeSingle(); }catch(e){ return; }
+    if(!r || r.error) return;                                  // lecture impossible : on ne montre rien plutôt qu'une pub à tort
+    if(r.data && r.data.actif) return;                         // option déjà prise : son premier Radar arrive
+    g('nav-radar').style.display='';
+    var lundi=new Date(); lundi.setDate(lundi.getDate()-((lundi.getDay()+6)%7));
+    g('radar-body').innerHTML='<div class="rd-teaser"><div class="rd-teaser-flou" id="rd-teaser-flou" aria-hidden="true"></div>'+
+      '<div class="rd-teaser-carte"><div class="k">Option · Radar tendances</div><h3>Chaque lundi, 3 vidéos prêtes à filmer</h3>'+
+      '<p>On regarde pour vous ce qui marche dans votre métier sur les réseaux, les fêtes et les événements de votre ville. Vous recevez 3 idées concrètes, avec la phrase d’accroche.</p>'+
+      '<ul><li><span>📈</span>Les vidéos de votre métier qui font beaucoup plus de vues que d’habitude</li><li><span>🎬</span>3 idées à filmer seul avec votre téléphone, en moins d’une heure</li><li><span>📅</span>Le bon jour pour publier, selon le calendrier et votre ville</li></ul>'+
+      '<div class="rd-teaser-prix">60\u00A0€ / mois<small>Inclus dans les packs Essential et Premium</small></div>'+
+      '<button type="button" id="rd-teaser-btn" onclick="radarInteret(this)">Ça m’intéresse</button><div class="rd-teaser-fb" id="rd-teaser-fb"></div></div></div>';
+    if(window.RadarView) RadarView.render(g('rd-teaser-flou'), [{ semaine:lundi.toISOString().slice(0,10), contenu:RADAR_EXEMPLE }], 0);
+  }
+  window.radarInteret = async function(btn){
+    var fb=g('rd-teaser-fb'); btn.disabled=true;
+    try{
+      var ins=await sb.from('notifications').insert({ client_id:CLIENT.id, type:'message', titre:'Intérêt : option Radar tendances', contenu:(CLIENT.commerce||'Le client')+' est intéressé(e) par l’option Radar tendances (60 € / mois) — clic depuis son espace.', direction:'client_to_ceo' });
+      if(ins.error) throw ins.error;
+      notifierDWT();
+      btn.textContent='Demande envoyée ✓'; fb.style.color='var(--gl)'; fb.textContent='L’équipe DWT vous recontacte très vite.';
+    }catch(e){ btn.disabled=false; fb.style.color='#e06666'; fb.textContent='Envoi impossible, réessayez ou écrivez-nous dans Messages.'; }
+  };
   // Affichage partagé avec l'aperçu du dashboard : radar-view.js
   window.renderRadar = function(k){ if(window.RadarView) RadarView.render(g('radar-body'), RADARS, k, 'renderRadar'); };
 
