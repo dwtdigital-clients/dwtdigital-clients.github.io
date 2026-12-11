@@ -38,7 +38,8 @@
   .kpi{padding:18px}
   .kpi .lab{color:var(--mut);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
   .kpi .val{font-family:Syne;font-weight:800;font-size:2rem;line-height:1.1;margin-top:6px}
-  .kpi.v .val{color:#d6a7f5} .kpi.p .val{color:var(--blue)} .kpi.c .val{color:var(--lime)} .kpi.t .val{color:#fff}
+  .kpi.v .val{color:#fff} .kpi.p .val{color:#d6a7f5} .kpi.k .val{color:var(--blue)} .kpi.c .val{color:var(--lime)}
+  .kpi .hint{color:var(--mut);font-size:.72rem;margin-top:4px}
   /* grid */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .panel{padding:18px}
@@ -46,7 +47,27 @@
   .panel h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--vio2)}
   /* bar chart jours */
   .chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:8px}
-  .chart .bar{flex:1;background:linear-gradient(180deg,var(--vio2),var(--vio));border-radius:4px 4px 0 0;min-height:2px;position:relative;transition:.2s}
+  .chart .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative}
+  .chart .bar{display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:visible;min-height:2px;position:relative;transition:.2s;background:rgba(255,255,255,.05)}
+  .chart .seg-v{background:linear-gradient(180deg,var(--vio2),var(--vio))}
+  .chart .seg-k{background:var(--blue)}
+  .chart .seg-d{background:var(--lime)}
+  .chart .bar>i{display:block;width:100%}
+  .chart .bar>i:last-of-type{border-radius:4px 4px 0 0}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:var(--mut);margin:-4px 0 10px}
+  .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .xax.all span{flex:1;text-align:center}
+  /* journal */
+  .jr{display:grid;grid-template-columns:9.5em minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) 5.5em;gap:10px;align-items:center;font-size:.84rem;padding:9px 0;border-top:1px solid var(--line)}
+  .jr.h{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;border-top:0;padding-top:0}
+  .jr .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+  .jr .e{display:flex;align-items:center;gap:8px;min-width:0}
+  .jr .e span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jr .x{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+  .pt{width:9px;height:9px;border-radius:50%;flex:none}
+  .pt.d{background:var(--lime);box-shadow:0 0 0 3px rgba(123,201,58,.18)} .pt.k{background:var(--blue)}
+  .chip .pt{display:inline-block;margin-right:7px;vertical-align:0}
+  .jlist{max-height:440px;overflow:auto}
   .chart .bar:hover{filter:brightness(1.25)}
   .chart .bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.62rem;color:var(--mut);white-space:nowrap;opacity:0;transition:.15s;background:#1a0f24;padding:2px 5px;border-radius:5px;pointer-events:none;margin-bottom:4px}
   .chart .bar:hover span{opacity:1}
@@ -75,7 +96,7 @@
   .foot{margin-top:26px;text-align:center;color:var(--mut);font-size:.76rem}
   .foot a{margin:0 8px}
   .hide{display:none!important}
-  @media(max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:1fr} }
+  @media(max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:1fr} .jr{grid-template-columns:7.2em minmax(0,1fr)} .jr .x{display:none} .jr.h{display:none} }
 </style>
 </head>
 <body>
@@ -113,12 +134,13 @@
     <div class="kpis">
       <div class="kpi v glass"><div class="lab">Visiteurs</div><div class="val" id="kVis">–</div></div>
       <div class="kpi p glass"><div class="lab">Pages vues</div><div class="val" id="kPv">–</div></div>
-      <div class="kpi c glass"><div class="lab">Conversions</div><div class="val" id="kConv">–</div></div>
-      <div class="kpi t glass"><div class="lab">Événements</div><div class="val" id="kTot">–</div></div>
+      <div class="kpi k glass"><div class="lab">Clics</div><div class="val" id="kClics">–</div><div class="hint">Commander, Appeler, Instagram…</div></div>
+      <div class="kpi c glass"><div class="lab">Demandes envoyées</div><div class="val" id="kDem">–</div><div class="hint">Commandes et formulaires reçus</div></div>
     </div>
 
     <div class="panel glass" style="margin-bottom:16px">
-      <h2><span class="dot"></span>Visites par jour</h2>
+      <h2><span class="dot"></span>Activité par jour</h2>
+      <div class="legend"><span><b style="background:var(--vio2)"></b>Pages vues</span><span><b style="background:var(--blue)"></b>Clics</span><span><b style="background:var(--lime)"></b>Demandes envoyées</span></div>
       <div class="chart" id="chart"></div>
       <div class="xax" id="xax"></div>
     </div>
@@ -129,8 +151,14 @@
     </div>
 
     <div class="grid" style="margin-top:16px">
-      <div class="panel glass"><h2><span class="dot"></span>Conversions</h2><div class="chips" id="events"></div></div>
+      <div class="panel glass"><h2><span class="dot"></span>Détail des actions</h2><div class="chips" id="events"></div></div>
       <div class="panel glass"><h2><span class="dot"></span>Appareils</h2><div class="chips" id="devices"></div></div>
+    </div>
+
+    <div class="panel glass" style="margin-top:16px">
+      <h2><span class="dot"></span>Journal des actions</h2>
+      <div class="jr h"><span>Date et heure</span><span>Action</span><span>Page</span><span>Source</span><span>Appareil</span></div>
+      <div class="jlist" id="journal"></div>
     </div>
 
     <div class="foot"><a href="/dashboard.html">Dashboard CEO</a> · <a href="/">Site</a></div>
@@ -182,32 +210,46 @@
   function render(d){
     $('kVis').textContent = fmt(d.visiteurs);
     $('kPv').textContent  = fmt(d.pageviews);
-    $('kConv').textContent= fmt(d.conversions);
-    $('kTot').textContent = fmt(d.total);
+    var dem = d.demandes, clk = d.clics;
+    if(dem == null){ dem = 0; clk = 0; Object.keys(d.events || {}).forEach(function(k){ if(DEMANDES[k]) dem += d.events[k]; else clk += d.events[k]; }); }
+    $('kClics').textContent = fmt(clk);
+    $('kDem').textContent = fmt(dem);
     $('periodLabel').textContent = d.days + ' derniers jours';
     $('siteTitle').textContent = 'Statistiques · ' + site;
     var sel = $('siteSel'), known = {}; known[site] = 1; known['dwtdigital.fr'] = 1;
     (d.sites || []).forEach(function(x){ known[x.k] = 1; });
     sel.innerHTML = Object.keys(known).sort().map(function(k){ var kk = String(k).replace(/[<>&"]/g,''); return '<option value="'+kk+'"'+(kk===site?' selected':'')+'>'+kk+'</option>'; }).join('');
 
-    // chart par jour (remplit tous les jours de la période, même à 0)
+    // barres par jour, empilées par type (remplit tous les jours de la période, même à 0)
     var series = [];
     for(var i = d.days - 1; i >= 0; i--){
       var day = new Date(Date.now() - i*86400000).toISOString().slice(0,10);
-      series.push({ day:day, n:(d.parJour && d.parJour[day]) ? d.parJour[day] : 0 });
+      var t = (d.parJourType && d.parJourType[day]) || null;
+      var v = t ? t.vues : ((d.parJour && d.parJour[day]) || 0), k = t ? t.clics : 0, dd = t ? t.demandes : 0;
+      series.push({ day:day, v:v, k:k, d:dd, n:v+k+dd });
     }
     var max = series.reduce(function(m,x){ return Math.max(m,x.n); }, 0) || 1;
     $('chart').innerHTML = series.map(function(x){
       var h = Math.round((x.n / max) * 100);
       var lab = x.day.slice(8,10) + '/' + x.day.slice(5,7);
-      return '<div class="bar" style="height:'+Math.max(h,x.n>0?4:1)+'%"><span>'+lab+' · '+x.n+'</span></div>';
+      var seg = function(n, c){ return n ? '<i class="'+c+'" style="height:'+(n/x.n*100)+'%"></i>' : ''; };
+      var tip = lab + ' · ' + x.v + ' vue' + (x.v>1?'s':'') + ' · ' + x.k + ' clic' + (x.k>1?'s':'') + ' · ' + x.d + ' demande' + (x.d>1?'s':'');
+      return '<div class="col" title="'+tip+'"><div class="bar" style="height:'+Math.max(h,x.n>0?4:1)+'%">'+seg(x.v,'seg-v')+seg(x.k,'seg-k')+seg(x.d,'seg-d')+'<span>'+tip+'</span></div></div>';
     }).join('');
-    var first = series[0].day, last = series[series.length-1].day;
-    $('xax').innerHTML = '<span>'+first.slice(8,10)+'/'+first.slice(5,7)+'</span><span>'+last.slice(8,10)+'/'+last.slice(5,7)+'</span>';
+    var xa = $('xax');
+    if(series.length <= 14){
+      xa.classList.add('all');
+      xa.innerHTML = series.map(function(x){ return '<span>'+x.day.slice(8,10)+'/'+x.day.slice(5,7)+'</span>'; }).join('');
+    } else {
+      xa.classList.remove('all');
+      var first = series[0].day, last = series[series.length-1].day;
+      xa.innerHTML = '<span>'+first.slice(8,10)+'/'+first.slice(5,7)+'</span><span>'+last.slice(8,10)+'/'+last.slice(5,7)+'</span>';
+    }
 
     rows('sources', d.topSources, 'Aucune source pour l\'instant.');
     rows('pages', d.topPages, 'Aucune page vue pour l\'instant.');
-    chips('events', d.events, 'Aucune conversion encore. Une commande, un appel, un clic « Commander » ou « Audit » apparaîtra ici.', EVT);
+    chips('events', d.events, 'Aucune action encore. Une commande, un appel, un clic « Commander » ou « Audit » apparaîtra ici.', EVT);
+    journal(d.journal);
     chips('devices', d.devices, 'Pas de données appareil.');
   }
 
@@ -231,7 +273,23 @@
     keys.sort(function(a,b){ return obj[b]-obj[a]; });
     el.innerHTML = keys.map(function(k){
       var kk = String((labels && labels[k]) || k).replace(/[<>&]/g,'');
-      return '<div class="chip">'+kk+' <b>'+fmt(obj[k])+'</b></div>';
+      var dot = labels === EVT ? '<i class="pt '+(DEMANDES[k]?'d':'k')+'"></i>' : '';
+      return '<div class="chip">'+dot+kk+' <b>'+fmt(obj[k])+'</b></div>';
+    }).join('');
+  }
+
+  var DEMANDES = { commande:1, form_submit:1 };
+  var esc = function(x){ return String(x == null ? '' : x).replace(/[<>&"']/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var DT = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', weekday:'short', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  function journal(list){
+    var el = $('journal');
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Le journal daté apparaîtra après la mise à jour du serveur.</div>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted" style="padding:10px 0">Aucune action sur la période.</div>'; return; }
+    el.innerHTML = list.map(function(r){
+      var t = r.ts ? DT.format(new Date(r.ts)).replace(' ', ' ') : '';
+      var dem = !!DEMANDES[r.event];
+      return '<div class="jr"><span class="t">'+esc(t)+'</span><span class="e"><i class="pt '+(dem?'d':'k')+'"></i><span>'+esc(EVT[r.event] || r.event)+'</span></span>'+
+             '<span class="x">'+esc(r.page || '—')+'</span><span class="x">'+esc(r.source || '—')+'</span><span class="x">'+esc(r.device || '—')+'</span></div>';
     }).join('');
   }
 
