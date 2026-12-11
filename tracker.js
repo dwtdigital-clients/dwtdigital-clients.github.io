@@ -33,6 +33,18 @@
     } catch (e) { return "direct"; }
   }
 
+  // Source lue UNE fois à l'arrivée (avant de nettoyer l'adresse) : les clics et commandes
+  // faits ensuite sur la même page gardent la bonne source (TikTok, Instagram…).
+  var SOURCE0 = source();
+  // Le visiteur ne voit jamais « ?utm_source=… » : on l'efface de la barre d'adresse (sans recharger).
+  try {
+    var u0 = new URL(location.href), sale = false;
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      if (u0.searchParams.has(k)) { u0.searchParams.delete(k); sale = true; }
+    });
+    if (sale && history.replaceState) history.replaceState(history.state, "", u0.pathname + (u0.search === "?" ? "" : u0.search) + u0.hash);
+  } catch (e) {}
+
   function device() {
     try {
       var w = window.innerWidth || document.documentElement.clientWidth || 0;
@@ -60,7 +72,7 @@
         site: (location.hostname || "").replace(/^www\./, ""),
         page: location.pathname || "/",
         referrer: (document.referrer || "").slice(0, 300),
-        source: source(),
+        source: SOURCE0,
         device: device()
       });
       // text/plain => requete CORS "simple" (pas de preflight) => sendBeacon fiable au unload
