@@ -359,6 +359,12 @@ button{font-family:var(--body);cursor:pointer}
 .rdc-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);font-size:.86rem;cursor:pointer}
 .rdc-chip input{accent-color:#7B1FA2}
 .pubm-field .rdc-chip{display:inline-flex;text-transform:none;letter-spacing:0;margin:0;font-size:.86rem;color:var(--ink)}
+.pubm-field .rdc-chip input{width:16px;height:16px;padding:0;margin:0;border:0;background:none;flex-shrink:0}
+.rdc-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rdc-how div{padding:12px 13px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:.8rem;line-height:1.45;color:var(--mut)}
+.rdc-how b{display:block;font-family:var(--disp);font-size:.86rem;color:var(--ink);margin-bottom:3px}
+.rdc-how i{font-style:normal;color:#7BC93A;font-weight:700;margin-right:4px}
+@media(max-width:640px){.rdc-how{grid-template-columns:1fr}}
 .rdc-chip em{font-style:normal;font-size:.7rem;color:#e8a33d}
 .pubm-field textarea{width:100%;font-family:inherit;font-size:.92rem;padding:11px 13px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(255,255,255,.05);color:#fff;min-height:64px;resize:vertical}
 .rdc-refs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -786,7 +792,7 @@ button{font-family:var(--body);cursor:pointer}
           dcf.trouves = dcf.comptes_ref.length - n0;
         }
         window.DEMO_RDC[body.client_id] = dcf;
-        return { ok:true, data:{ config: JSON.parse(JSON.stringify(dcf)), client: dcl, packs_inclus:['Essential','Premium'] } };
+        return { ok:true, data:{ config: JSON.parse(JSON.stringify(dcf)), client: dcl, packs_inclus:['Essential','Premium','Tous les packs'] } };
       }
       if (path === '/admin/modifications') return { ok:true, data: DATA.modifications };
       if (path === '/admin/update-modification') return { ok:true, data:{ updated:true } }; // la mutation locale est faite par l'appelant
@@ -1988,8 +1994,12 @@ button{font-family:var(--body);cursor:pointer}
     var nAtt = refs.filter(function(r){ return r.statut!=='refuse' && r.reseau==='tiktok' && !r.mesures; }).length;
     var v = function(k){ return rdcA(cf[k]||''); };
     var res = function(k,lbl,em){ return '<label class="rdc-chip"><input type="checkbox" data-res="'+k+'"'+(cf.reseaux.indexOf(k)>=0?' checked':'')+'> '+lbl+(em?' <em>'+em+'</em>':'')+'</label>'; };
-    var h = '<label class="rdc-sw"><input type="checkbox" id="rdc-actif"'+(cf.actif?' checked':'')+'><span><b>Radar actif</b><small>'+
-      (inclus ? 'Inclus dans le pack '+esc(cl.pack)+'.' : 'Pas inclus dans '+(cl.pack ? 'le pack '+esc(cl.pack) : 'son pack')+' : option à 60 €/mois. Tant que c’est décoché, le client voit un aperçu flouté de l’option dans son espace.')+
+    var h = '<div class="rdc-how"><div><b><i>1</i>Tu règles ici</b>Ce que le Radar surveille pour ce client, puis « Enregistrer ».</div>'+
+      '<div><b><i>2</i>Dimanche 19 h</b>Ton Mac lit les vidéos des comptes cochés plus bas (il doit être allumé).</div>'+
+      '<div><b><i>3</i>Lundi</b>Le brouillon arrive dans l’onglet Radar : tu relis, puis « Publier » → le client le reçoit.</div></div>';
+    h += '<label class="rdc-sw"><input type="checkbox" id="rdc-actif"'+(cf.actif?' checked':'')+'><span><b>Radar actif</b><small>'+
+      (inclus ? 'Inclus dans '+(cl.pack==='Tous les packs' ? 'son offre (tous les packs)' : 'le pack '+esc(cl.pack))+'.' :
+        (cf.actif ? 'Option à 60 €/mois activée pour ce client.' : 'Pas inclus dans '+(cl.pack ? 'le pack '+esc(cl.pack) : 'son pack')+' : option à 60 €/mois. Tant que c’est décoché, le client voit un aperçu flouté de l’option dans son espace.'))+
       (cf.nouveau ? ' <span style="color:#e8a33d">Pas encore enregistré.</span>' : '')+'</small></span></label>';
     h += '<div class="pubm-field"><label>Réseaux suivis</label><div class="rdc-chips">'+res('tiktok','TikTok')+res('instagram','Instagram','bientôt')+'</div></div>';
     h += '<div class="pubm-row"><div class="pubm-field"><label>Compte TikTok du client</label><input id="rdc-tiktok" placeholder="vide s’il n’en a pas" value="'+v('tiktok')+'"></div>'+
@@ -2034,7 +2044,7 @@ button{font-family:var(--body);cursor:pointer}
     var m=g('rdc'); m.classList.add('on'); m.setAttribute('aria-hidden','false');
     var r = await api('/admin/radar-config', { client_id:id });
     if(!r.ok){ g('rdc-body').innerHTML='<p class="pubm-note warn">'+esc(r.error||'Erreur')+'</p>'; return; }
-    RDC = { client:r.data.client||c, config:r.data.config||{}, inclus:r.data.packs_inclus||['Essential','Premium'] };
+    RDC = { client:r.data.client||c, config:r.data.config||{}, inclus:r.data.packs_inclus||['Essential','Premium','Tous les packs'] };
     rdcRendre();
   };
   window.rdcFermer = function(){ var m=g('rdc'); m.classList.remove('on'); m.setAttribute('aria-hidden','true'); RDC=null; };
