@@ -152,7 +152,7 @@
 
     <div class="grid" style="margin-top:16px">
       <div class="panel glass"><h2><span class="dot"></span>Détail des actions</h2><div class="chips" id="events"></div></div>
-      <div class="panel glass"><h2><span class="dot"></span>Appareils</h2><div class="chips" id="devices"></div></div>
+      <div class="panel glass"><h2><span class="dot"></span>Appareils utilisés</h2><div class="chips" id="devices"></div></div>
     </div>
 
     <div class="panel glass" style="margin-top:16px">
@@ -246,20 +246,20 @@
       xa.innerHTML = '<span>'+first.slice(8,10)+'/'+first.slice(5,7)+'</span><span>'+last.slice(8,10)+'/'+last.slice(5,7)+'</span>';
     }
 
-    rows('sources', d.topSources, 'Aucune source pour l\'instant.');
+    rows('sources', d.topSources, 'Aucune source pour l\'instant.', SRC);
     rows('pages', d.topPages, 'Aucune page vue pour l\'instant.');
     chips('events', d.events, 'Aucune action encore. Une commande, un appel, un clic « Commander » ou « Audit » apparaîtra ici.', EVT);
     journal(d.journal);
-    chips('devices', d.devices, 'Pas de données appareil.');
+    chips('devices', d.devices, 'Pas de données appareil.', DEV);
   }
 
-  function rows(id, list, empty){
+  function rows(id, list, empty, labels){
     var el = $(id);
     if(!list || !list.length){ el.innerHTML = '<div class="muted">'+empty+'</div>'; return; }
     var max = list[0].c || 1;
     el.innerHTML = list.map(function(it){
       var pct = Math.round((it.c / max) * 100);
-      var k = String(it.k).replace(/[<>&]/g, '');
+      var k = String((labels && labels[it.k]) || it.k).replace(/[<>&"]/g, '');
       return '<div class="rl"><div class="k" title="'+k+'">'+k+'</div><div class="c">'+fmt(it.c)+'</div>'+
              '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
     }).join('');
@@ -279,6 +279,8 @@
   }
 
   var DEMANDES = { commande:1, form_submit:1 };
+  var DEV = { mobile:'📱 Téléphone', desktop:'💻 Ordinateur', tablet:'Tablette' };
+  var SRC = { direct:'Direct (lien tapé, appli, favori)', interne:'Navigation dans le site', ig:'Instagram', instagram:'Instagram', facebook:'Facebook', fb:'Facebook', tiktok:'TikTok', google:'Google', 'google-fiche':'Fiche Google', linkedin:'LinkedIn', youtube:'YouTube', bing:'Bing', twitter:'X (Twitter)' };
   var esc = function(x){ return String(x == null ? '' : x).replace(/[<>&"']/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var DT = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', weekday:'short', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
   function journal(list){
