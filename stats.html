@@ -63,6 +63,9 @@
   .jr .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
   .jr .e{display:flex;align-items:center;gap:8px;min-width:0}
   .jr .e span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jr .e small{display:block;color:var(--mut);font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jr .e .et{min-width:0;display:block}
+  h3.sub{font-size:.78rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
   .jr .x{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
   .pt{width:9px;height:9px;border-radius:50%;flex:none}
   .pt.d{background:var(--lime);box-shadow:0 0 0 3px rgba(123,201,58,.18)} .pt.k{background:var(--blue)}
@@ -151,7 +154,8 @@
     </div>
 
     <div class="grid" style="margin-top:16px">
-      <div class="panel glass"><h2><span class="dot"></span>Détail des actions</h2><div class="chips" id="events"></div></div>
+      <div class="panel glass"><h2><span class="dot"></span>Détail des actions</h2><div class="chips" id="events"></div>
+        <h3 class="sub">Boutons les plus cliqués</h3><div id="boutons"></div></div>
       <div class="panel glass"><h2><span class="dot"></span>Appareils utilisés</h2><div class="chips" id="devices"></div></div>
     </div>
 
@@ -250,6 +254,7 @@
     rows('pages', d.topPages, 'Aucune page vue pour l\'instant.');
     chips('events', d.events, 'Aucune action encore. Une commande, un appel, un clic « Commander » ou « Audit » apparaîtra ici.', EVT);
     journal(d.journal);
+    boutons(d.boutons);
     chips('devices', d.devices, 'Pas de données appareil.', DEV);
   }
 
@@ -290,9 +295,22 @@
     el.innerHTML = list.map(function(r){
       var t = r.ts ? DT.format(new Date(r.ts)).replace(' ', ' ') : '';
       var dem = !!DEMANDES[r.event];
-      return '<div class="jr"><span class="t">'+esc(t)+'</span><span class="e"><i class="pt '+(dem?'d':'k')+'"></i><span>'+esc(EVT[r.event] || r.event)+'</span></span>'+
-             '<span class="x">'+esc(r.page || '—')+'</span><span class="x">'+esc(r.source || '—')+'</span><span class="x">'+esc(r.device || '—')+'</span></div>';
+      return '<div class="jr"><span class="t">'+esc(t)+'</span><span class="e"><i class="pt '+(dem?'d':'k')+'"></i><span class="et"><span>'+esc(EVT[r.event] || r.event)+'</span>'+
+             (r.detail ? '<small>'+esc(r.detail)+'</small>' : '')+'</span></span>'+
+             '<span class="x">'+esc(r.page || '—')+'</span><span class="x">'+esc(SRC[r.source] || r.source || '—')+'</span><span class="x">'+esc(DEV[r.device] || r.device || '—')+'</span></div>';
     }).join('');
+  }
+
+  // Classement des boutons cliqués (clé « évènement|nom du bouton » renvoyée par le serveur)
+  var EVT_COURT = { cta_clic:'Commander', appel:'Appeler', email:'Email', reseau:'Réseau social', itineraire:'Itinéraire', audit_click:'Audit' };
+  function boutons(list){
+    var el = $('boutons');
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted">Les prochains clics afficheront ici le bouton exact (ex. « Carte Jardin de roses »).</div>'; return; }
+    rows('boutons', list.map(function(it){
+      var i = it.k.indexOf('|'), ev = it.k.slice(0, i), nom = it.k.slice(i + 1);
+      return { k: nom + ' · ' + (EVT_COURT[ev] || ev), c: it.c };
+    }), '');
   }
 
   // site

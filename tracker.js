@@ -64,7 +64,23 @@
     } catch (e) { return false; }
   }
 
-  function send(event) {
+  // Nom lisible du bouton cliqué : repère posé dans le site (data-repere), sinon texte du bouton + zone de la page.
+  function nomBouton(a) {
+    try {
+      var r = a.closest("[data-repere]");
+      if (r) return r.getAttribute("data-repere").replace(/\s+/g, " ").trim().slice(0, 80);
+      var t = (a.getAttribute("aria-label") || a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40);
+      var zone = a.closest("header, nav") ? "en-tête" : a.closest("footer") ? "pied de page" : "";
+      if (!zone) {
+        var sec = a.closest("section, article, form, main");
+        var h = sec && sec.querySelector("h1, h2, h3");
+        zone = h ? "« " + h.textContent.replace(/\s+/g, " ").trim().slice(0, 30) + " »" : "";
+      }
+      return (t + (zone ? " · " + zone : "")).slice(0, 80) || null;
+    } catch (e) { return null; }
+  }
+
+  function send(event, detail) {
     if (!consentOK()) return;
     try {
       var payload = JSON.stringify({
@@ -73,7 +89,8 @@
         page: location.pathname || "/",
         referrer: (document.referrer || "").slice(0, 300),
         source: SOURCE0,
-        device: device()
+        device: device(),
+        detail: detail || null
       });
       // text/plain => requete CORS "simple" (pas de preflight) => sendBeacon fiable au unload
       var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
@@ -124,17 +141,17 @@
     if (!a) return;
     var href = (a.getAttribute("href") || "").toLowerCase();
     var txt = (a.textContent || "").toLowerCase();
-    if (href.indexOf("tel:") === 0) return send("appel");
-    if (href.indexOf("mailto:") === 0) return send("email");
-    if (/instagram\.com|facebook\.com|tiktok\.com|linkedin\.com|youtube\.com|pinterest\./.test(href)) return send("reseau");
-    if (/maps\.app|google\.[a-z.]+\/maps|waze\.com/.test(href)) return send("itineraire");
-    if (a.tagName === "A" && /commander|r[ée]server|devis|prendre rendez-vous/.test(txt + " " + href)) return send("cta_clic");
+    if (href.indexOf("tel:") === 0) return send("appel", nomBouton(a));
+    if (href.indexOf("mailto:") === 0) return send("email", nomBouton(a));
+    if (/instagram\.com|facebook\.com|tiktok\.com|linkedin\.com|youtube\.com|pinterest\./.test(href)) return send("reseau", nomBouton(a));
+    if (/maps\.app|google\.[a-z.]+\/maps|waze\.com/.test(href)) return send("itineraire", nomBouton(a));
+    if (a.tagName === "A" && /commander|r[ée]server|devis|prendre rendez-vous/.test(txt + " " + href)) return send("cta_clic", nomBouton(a));
   }, true);
 
   if (!EXEMPT) document.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest("a, button") : null;
     if (!el) return;
     var t = ((el.textContent || "") + " " + (el.getAttribute("href") || "") + " " + (el.getAttribute("data-dwt") || "")).toLowerCase();
-    if (t.indexOf("audit") >= 0) send("audit_click");
+    if (t.indexOf("audit") >= 0) send("audit_click", nomBouton(el));
   }, true);
 })();
