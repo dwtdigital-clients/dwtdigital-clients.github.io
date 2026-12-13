@@ -819,7 +819,7 @@ button{font-family:var(--body);cursor:pointer}
       if (path === '/admin/clients') return { ok:true, data: DATA.clients };
       if (path === '/admin/radar-config' || path === '/admin/radar-config-save' || path === '/admin/radar-chercher'){
         var dcl = clientById(body.client_id) || {}; window.DEMO_RDC = window.DEMO_RDC || {};
-        var dcf = window.DEMO_RDC[body.client_id] || { actif:['Essential','Premium'].indexOf(dcl.pack)>=0, reseaux:['tiktok'], tiktok:'', instagram:'', metier:dcl.secteur||'', produits:'', objectif:'', inspirations:'', comptes_ref:[], nouveau:true };
+        var dcf = window.DEMO_RDC[body.client_id] || { actif:['Essential','Premium'].indexOf(dcl.pack)>=0, reseaux:['tiktok'], tiktok:'', instagram:'', email:'', metier:dcl.secteur||'', produits:'', objectif:'', inspirations:'', comptes_ref:[], nouveau:true };
         if (path !== '/admin/radar-config'){ dcf = JSON.parse(JSON.stringify(body.config)); delete dcf.nouveau; delete dcf.trouves; }
         if (path === '/admin/radar-chercher'){
           var fx = [['temascake',41200,18900,9.8,24,2],['adopteuncake',8800,5200,7.1,9,4],['lapatisseriedebrunette',152000,31000,6.2,40,3],['foodloove_fr',2100000,96000,4.1,85,1],['my_delicious_bakery',6400,2100,11.5,6,6],['cook.nza',64000,22000,8.9,31,2],['vieuxcompte_gateaux',3100,900,3.2,1,120],['bentocakeatelier95',null,null,null,null,null]];
@@ -2041,6 +2041,8 @@ button{font-family:var(--body);cursor:pointer}
     h += '<div class="pubm-field"><label>Réseaux suivis</label><div class="rdc-chips">'+res('tiktok','TikTok')+res('instagram','Instagram','bientôt')+'</div></div>';
     h += '<div class="pubm-row"><div class="pubm-field"><label>Compte TikTok du client</label><input id="rdc-tiktok" placeholder="vide s’il n’en a pas" value="'+v('tiktok')+'"></div>'+
          '<div class="pubm-field"><label>Compte Instagram du client</label><input id="rdc-instagram" placeholder="vide s’il n’en a pas" value="'+v('instagram')+'"></div></div>';
+    h += '<div class="pubm-field"><label>E-mail de réception du Radar</label><input id="rdc-email" type="email" autocomplete="off" placeholder="'+rdcA(cl.email||'adresse du client')+'" value="'+v('email')+'">'+
+         '<p class="pubm-note" style="margin-top:6px">Le Radar part à cette adresse quand tu cliques « Publier ». Vide = e-mail de son compte ('+esc(cl.email||'aucun')+').</p></div>';
     h += '<div class="pubm-row"><div class="pubm-field"><label>Métier</label><input id="rdc-metier" placeholder="ex. pâtissière à domicile" value="'+v('metier')+'"></div>'+
          '<div class="pubm-field"><label>Produits phares</label><input id="rdc-produits" placeholder="ex. bento cakes, layer cakes" value="'+v('produits')+'"></div></div>';
     h += '<div class="pubm-field"><label>Objectif du client</label><input id="rdc-objectif" list="rdc-obj-list" placeholder="ex. remplir les commandes de Noël" value="'+v('objectif')+'">'+
@@ -2068,7 +2070,7 @@ button{font-family:var(--body);cursor:pointer}
     var cf = RDC.config;
     cf.actif = g('rdc-actif').checked;
     cf.reseaux = [].slice.call(document.querySelectorAll('#rdc-body [data-res]')).filter(function(x){ return x.checked; }).map(function(x){ return x.getAttribute('data-res'); });
-    ['tiktok','instagram','metier','produits','objectif','inspirations'].forEach(function(k){ var e=g('rdc-'+k); if(e) cf[k]=e.value.trim(); });
+    ['tiktok','instagram','email','metier','produits','objectif','inspirations'].forEach(function(k){ var e=g('rdc-'+k); if(e) cf[k]=e.value.trim(); });
     (cf.comptes_ref||[]).forEach(function(r,i){ var e=g('rdc-ref-'+i); if(e && r.statut!=='refuse') r.statut = e.checked ? 'valide' : 'propose'; });
     return cf;
   }
@@ -2140,7 +2142,7 @@ button{font-family:var(--body);cursor:pointer}
     el.innerHTML = head + RADAR.map(function(x, i){
       var cl = x.clients || {}, c = x.contenu || null;
       var top = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>'+esc(cl.commerce||'—')+' · semaine du '+esc(fmtDate(x.semaine))+'</b>'+radarBadge(x.statut)+'</div>'+
-        '<p style="margin:4px 0 10px;font-size:.82rem;color:#9a93a5">'+(x.genere_at?'Rédigé '+esc(fmtDate(x.genere_at)):'')+(x.publie_at?' · publié '+esc(fmtDate(x.publie_at)):'')+(x.envoye_at?' · e-mail envoyé à '+esc(cl.email||''):'')+'</p>';
+        '<p style="margin:4px 0 10px;font-size:.82rem;color:#9a93a5">'+(x.genere_at?'Rédigé '+esc(fmtDate(x.genere_at)):'')+(x.publie_at?' · publié '+esc(fmtDate(x.publie_at)):'')+(x.envoye_at?' · e-mail envoyé à '+esc(x.dest||cl.email||''):(x.statut==='brouillon'?' · sera envoyé à '+esc(x.dest||cl.email||'?'):''))+'</p>';
       if(x.statut==='erreur') return '<div class="card" style="margin-bottom:14px">'+top+'<p style="color:#e06666;font-size:.86rem">'+esc(x.erreur||'')+'</p><button type="button" class="btn-primary" onclick="radarRegen(\''+x.id+'\',this)">↻ Régénérer</button></div>';
       if(!c) return '<div class="card" style="margin-bottom:14px">'+top+'<p class="empty" style="margin:0">Rédaction en cours (quelques minutes)…</p></div>';
       var P = 'rd'+i+'-';
@@ -2195,7 +2197,7 @@ button{font-family:var(--body);cursor:pointer}
   window.radarRegen = async function(id, btn){ if(!confirm('Régénérer ce Radar ? Le brouillon actuel (et tes corrections) sera remplacé.')) return; btn.disabled=true; var r = await api('/admin/radar-regenerer', { id:id }); if(r.ok) loadRadar(); else { btn.disabled=false; alert('Échec : '+(r.error||'')); } };
   window.radarPublier = async function(i, btn){
     var x = RADAR[i], cl = x.clients || {};
-    if(!confirm('Publier ce Radar pour '+(cl.commerce||'le client')+' ?\n\n• visible tout de suite dans son espace client\n• e-mail envoyé à '+(cl.email||'?')+' (copie pour toi)')) return;
+    if(!confirm('Publier ce Radar pour '+(cl.commerce||'le client')+' ?\n\n• visible tout de suite dans son espace client\n• e-mail envoyé à '+(x.dest||cl.email||'?')+' (copie pour toi)\n\n(adresse modifiable : fiche client → 📡 Radar)')) return;
     btn.disabled=true; var s = await radarSaveRaw(i); if(!s.ok){ btn.disabled=false; radarFb(i,'Échec enregistrement : '+(s.error||'')); return; }
     var r = await api('/admin/radar-publier', { id:x.id, confirmer:true });
     if(r.ok){ loadRadar(); } else { btn.disabled=false; radarFb(i, 'Échec : '+(r.error||'')); }
