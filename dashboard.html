@@ -227,15 +227,16 @@ button{font-family:var(--body);cursor:pointer}
 .nc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 /* Publications multi-réseaux : cases + heure + réseau mis en avant, onglets d'aperçu */
 .field label small{font-weight:500;color:#8a8296;letter-spacing:0}
-.pubr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.pubr-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:13px;border:1px solid var(--border);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+.pubr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pubr-item{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:13px;border:1px solid var(--border);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
 .pubr-item.on{border-color:rgba(176,107,214,.55);background:rgba(123,31,162,.14)}
-.field .pubr-chk,.pubr-chk{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink);margin:0!important;letter-spacing:0!important;min-width:max-content}
+.field .pubr-chk,.pubr-chk{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink);margin:0!important;letter-spacing:0!important;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pubr-chk input{width:16px!important;height:16px;padding:0!important;margin:0;accent-color:#7B1FA2;flex:none}
 .pubr-ico{display:inline-flex;width:20px;height:20px;flex:none;border-radius:5px;overflow:hidden}
 .pubr-ico svg{width:100%;height:100%;display:block}
 .pubr-item input[type=time]{width:92px!important;padding:6px 8px!important;border-radius:9px!important;font-size:.84rem!important;color-scheme:dark}
-.pubr-item:not(.on) input[type=time],.pubr-item:not(.on) .pubr-star{visibility:hidden}
+.pubr-item:not(.on) input[type=time],.pubr-item:not(.on) .pubr-star{display:none}
+.pubr-item{min-height:48px}
 .pubr-star{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid var(--border);background:transparent;color:#6f6880;font-size:15px;line-height:1;cursor:pointer}
 .pubr-star.on{color:#ffd27a;border-color:rgba(255,210,122,.55);background:rgba(255,210,122,.1)}
 .pubr-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto 12px}
@@ -247,6 +248,114 @@ button{font-family:var(--body);cursor:pointer}
 .pubr-sum .pubr-ico{width:16px;height:16px;border-radius:4px}
 #pub-legende{width:100%;min-height:110px;padding:13px 15px;border-radius:13px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);font-size:.95rem;font-family:var(--body);resize:vertical}
 #pub-legende:focus{outline:none;border-color:var(--acc)}
+.pub-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.pub-top .btn-primary{width:auto;padding:12px 20px}
+.pubcl-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:thin}
+.pubcl{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:13px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--ink);font-size:.86rem;font-weight:600;cursor:pointer}
+.pubcl b{color:var(--mut);font-weight:600}
+.pubcl i{font-style:normal;background:#63AF21;color:#0a0014;font-size:.7rem;font-weight:700;border-radius:999px;padding:1px 7px}
+.pubcl.on{border-color:rgba(176,107,214,.75);background:rgba(123,31,162,.3)}
+.pubcl.vide{opacity:.55}
+.pub-resume{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.84rem;color:var(--mut)}
+.pub-resume b{color:var(--ink);margin-right:2px}
+.pub-resume .sep{opacity:.4}
+.pubr-a{border:0;border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:700;cursor:pointer}
+.pubr-a.vert{background:rgba(99,175,33,.2);color:#8fd94f}
+.pubr-a.orange{background:rgba(232,163,61,.18);color:#f0b45a}
+.pubv{display:inline-flex;border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.pubv button{border:0;background:transparent;color:var(--mut);padding:7px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+.pubv button.on{background:rgba(123,31,162,.35);color:var(--ink)}
+.pubk-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:start}
+.pubk-col{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:120px;scroll-margin:16px;transition:box-shadow .3s}
+.pubk-col.chaud{border-color:rgba(99,175,33,.45);background:rgba(99,175,33,.06)}
+.pubk-col.focus{box-shadow:0 0 0 2px rgba(123,201,58,.8)}
+.pubk-h{display:grid;grid-template-columns:1fr auto;gap:1px 8px;padding:2px 4px 6px}
+.pubk-h b{font-family:var(--disp);font-size:.9rem}
+.pubk-h span{background:rgba(255,255,255,.1);border-radius:999px;padding:0 8px;font-size:.75rem;font-weight:700;align-self:center}
+.pubk-h small{grid-column:1/-1;color:#8a8296;font-size:.72rem}
+.pubk-vide{color:#6f6880;font-size:.8rem;text-align:center;padding:18px 0}
+.pubk{display:flex;gap:10px;width:100%;text-align:left;padding:9px;border-radius:13px;border:1px solid rgba(255,255,255,.09);background:rgba(20,4,32,.65);color:var(--ink);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
+.pubk:hover{border-color:rgba(176,107,214,.7);transform:translateY(-1px)}
+.pubk-th{position:relative;flex:none;width:52px;height:74px;border-radius:9px;background:#2a1636 center/cover no-repeat;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pubk-th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pubk-th span{position:relative;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:.62rem;display:flex;align-items:center;justify-content:center}
+.pubk-th i{position:absolute;right:3px;bottom:3px;font-style:normal;background:rgba(0,0,0,.6);color:#fff;font-size:.62rem;border-radius:6px;padding:0 4px}
+.pubk-th.vide{color:#8a8296;font-size:.8rem;font-weight:700}
+.pubk-b{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.pubk-l{display:flex;align-items:center;gap:3px}
+.pubk-l .pubr-ico{width:16px;height:16px;border-radius:4px}
+.pubk-l small{margin-left:5px;color:#8a8296;font-size:.7rem}
+.pubk-c{font-size:.8rem}
+.pubk-d{font-size:.78rem;font-weight:600;color:#d7c9e6}
+.pubk-t{font-size:.74rem;color:var(--mut);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pubk-m{font-size:.72rem;color:#f0b45a;line-height:1.35}
+.pubk-tag{font-style:normal;font-size:.7rem;font-weight:700;border-radius:999px;padding:2px 8px;align-self:flex-start}
+.pubk-tag.vert{background:rgba(99,175,33,.2);color:#8fd94f}
+.pubk-tag.orange{background:rgba(232,163,61,.18);color:#f0b45a}
+.pubk.al-rouge{border-color:rgba(255,90,90,.65)}
+.pubk.al-orange{border-color:rgba(232,163,61,.6)}
+.pubk-tag.rouge{background:rgba(255,90,90,.18);color:#ff8a8a}
+.snav-badge.alerte{background:#e5484d;color:#fff}
+.pubal{border:1px solid rgba(232,163,61,.4);background:rgba(232,163,61,.07);border-radius:14px;padding:10px 12px;margin-bottom:14px;display:grid;gap:6px}
+.pubal.rouge{border-color:rgba(255,90,90,.45);background:rgba(255,90,90,.06)}
+.pubal-h{font-size:.88rem}
+.pubal-h small{color:var(--mut);margin-left:8px;font-size:.78rem}
+.pubal-i{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;justify-content:space-between;padding:7px 9px;border-radius:10px;background:rgba(10,2,16,.45);font-size:.82rem}
+.pubal-t{display:flex;align-items:center;gap:6px;flex:1;min-width:220px;flex-wrap:wrap}
+.pubal-t .pubr-ico{width:15px;height:15px;border-radius:4px}
+.pubal-t .pt{width:8px;height:8px;border-radius:50%;background:#e8a33d;flex:none}
+.pubal-i.rouge .pt{background:#ff5a5a}
+.pubal-b{display:flex;gap:6px}
+.pubal-b button,.pubal-plus{border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);border-radius:9px;padding:5px 10px;font:inherit;font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.pubal-b button.go{background:rgba(123,31,162,.55);border-color:rgba(176,107,214,.6)}
+.pubal-plus{justify-self:start;background:none;border:0;color:var(--mut);padding:2px 4px}
+.pub-al{margin:-4px 0 12px;padding:7px 10px;border-radius:10px;font-size:.82rem;background:rgba(232,163,61,.12);color:#f0b45a}
+.pub-al.rouge{background:rgba(255,90,90,.12);color:#ff8a8a}
+.pub-carte.flash{box-shadow:0 0 0 2px rgba(123,201,58,.85)}
+.pubcal-nav{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.pubcal-nav b{font-family:var(--disp);font-size:1.05rem;min-width:150px;text-align:center;text-transform:capitalize}
+.pubcal-nav button{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer;font:inherit;font-size:.82rem}
+.pubcal-nav small{color:var(--mut);font-size:.78rem;margin-left:4px}
+.pubcal-leg{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;font-size:.74rem;color:var(--mut)}
+.pubcal-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pubcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pubcal-wd{font-size:.7rem;color:#8a8296;text-align:center;padding:2px 0;text-transform:uppercase;letter-spacing:.05em}
+.pubcal-d{min-height:98px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pubcal-d.hors{opacity:.38}
+.pubcal-d.auj{border-color:rgba(123,201,58,.7);background:rgba(99,175,33,.06)}
+.pubcal-n{font-size:.78rem;font-weight:700;color:#cfc4dc}
+.pubcal-d.auj .pubcal-n{color:#8fd94f}
+.pubcal-lg{display:none}
+.pubcalk{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;border:0;border-left:3px solid #b48ad0;border-radius:7px;background:rgba(20,4,32,.85);color:var(--ink);font:inherit;font-size:.72rem;padding:4px 6px;cursor:pointer;text-align:left;min-width:0}
+.pubcalk:hover{background:rgba(123,31,162,.4)}
+.pubcalk.traiter{border-left-color:#7BC93A}
+.pubcalk.programme{border-left-color:#3fa9ff}
+.pubcalk.publie{border-left-color:#6f6880;opacity:.7}
+.pubcalk.al-rouge{box-shadow:inset 0 0 0 1px rgba(255,90,90,.75)}
+.pubcalk.al-orange{box-shadow:inset 0 0 0 1px rgba(232,163,61,.75)}
+.pubcalk-l{display:flex;gap:2px;align-items:center}
+.pubcalk-l b{margin-left:4px;font-size:.72rem}
+.pubcalk-l .pubr-ico{width:13px;height:13px;border-radius:3px}
+.pubcalk-t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.pubcal-sans{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;color:var(--mut)}
+.pubcal-sans .pubcalk{width:auto;max-width:240px}
+.pubcal-rien{display:none}
+@media(max-width:760px){.pubcal{grid-template-columns:1fr}.pubcalk{flex-direction:row;align-items:center;gap:8px}.pubcal-wd,.pubcal-d.vide,.pubcal-d.hors,.pubcal-n{display:none}.pubcal-d{min-height:0}.pubcal-lg{display:block;font-size:.8rem;font-weight:700;margin-bottom:2px}.pubcal-lg::first-letter{text-transform:uppercase}.pubcalk{font-size:.8rem;padding:7px 8px}.pubcal.rien+.pubcal-rien{display:block}.pubcal-leg{margin-left:0}}
+.pubd{position:fixed;inset:0;z-index:80;background:rgba(6,2,10,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 16px}
+.pubd.on{display:flex}
+.pubd-box{position:relative;width:min(560px,100%)}
+.pubd-box .pub-carte{margin:0!important;background:rgba(24,8,36,.96)}
+.pubd-x{position:absolute;top:-6px;right:-6px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#1a0b22;color:#fff;font-size:20px;cursor:pointer}
+.pub-edit{margin-top:14px;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03);display:grid;gap:10px}
+.pub-edit>label{display:grid;gap:5px;font-size:.8rem;color:var(--mut)}
+.pub-edit textarea,.pub-edit input[type=date]{width:100%;background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 10px;font:inherit;font-size:.9rem;color-scheme:dark}
+.pub-edit-rx{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pub-edit-r{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:10px;border:1px solid var(--border);font-size:.84rem;cursor:pointer}
+.pub-edit-r.on{border-color:rgba(176,107,214,.55);background:rgba(123,31,162,.14)}
+.pub-edit-r input[type=checkbox]{accent-color:#7B1FA2}
+.pub-edit-r input[type=time]{margin-left:auto;width:88px;background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:4px 6px;font:inherit;font-size:.8rem;color-scheme:dark}
+.pub-edit-note{font-size:.76rem;color:#9a93a5;margin:0}
+@media(max-width:640px){.pub-edit-rx{grid-template-columns:1fr}}
 .pubf-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;scroll-margin-top:16px}
 .pubf-chips{display:flex;flex-wrap:wrap;gap:6px}
 .pubf{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--mut);font-size:.8rem;font-weight:600;cursor:pointer}
@@ -604,7 +713,8 @@ button{font-family:var(--body);cursor:pointer}
     <!-- ONGLET PUBLICATIONS -->
     <section class="tab-panel" data-panel="publications">
       <div class="sec-head"><h2>Publications</h2><p class="card-sub">Crée les posts, le client les valide et cale les dates dans son espace. Une fois validé, tu publies via Meta Business Suite (ou la Suite d’outils TikTok).</p></div>
-      <div class="card" style="margin-bottom:18px">
+      <div class="pub-top"><button class="btn-primary" id="pub-new-btn" type="button" onclick="pubFormToggle()">＋ Nouvelle publication</button><div id="pub-ok" style="font-size:.86rem;color:#7BC93A"></div></div>
+      <div class="card" id="pub-form-card" style="margin-bottom:18px;display:none">
         <h3>Nouvelle publication</h3>
         <div class="nc-row">
           <div class="field"><label for="pub-client">Client *</label><select id="pub-client" onchange="pubRenderPreview()"><option value="">— choisir un client —</option></select></div>
@@ -621,6 +731,7 @@ button{font-family:var(--body);cursor:pointer}
         <div id="pub-fb" style="margin-top:10px;font-size:.86rem"></div>
       </div>
       <div class="dv-list" id="pubs-list"><p class="empty">Chargement…</p></div>
+      <div class="pubd" id="pubd" aria-hidden="true" onclick="if(event.target===this)pubFermer()"><div class="pubd-box" role="dialog" aria-label="Publication"><button type="button" class="pubd-x" onclick="pubFermer()" aria-label="Fermer">×</button><div id="pubd-body"></div></div></div>
     </section>
 
     <!-- ONGLET RADAR TENDANCES -->
@@ -2325,6 +2436,7 @@ button{font-family:var(--body);cursor:pointer}
   }
   // Pas de rafraîchissement auto pendant que Darell saisit une heure ou regarde une vidéo (sinon le formulaire se referme).
   function pubUserBusy(){
+    if(PUB_OUVERT) return true; // fiche ouverte : on ne rafraîchit pas sous les yeux
     var list=g('pubs-list'); if(!list) return false;
     var a=document.activeElement; if(a && a!==document.body && list.contains(a)) return true;
     if([].some.call(list.querySelectorAll('[id^="pubprog-"]'), function(f){ return f.tagName==='DIV' && f.style.display!=='none'; })) return true;
@@ -2553,8 +2665,8 @@ button{font-family:var(--body);cursor:pointer}
     var r = await api('/admin/create-publication', { client_id:client_id, reseau:reseau, reseaux:reseaux, heures:heures, date_proposee:date_proposee, legende:legende, medias:medias, format:format });
     btn.disabled=false; btn.textContent=t;
     if(!r.ok){ fb.style.color='#ff8b8b'; fb.textContent='Erreur : '+(r.error||''); return; }
-    g('pub-legende').value=''; g('pub-date').value=''; g('pub-file').value=''; if(MODE==='live') pubClearFiles(); else PUB_FILES=[]; if(g('pub-format')) g('pub-format').value='post'; pubResetReseaux(); var pv=g('pub-preview'); if(pv) pv.innerHTML='';
-    fb.style.color='#7BC93A'; fb.textContent='Publication envoyée dans l\'espace du client ✅'+(reseaux.length>1?' (une seule publication, '+reseaux.length+' réseaux)':'')+' — il recevra un email récap 10 à 15 min après ta dernière action.';
+    g('pub-legende').value=''; g('pub-date').value=''; g('pub-file').value=''; if(MODE==='live') pubClearFiles(); else PUB_FILES=[]; if(g('pub-format')) g('pub-format').value='post'; pubResetReseaux(); var pv=g('pub-preview'); if(pv) pv.innerHTML=''; pubFormToggle(false); PUB_CLIENT=client_id; window.scrollTo({ top:0, behavior:'smooth' });
+    fb.textContent=''; var okm=g('pub-ok'); if(okm) okm.textContent='Publication envoyée dans l\'espace du client ✅'+(reseaux.length>1?' (une seule publication, '+reseaux.length+' réseaux)':'')+' — il recevra un email récap 10 à 15 min après ta dernière action.';
     loadPublications();
   };
   function fmtDT(iso){ try{ var d=new Date(iso); if(isNaN(d.getTime())) return ''; return d.toLocaleDateString('fr-FR',{ weekday:'short', day:'numeric', month:'short' })+' à '+d.toLocaleTimeString('fr-FR',{ hour:'2-digit', minute:'2-digit' }).replace(':','\u00a0h\u00a0'); }catch(e){ return ''; } }
@@ -2566,42 +2678,117 @@ button{font-family:var(--body);cursor:pointer}
     if(c.reponse_client==='a_modifier') return { txt:'✍️ Modif demandée', bg:'rgba(232,163,61,.18)', col:'#e8a33d' };
     return { txt:'⏳ En attente du client', bg:'rgba(154,147,165,.16)', col:'#b9b1c6' };
   }
+  // ===== Liste des publications : filtre par client + tableau en colonnes (vue par défaut) ou liste détaillée =====
+  var PUB_CLIENT = '', PUB_MODE = 'tableau', PUB_OUVERT = null, PUB_EDIT = false;
+  function pubNomClient(id){ var cl=clientById(id); return cl ? (cl.commerce||((cl.prenom||'')+' '+(cl.nom||''))) : '—'; }
+  // Quand part la publication (programmée, sinon date du client / proposée + 1re heure prévue) — sert au tri et aux cartes.
+  function pubQuand(c){
+    if(c.statut==='programme' || c.statut==='publie'){ if(c.programmee_at){ var d=new Date(c.programmee_at); if(!isNaN(d.getTime())) return { ts:d.getTime(), txt:fmtDT(c.programmee_at), h:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2) }; } }
+    var j=c.date_client||c.date_proposee; if(!j) return { ts:Date.parse(c.created_at||0)||0, txt:'Pas de date', h:'', sansDate:true };
+    var hs=pubHeures(c), h0=pubReseaux(c).map(function(r){ return hs[r]||''; }).filter(Boolean).sort()[0]||'';
+    var dd=new Date(j+'T'+(h0||'12:00')); if(isNaN(dd.getTime())) return { ts:0, txt:String(j) };
+    var t=dd.toLocaleDateString('fr-FR',{ weekday:'short', day:'numeric', month:'short' })+(h0?' · '+pubHeureFR(h0):'');
+    return { ts:dd.getTime(), txt:t, h:h0 };
+  }
+  function pubVignette(c){
+    var m=(c.medias&&c.medias[0])||null, url=(m&&m.poster)||c.image_url||(m&&m.type==='image'?m.url:'');
+    var video=!!(m&&m.type==='video'), nbm=(c.medias||[]).length;
+    if(url) return '<div class="pubk-th" style="background-image:url(\''+esc(url)+'\')">'+(video?'<span>▶</span>':'')+(nbm>1?'<i>'+nbm+'</i>':'')+'</div>';
+    if(video) return '<div class="pubk-th"><video src="'+esc(m.url)+'#t=0.8" muted playsinline preload="metadata"></video><span>▶</span></div>';
+    return '<div class="pubk-th vide">Aa</div>';
+  }
+  function pubTag(c){
+    if(c.reponse_client==='a_modifier' && c.statut!=='programme' && c.statut!=='publie') return '<em class="pubk-tag orange">✍️ Modif demandée</em>';
+    if(c.reponse_client==='valide' && c.statut!=='programme' && c.statut!=='publie') return '<em class="pubk-tag vert">✅ Validée · à programmer</em>';
+    return '';
+  }
+  function pubMiniCarte(c, avecClient){
+    var q=pubQuand(c), leg=String(c.legende||'').replace(/\s+/g,' ').trim(), al=pubAlerte(c);
+    return '<button type="button" class="pubk'+(al?' al-'+al.niv:'')+'" onclick="pubOuvrir(\''+esc(c.id)+'\')">'+pubVignette(c)+
+      '<span class="pubk-b"><span class="pubk-l">'+pubReseaux(c).map(pubLogo).join('')+'<small>'+esc(pcalFormatDash(c.format))+'</small></span>'+
+      (avecClient?'<b class="pubk-c">'+esc(pubNomClient(c.client_id))+'</b>':'')+
+      '<span class="pubk-d">📅 '+esc(q.txt)+'</span>'+
+      (leg?'<span class="pubk-t">'+esc(leg.length>70?leg.slice(0,68)+'…':leg)+'</span>':'')+
+      (al?'<em class="pubk-tag '+al.niv+'">⏰ '+esc(al.txt.split(' · ')[0])+'</em>':pubTag(c))+(c.commentaire_client?'<span class="pubk-m">💬 '+esc(c.commentaire_client.slice(0,80))+'</span>':'')+'</span></button>';
+  }
+  function pcalFormatDash(f){ return f==='story'?'Story':(f==='reel'?'Réel':(f==='carrousel'?'Carrousel':'Post')); }
+  // Carte complète (maquette + actions) : liste détaillée et fiche ouverte depuis le tableau.
+  function pubCarteHtml(c, enListe){
+    var nom = pubNomClient(c.client_id), al = pubAlerte(c);
+    var sv = pubStatusView(c);
+    var comm = c.commentaire_client ? '<div style="margin-top:10px;font-size:.85rem;color:#e8a33d">💬 '+esc(c.commentaire_client)+'</div>' : '';
+    var dnote = c.date_client ? '<div style="margin-top:6px;font-size:.83rem;color:#e8a33d">📅 Le client propose plutôt le '+esc(fmtDate(c.date_client))+'</div>' : '';
+    var canProg = (c.reponse_client==='valide' || c.statut==='programme') && c.statut!=='publie';
+    var actPub = canProg ? '<button type="button" class="dv-addline" style="flex:1" onclick="pubToggleProg(\''+esc(c.id)+'\')">📅 '+(c.statut==='programme'?'Changer l\'heure':'Marquer programmée')+'</button><button type="button" class="btn-primary" style="flex:1" onclick="pubMarkPublished(\''+esc(c.id)+'\',this)">Marquer publié</button>' : '';
+    var rsC = pubReseaux(c), hsC = pubHeures(c), dtC = toLocalInput(c.programmee_at || ((c.date_client||c.date_proposee) ? (c.date_client||c.date_proposee)+'T18:30' : null));
+    var progForm = canProg ? '<div id="pubprog-'+esc(c.id)+'" style="display:none;margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)">'+
+      '<label style="display:block;font-size:.8rem;color:#9a93a5;margin-bottom:6px">Date et heure'+(rsC.length>1?'s':'')+' programmée'+(rsC.length>1?'s':'')+' (Meta Business Suite / TikTok)</label>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1;min-width:190px"><input type="date" id="pubprog-d-'+esc(c.id)+'" value="'+esc(dtC.slice(0,10))+'" style="width:100%;background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 10px;font:inherit;color-scheme:dark">'+
+      '<div class="pubprog-h">'+rsC.map(function(r){ return '<label>'+pubLogo(r)+esc(pubReseauLabel(r))+'<input type="time" id="pubprog-h-'+esc(c.id)+'-'+r+'" value="'+esc(hsC[r]||dtC.slice(11,16))+'"></label>'; }).join('')+'</div></div>'+
+      '<button type="button" class="btn-primary" onclick="pubSaveProg(\''+esc(c.id)+'\',this)">Enregistrer</button></div>'+
+      '<div style="font-size:.76rem;color:#9a93a5;margin-top:6px">Le client le verra dans son espace et dans son prochain email récap.</div></div>' : '';
+    var editBtn = c.statut!=='publie' ? '<button type="button" class="dv-addline" title="Modifier le texte, la date ou les réseaux" onclick="pubEditer(\''+esc(c.id)+'\')">✏️ Modifier</button>' : '';
+    var alH = al ? '<div class="pub-al '+al.niv+'">⏰ '+esc(al.txt)+'</div>' : '';
+    var relBtn = pubCategorie(c)==='attente' ? '<button type="button" class="dv-addline" title="Ouvrir la messagerie avec un rappel prêt" onclick="pubRelancer(\''+esc(c.id)+'\')">📩 Relancer</button>' : '';
+    return '<div class="card pub-carte"'+(enListe?' id="pubcard-'+esc(c.id)+'"':'')+' style="margin-bottom:14px">'+alH+
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><span class="pubc-nom"><b style="font-size:.9rem">'+esc(nom)+'</b><span class="pubc-logos">'+rsC.map(function(r){ return '<span title="'+esc(pubReseauLabel(r))+(hsC[r]?' · '+esc(pubHeureFR(hsC[r])):'')+'">'+pubLogo(r)+'</span>'; }).join('')+'</span></span>'+
+        '<span style="background:'+sv.bg+';color:'+sv.col+';font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap">'+sv.txt+'</span></div>'+
+      '<div id="pubmock-'+esc(c.id)+'">'+pubCarteMockup(c, nom)+'</div>'+
+      comm+dnote+progForm+'<div id="pubedit-'+esc(c.id)+'"></div>'+
+      '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">'+actPub+relBtn+editBtn+
+        '<button type="button" class="dv-addline" title="Supprimer la publication" onclick="pubDelete(\''+esc(c.id)+'\',this)">🗑</button></div>'+
+      '</div>';
+  }
+  var PUB_COLONNES = [
+    { k:'attente', t:'Chez le client', s:'En attente de sa validation' },
+    { k:'traiter', t:'À traiter', s:'Validées à programmer · modifs demandées' },
+    { k:'programme', t:'Programmées', s:'Elles partiront à l’heure prévue' },
+    { k:'publie', t:'Publiées', s:'Les plus récentes d’abord' }
+  ];
   function renderPublications(){
     var el = g('pubs-list'); if(!el) return;
-    var rows = (PUBS||[]).slice();
-    var nb = g('nav-pubs-n'); var waiting = rows.filter(function(c){ return pubCategorie(c)==='traiter'; }).length;
-    if(nb){ nb.textContent = waiting; nb.style.display = waiting ? '' : 'none'; nb.title = waiting ? 'Voir ce qui est à traiter' : ''; }
+    var tous = (PUBS||[]).slice().sort(function(a,b){ return pubQuand(a).ts - pubQuand(b).ts; });
+    var nb = g('nav-pubs-n'); var waiting = tous.filter(function(c){ return pubCategorie(c)==='traiter'; }).length;
+    var aFaire = tous.filter(function(c){ return pubCategorie(c)==='traiter' || pubAlerte(c); }), rougeTous = tous.some(function(c){ var a=pubAlerte(c); return a && a.niv==='rouge'; });
+    if(nb){ nb.textContent = aFaire.length; nb.style.display = aFaire.length ? '' : 'none'; nb.classList.toggle('alerte', rougeTous); nb.title = aFaire.length ? 'À traiter ou en retard' : ''; }
+    // Filtre par client : une pastille par client (nombre à traiter en vert)
+    var parCl = {}; tous.forEach(function(c){ var x=parCl[c.client_id]=parCl[c.client_id]||{ n:0, t:0 }; x.n++; if(pubCategorie(c)==='traiter') x.t++; });
+    if(PUB_CLIENT && !clientById(PUB_CLIENT)) PUB_CLIENT='';
+    var clChips = '<button type="button" class="pubcl'+(PUB_CLIENT===''?' on':'')+'" onclick="pubChoisirClient(\'\')">Tous les clients <b>'+tous.length+'</b>'+(waiting?'<i>'+waiting+'</i>':'')+'</button>'+
+      DATA.clients.map(function(cl){ var x=parCl[cl.id]||{ n:0, t:0 }; return '<button type="button" class="pubcl'+(PUB_CLIENT===cl.id?' on':'')+(x.n?'':' vide')+'" onclick="pubChoisirClient(\''+esc(cl.id)+'\')">'+esc(pubNomClient(cl.id))+' <b>'+x.n+'</b>'+(x.t?'<i title="à traiter">'+x.t+'</i>':'')+'</button>'; }).join('');
+    var rows = PUB_CLIENT ? tous.filter(function(c){ return c.client_id===PUB_CLIENT; }) : tous;
     var n = { tout:rows.length }; rows.forEach(function(c){ var k=pubCategorie(c); n[k]=(n[k]||0)+1; });
-    if(PUB_FILTRE!=='tout' && !n[PUB_FILTRE]) PUB_FILTRE='tout'; // plus rien dans ce filtre : retour à tout
-    var chips = PUB_FILTRES.filter(function(f){ return f.k==='tout' || n[f.k]; }).map(function(f){
-      return '<button type="button" class="pubf'+(PUB_FILTRE===f.k?' on':'')+(f.k==='traiter'?' urgent':'')+'" onclick="pubFiltrer(\''+f.k+'\')">'+f.l+' <b>'+(n[f.k]||0)+'</b></button>';
-    }).join('');
-    var head='<div class="pubf-bar"><div class="pubf-chips">'+chips+'</div><button type="button" class="dv-addline" onclick="loadPublications()">↻ Rafraîchir</button></div>';
-    if(!rows.length){ el.innerHTML = head+'<p class="empty">Aucune publication. Crée le premier post ci-dessus — il apparaîtra dans l\'espace du client.</p>'; schedulePubPoll(); return; }
-    if(PUB_FILTRE!=='tout') rows = rows.filter(function(c){ return pubCategorie(c)===PUB_FILTRE; });
-    el.innerHTML = head + rows.map(function(c){
-      var cl = clientById(c.client_id); var nom = cl ? (cl.commerce||((cl.prenom||'')+' '+(cl.nom||''))) : '—';
-      var sv = pubStatusView(c);
-      var comm = c.commentaire_client ? '<div style="margin-top:10px;font-size:.85rem;color:#e8a33d">💬 '+esc(c.commentaire_client)+'</div>' : '';
-      var dnote = c.date_client ? '<div style="margin-top:6px;font-size:.83rem;color:#e8a33d">📅 Le client propose plutôt le '+esc(fmtDate(c.date_client))+'</div>' : '';
-      var canProg = (c.reponse_client==='valide' || c.statut==='programme') && c.statut!=='publie';
-      var actPub = canProg ? '<button type="button" class="dv-addline" style="flex:1" onclick="pubToggleProg(\''+esc(c.id)+'\')">📅 '+(c.statut==='programme'?'Changer l\'heure':'Marquer programmée')+'</button><button type="button" class="btn-primary" style="flex:1" onclick="pubMarkPublished(\''+esc(c.id)+'\',this)">Marquer publié</button>' : '';
-      var rsC = pubReseaux(c), hsC = pubHeures(c), dtC = toLocalInput(c.programmee_at || ((c.date_client||c.date_proposee) ? (c.date_client||c.date_proposee)+'T18:30' : null));
-      var progForm = canProg ? '<div id="pubprog-'+esc(c.id)+'" style="display:none;margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)">'+
-        '<label style="display:block;font-size:.8rem;color:#9a93a5;margin-bottom:6px">Date et heure'+(rsC.length>1?'s':'')+' programmée'+(rsC.length>1?'s':'')+' (Meta Business Suite / TikTok)</label>'+
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1;min-width:190px"><input type="date" id="pubprog-d-'+esc(c.id)+'" value="'+esc(dtC.slice(0,10))+'" style="width:100%;background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 10px;font:inherit;color-scheme:dark">'+
-        '<div class="pubprog-h">'+rsC.map(function(r){ return '<label>'+pubLogo(r)+esc(pubReseauLabel(r))+'<input type="time" id="pubprog-h-'+esc(c.id)+'-'+r+'" value="'+esc(hsC[r]||dtC.slice(11,16))+'"></label>'; }).join('')+'</div></div>'+
-        '<button type="button" class="btn-primary" onclick="pubSaveProg(\''+esc(c.id)+'\',this)">Enregistrer</button></div>'+
-        '<div style="font-size:.76rem;color:#9a93a5;margin-top:6px">Le client le verra dans son espace et dans son prochain email récap.</div></div>' : '';
-      return '<div class="card" style="margin-bottom:14px">'+
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><span class="pubc-nom"><b style="font-size:.9rem">'+esc(nom)+'</b><span class="pubc-logos">'+rsC.map(function(r){ return '<span title="'+esc(pubReseauLabel(r))+(hsC[r]?' · '+esc(pubHeureFR(hsC[r])):'')+'">'+pubLogo(r)+'</span>'; }).join('')+'</span></span>'+
-          '<span style="background:'+sv.bg+';color:'+sv.col+';font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:20px">'+sv.txt+'</span></div>'+
-        '<div id="pubmock-'+esc(c.id)+'">'+pubCarteMockup(c, nom)+'</div>'+
-        comm+dnote+progForm+
-        '<div style="display:flex;gap:10px;margin-top:14px">'+actPub+
-          '<button type="button" class="dv-addline" title="Supprimer la publication" onclick="pubDelete(\''+esc(c.id)+'\',this)">🗑</button></div>'+
-        '</div>';
-    }).join('');
+    var nModif = rows.filter(function(c){ return pubCategorie(c)==='traiter' && c.reponse_client==='a_modifier'; }).length, nProg = (n.traiter||0)-nModif;
+    var auj = new Date(); auj.setHours(0,0,0,0); var semaine = auj.getTime()+7*864e5;
+    var nSem = rows.filter(function(c){ var q=pubQuand(c).ts; return c.statut!=='publie' && q>=auj.getTime() && q<semaine; }).length;
+    var resume = [];
+    if(nProg) resume.push('<button type="button" class="pubr-a vert" onclick="pubFiltrer(\'traiter\')">'+nProg+' validée'+(nProg>1?'s':'')+' à programmer</button>');
+    if(nModif) resume.push('<button type="button" class="pubr-a orange" onclick="pubFiltrer(\'traiter\')">'+nModif+' modif'+(nModif>1?'s':'')+' demandée'+(nModif>1?'s':'')+'</button>');
+    if(n.attente) resume.push('<span>'+n.attente+' chez le client</span>');
+    resume.push('<span>'+nSem+' prévue'+(nSem>1?'s':'')+' dans les 7 jours</span>');
+    var vues = '<div class="pubv"><button type="button" class="'+(PUB_MODE==='tableau'?'on':'')+'" onclick="pubMode(\'tableau\')">▦ Tableau</button><button type="button" class="'+(PUB_MODE==='calendrier'?'on':'')+'" onclick="pubMode(\'calendrier\')">📅 Calendrier</button><button type="button" class="'+(PUB_MODE==='liste'?'on':'')+'" onclick="pubMode(\'liste\')">☰ Liste</button></div>';
+    var head = '<div class="pubcl-bar">'+clChips+'</div>'+
+      '<div class="pubf-bar"><div class="pub-resume">'+(rows.length?'<b>À faire</b> '+resume.join('<span class="sep">·</span>'):'')+'</div><div style="display:flex;gap:8px;align-items:center">'+vues+'<button type="button" class="dv-addline" onclick="loadPublications()">↻</button></div></div>'+pubAlertesHtml(rows);
+    if(!rows.length){ el.innerHTML = head+'<p class="empty">Aucune publication'+(PUB_CLIENT?' pour ce client':'')+'. Clique sur « ＋ Nouvelle publication » pour en créer une.</p>'; pubMajFiche(); schedulePubPoll(); return; }
+    if(PUB_MODE==='calendrier'){
+      el.innerHTML = head + pubCalendrier(rows);
+    } else if(PUB_MODE==='tableau'){
+      el.innerHTML = head + '<div class="pubk-board">'+PUB_COLONNES.map(function(col){
+        var its = rows.filter(function(c){ return pubCategorie(c)===col.k; });
+        if(col.k==='publie') its = its.slice().reverse();
+        if(col.k==='traiter') its.sort(function(a,b){ return (a.reponse_client==='a_modifier'?0:1)-(b.reponse_client==='a_modifier'?0:1); });
+        return '<div class="pubk-col'+(col.k==='traiter'&&its.length?' chaud':'')+(PUB_FILTRE===col.k?' focus':'')+'" id="pubcol-'+col.k+'"><div class="pubk-h"><b>'+col.t+'</b><span>'+its.length+'</span><small>'+col.s+'</small></div>'+
+          (its.length ? its.map(function(c){ return pubMiniCarte(c, !PUB_CLIENT); }).join('') : '<div class="pubk-vide">Rien ici</div>')+'</div>';
+      }).join('')+'</div>';
+    } else {
+      if(PUB_FILTRE!=='tout' && !n[PUB_FILTRE]) PUB_FILTRE='tout';
+      var chips = PUB_FILTRES.filter(function(f){ return f.k==='tout' || n[f.k]; }).map(function(f){
+        return '<button type="button" class="pubf'+(PUB_FILTRE===f.k?' on':'')+(f.k==='traiter'?' urgent':'')+'" onclick="pubFiltrer(\''+f.k+'\')">'+f.l+' <b>'+(n[f.k]||0)+'</b></button>';
+      }).join('');
+      var lr = PUB_FILTRE!=='tout' ? rows.filter(function(c){ return pubCategorie(c)===PUB_FILTRE; }) : rows;
+      el.innerHTML = head + '<div class="pubf-chips" style="margin-bottom:14px">'+chips+'</div>' + lr.map(function(c){ return pubCarteHtml(c, true); }).join('');
+    }
+    pubMajFiche();
     schedulePubPoll();
   }
   // Filtres de la liste : « à traiter » = le client a répondu (validé ou modif demandée) et ce n'est ni programmé ni publié.
@@ -2609,13 +2796,145 @@ button{font-family:var(--body);cursor:pointer}
   function pubCategorie(c){ if(c.statut==='publie') return 'publie'; if(c.statut==='programme') return 'programme'; return c.reponse_client ? 'traiter' : 'attente'; }
   window.pubFiltrer = function(k, defiler){
     PUB_FILTRE = k; renderPublications();
-    var el=g('pubs-list'); if(el && defiler!==false) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    var cible = PUB_MODE==='tableau' ? g('pubcol-'+k) : g('pubs-list');
+    if(cible && defiler!==false) cible.scrollIntoView({ behavior:'smooth', block:'start', inline:'center' });
+    if(PUB_MODE==='tableau') setTimeout(function(){ PUB_FILTRE='tout'; var c=g('pubcol-'+k); if(c) c.classList.remove('focus'); }, 1800);
   };
+  window.pubChoisirClient = function(id){ PUB_CLIENT=id; var s=g('pub-client'); if(s && id && !s.value) s.value=id; renderPublications(); };
+  window.pubMode = function(m){ PUB_MODE=m; PUB_FILTRE='tout'; renderPublications(); };
   // Pastille du menu : ouvre Publications directement sur « À traiter ».
   window.pubOuvrirATraiter = function(ev){
     if(ev){ ev.stopPropagation(); ev.preventDefault(); }
-    PUB_FILTRE='traiter'; switchTab('publications', document.querySelector('.snav-item[data-tab=publications]'));
-    setTimeout(function(){ var el=g('pubs-list'); if(el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 400);
+    switchTab('publications', document.querySelector('.snav-item[data-tab=publications]'));
+    setTimeout(function(){ pubFiltrer('traiter'); }, 500);
+  };
+  // Fiche détaillée (ouverte depuis le tableau) : maquette + toutes les actions.
+  window.pubOuvrir = function(id){ PUB_OUVERT=id; PUB_EDIT=false; pubMajFiche(); var f=g('pubd'); if(f){ f.classList.add('on'); f.setAttribute('aria-hidden','false'); } document.body.style.overflow='hidden'; };
+  window.pubFermer = function(){ PUB_OUVERT=null; PUB_EDIT=false; var f=g('pubd'); if(f){ f.classList.remove('on'); f.setAttribute('aria-hidden','true'); } var b=g('pubd-body'); if(b) b.innerHTML=''; document.body.style.overflow=''; };
+  function pubMajFiche(){
+    if(!PUB_OUVERT) return;
+    var c=(PUBS||[]).filter(function(x){ return x.id===PUB_OUVERT; })[0];
+    if(!c){ pubFermer(); return; }
+    var b=g('pubd-body'); if(b) b.innerHTML=pubCarteHtml(c);
+    if(PUB_EDIT) pubEditer(c.id, true);
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && PUB_OUVERT) pubFermer(); });
+  // Modifier une publication (texte, date, réseaux, heures) — les visuels se changent en recréant la publication.
+  window.pubEditer = function(id, force){
+    var box=g('pubedit-'+id), c=(PUBS||[]).filter(function(x){ return x.id===id; })[0]; if(!box||!c) return;
+    if(box.innerHTML && !force){ box.innerHTML=''; PUB_EDIT=false; return; }
+    PUB_EDIT=true;
+    var rs=pubReseaux(c), hs=pubHeures(c);
+    box.innerHTML='<div class="pub-edit">'+
+      (c.reponse_client==='valide'?'<p class="pub-edit-note">Le client a déjà validé cette version : s’il doit revoir la modification, préviens-le dans la Messagerie.</p>':'')+
+      '<label>Légende<textarea id="pubed-leg-'+esc(id)+'" rows="5">'+esc(c.legende||'')+'</textarea></label>'+
+      '<label>Date proposée<input type="date" id="pubed-date-'+esc(id)+'" value="'+esc(c.date_proposee||'')+'"></label>'+
+      '<div class="pub-edit-rx">'+PUB_RESEAUX_OK.map(function(r){ var on=rs.indexOf(r)>=0; return '<label class="pub-edit-r'+(on?' on':'')+'"><input type="checkbox" data-r="'+r+'"'+(on?' checked':'')+' onchange="this.parentNode.classList.toggle(\'on\',this.checked)">'+pubLogo(r)+esc(pubReseauLabel(r))+'<input type="time" data-h="'+r+'" value="'+esc(hs[r]||'')+'"></label>'; }).join('')+'</div>'+
+      '<p class="pub-edit-note">Le 1er réseau coché (dans l’ordre TikTok, Instagram, Facebook, LinkedIn) devient celui mis en avant, sauf si le réseau actuel reste coché.</p>'+
+      '<div style="display:flex;gap:10px"><button type="button" class="btn-primary" onclick="pubSauverEdit(\''+esc(id)+'\',this)">Enregistrer les modifications</button><button type="button" class="dv-addline" onclick="pubEditer(\''+esc(id)+'\')">Annuler</button></div></div>';
+  };
+  window.pubSauverEdit = async function(id, btn){
+    var c=(PUBS||[]).filter(function(x){ return x.id===id; })[0]; if(!c) return;
+    var box=g('pubedit-'+id); var coches=[].slice.call(box.querySelectorAll('input[data-r]')).filter(function(i){ return i.checked; }).map(function(i){ return i.getAttribute('data-r'); });
+    if(!coches.length){ alert('Coche au moins un réseau.'); return; }
+    var princ=pubReseaux(c)[0]; if(coches.indexOf(princ)>=0) coches=[princ].concat(coches.filter(function(r){ return r!==princ; }));
+    var heures={}; coches.forEach(function(r){ var h=box.querySelector('input[data-h="'+r+'"]').value; if(h) heures[r]=h; });
+    var corps={ id:id, legende:g('pubed-leg-'+id).value.trim(), date_proposee:g('pubed-date-'+id).value||null, reseaux:coches, heures:heures };
+    if(btn){ btn.disabled=true; btn.textContent='…'; }
+    var r=await api('/admin/update-publication', corps);
+    if(!r.ok){ if(btn){ btn.disabled=false; btn.textContent='Enregistrer les modifications'; } alert('Erreur : '+(r.error||'')); return; }
+    PUB_EDIT=false; loadPublications();
+  };
+  // ===== Alertes de retard =====
+  function pubJour(n){ var d=new Date(); d.setDate(d.getDate()+(n||0)); return d.toLocaleDateString('en-CA'); }
+  function pubEcart(j){ return Math.round((Date.parse(j+'T12:00:00')-Date.parse(pubJour(0)+'T12:00:00'))/864e5); }
+  function pubAlerte(c){
+    var cat=pubCategorie(c), j=c.date_client||c.date_proposee, e=j?pubEcart(j):null, r=null;
+    if(cat==='attente' && e!==null){
+      if(e<0) r={ niv:'rouge', txt:'Date dépassée ('+fmtDate(j)+') et toujours pas validée', act:'relancer' };
+      else if(e<=2) r={ niv:'orange', txt:(e===0?'Prévue aujourd’hui':(e===1?'Prévue demain':'Prévue dans 2 jours'))+', pas encore validée', act:'relancer' };
+      if(r && c.relance_at) r.txt+=' · relance email auto envoyée le '+fmtDate(c.relance_at);
+    } else if(cat==='traiter' && e!==null){
+      var modif=c.reponse_client==='a_modifier';
+      if(e<0) r={ niv:'rouge', txt:(modif?'Modif demandée':'Validée mais pas programmée')+', date dépassée ('+fmtDate(j)+')', act:modif?'ouvrir':'programmer' };
+      else if(e<=1) r={ niv:'orange', txt:(modif?'Modif à faire pour ':'À programmer pour ')+(e===0?'aujourd’hui':'demain'), act:modif?'ouvrir':'programmer' };
+    } else if(cat==='programme' && c.programmee_at){
+      var t=Date.parse(c.programmee_at);
+      if(t && Date.now()-t>3*3600e3) r={ niv:'orange', txt:'Heure passée ('+fmtDT(c.programmee_at)+') : elle est partie ? Marque-la publiée', act:'publie' };
+    }
+    return r;
+  }
+  function pubAlertesHtml(rows){
+    var al=rows.map(function(c){ return { c:c, a:pubAlerte(c) }; }).filter(function(x){ return x.a; });
+    if(!al.length) return '';
+    al.sort(function(x,y){ return (x.a.niv==='rouge'?0:1)-(y.a.niv==='rouge'?0:1) || pubQuand(x.c).ts-pubQuand(y.c).ts; });
+    var rouge=al.some(function(x){ return x.a.niv==='rouge'; }), vis=PUB_AL_TOUT?al:al.slice(0,4);
+    return '<div class="pubal'+(rouge?' rouge':'')+'"><div class="pubal-h">⏰ <b>'+al.length+' alerte'+(al.length>1?'s':'')+'</b><small>dates proches ou dépassées</small></div>'+
+      vis.map(function(x){
+        var c=x.c, id=esc(c.id), b='';
+        if(x.a.act==='relancer') b='<button type="button" class="go" onclick="pubRelancer(\''+id+'\')">📩 Relancer le client</button>';
+        else if(x.a.act==='programmer') b='<button type="button" class="go" onclick="pubAller(\''+id+'\',\'prog\')">📅 Programmer</button>';
+        else if(x.a.act==='publie') b='<button type="button" class="go" onclick="pubMarkPublished(\''+id+'\',this)">Marquer publié</button>';
+        return '<div class="pubal-i '+x.a.niv+'"><span class="pubal-t"><span class="pt"></span><b>'+esc(pubNomClient(c.client_id))+'</b>'+pubReseaux(c).map(pubLogo).join('')+'<span>'+esc(x.a.txt)+'</span></span>'+
+          '<span class="pubal-b">'+b+'<button type="button" onclick="pubAller(\''+id+'\')">Ouvrir</button></span></div>';
+      }).join('')+
+      (al.length>4?'<button type="button" class="pubal-plus" onclick="PUB_AL_TOUT=!PUB_AL_TOUT;renderPublications()">'+(PUB_AL_TOUT?'Réduire':'+ '+(al.length-4)+' autre'+(al.length>5?'s':''))+'</button>':'')+'</div>';
+  }
+  window.PUB_AL_TOUT=false;
+  // Ouvrir une publication : fiche (tableau / calendrier) ou défilement jusqu'à sa carte (liste).
+  window.pubAller = function(id, prog){
+    if(PUB_MODE==='liste'){
+      PUB_FILTRE='tout'; renderPublications(); var el=g('pubcard-'+id);
+      if(el){ el.scrollIntoView({ behavior:'smooth', block:'start' }); el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1600); }
+    } else pubOuvrir(id);
+    if(prog){ var f=g('pubprog-'+id); if(f && f.style.display==='none') pubToggleProg(id); }
+  };
+  // Relancer le client : ouvre sa conversation avec un message prêt (modifiable avant envoi).
+  window.pubRelancer = function(id){
+    var c=(PUBS||[]).filter(function(x){ return x.id===id; })[0]; if(!c) return;
+    var cl=clientById(c.client_id)||{}, j=c.date_client||c.date_proposee, rs=pubReseaux(c).map(pubReseauLabel);
+    var txt='Bonjour'+(cl.prenom?' '+cl.prenom:'')+', petit rappel : la publication '+rs.join(' + ')+(j?' prévue le '+new Date(j+'T12:00').toLocaleDateString('fr-FR',{ weekday:'long', day:'numeric', month:'long' }):'')+' attend votre validation dans votre espace client. Dites-moi si vous souhaitez un changement 🙂';
+    if(PUB_OUVERT) pubFermer();
+    switchTab('messagerie', document.querySelector('.snav-item[data-tab=messagerie]'));
+    if(typeof window.selectConv==='function') window.selectConv(c.client_id);
+    var essai=0; (function remplir(){ var ta=g('msg-input'); if(ta && !ta.disabled){ ta.value=txt; ta.dispatchEvent(new Event('input')); try{ ta.focus(); }catch(e){} return; } if(++essai<20) setTimeout(remplir, 150); })();
+  };
+  // ===== Vue calendrier (tous clients ou client choisi) =====
+  var PUB_MOIS=null;
+  window.pubMois = function(n){ var b=PUB_MOIS||new Date(); PUB_MOIS = n===0 ? null : new Date(b.getFullYear(), b.getMonth()+n, 1); renderPublications(); };
+  function pubCalChip(c){
+    var q=pubQuand(c), a=pubAlerte(c), cat=pubCategorie(c);
+    var lib=PUB_CLIENT ? pcalFormatDash(c.format)+(c.legende?' · '+String(c.legende).replace(/\s+/g,' ').slice(0,40):'') : pubNomClient(c.client_id);
+    var tip=pubNomClient(c.client_id)+' · '+pubReseaux(c).map(pubReseauLabel).join(', ')+' · '+q.txt+' · '+pubStatusView(c).txt.replace(/<[^>]+>/g,'');
+    return '<button type="button" class="pubcalk '+cat+(a?' al-'+a.niv:'')+'" title="'+esc(tip)+'" onclick="pubOuvrir(\''+esc(c.id)+'\')"><span class="pubcalk-l">'+pubReseaux(c).map(pubLogo).join('')+(q.h?'<b>'+esc(pubHeureFR(q.h))+'</b>':'')+'</span><span class="pubcalk-t">'+esc(lib)+'</span></button>';
+  }
+  function pubCalendrier(rows){
+    var b=PUB_MOIS||new Date(), y=b.getFullYear(), m=b.getMonth();
+    var d=new Date(y,m,1); d.setDate(1-((d.getDay()+6)%7));
+    var fin=new Date(y,m+1,0); fin.setDate(fin.getDate()+(6-((fin.getDay()+6)%7)));
+    var parJour={}, sans=[], nMois=0;
+    rows.forEach(function(c){ var q=pubQuand(c); if(q.sansDate){ sans.push(c); return; } var k=new Date(q.ts).toLocaleDateString('en-CA'); (parJour[k]=parJour[k]||[]).push(c); });
+    Object.keys(parJour).forEach(function(k){ parJour[k].sort(function(x,z){ return pubQuand(x).ts-pubQuand(z).ts; }); });
+    var auj=pubJour(0), cells='';
+    ['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'].forEach(function(w){ cells+='<div class="pubcal-wd">'+w+'</div>'; });
+    for(; d<=fin; d.setDate(d.getDate()+1)){
+      var k=d.toLocaleDateString('en-CA'), its=parJour[k]||[], hors=d.getMonth()!==m;
+      if(!hors) nMois+=its.length;
+      cells+='<div class="pubcal-d'+(hors?' hors':'')+(k===auj?' auj':'')+(its.length?'':' vide')+'"><span class="pubcal-n">'+d.getDate()+'</span><span class="pubcal-lg">'+esc(d.toLocaleDateString('fr-FR',{ weekday:'long', day:'numeric', month:'long' }))+(k===auj?' · aujourd’hui':'')+'</span>'+its.map(pubCalChip).join('')+'</div>';
+    }
+    var titre=new Date(y,m,1).toLocaleDateString('fr-FR',{ month:'long', year:'numeric' });
+    var leg='<span class="pubcal-leg"><span><i style="background:#b48ad0"></i>Chez le client</span><span><i style="background:#7BC93A"></i>À traiter</span><span><i style="background:#3fa9ff"></i>Programmée</span><span><i style="background:#6f6880"></i>Publiée</span></span>';
+    return '<div class="pubcal-nav"><button type="button" onclick="pubMois(-1)" aria-label="Mois précédent">‹</button><b>'+esc(titre)+'</b><button type="button" onclick="pubMois(1)" aria-label="Mois suivant">›</button><button type="button" onclick="pubMois(0)">Aujourd’hui</button><small>'+nMois+' publication'+(nMois>1?'s':'')+' ce mois-ci</small>'+leg+'</div>'+
+      '<div class="pubcal'+(nMois?'':' rien')+'">'+cells+'</div>'+(nMois?'':'<p class="empty pubcal-rien">Rien de prévu ce mois-ci.</p>')+
+      (sans.length?'<div class="pubcal-sans"><b>Sans date</b>'+sans.map(pubCalChip).join('')+'</div>':'');
+  }
+  // Formulaire « Nouvelle publication » replié par défaut : la liste reste visible en arrivant sur l'onglet.
+  window.pubFormToggle = function(ouvrir){
+    var f=g('pub-form-card'); if(!f) return;
+    var on = ouvrir===undefined ? f.style.display==='none' : !!ouvrir;
+    f.style.display = on ? '' : 'none';
+    var b=g('pub-new-btn'); if(b) b.textContent = on ? '× Fermer le formulaire' : '＋ Nouvelle publication';
+    if(on){ var okm=g('pub-ok'); if(okm) okm.textContent=''; var s=g('pub-client'); if(s && PUB_CLIENT && !s.value){ s.value=PUB_CLIENT; pubRenderPreview(); } f.scrollIntoView({ behavior:'smooth', block:'start' }); }
   };
   // Maquette d'une publication de la liste + onglets par réseau (le réseau affiché survit au rafraîchissement auto).
   var PUB_VUE = {};
