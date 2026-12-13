@@ -759,7 +759,7 @@ button{font-family:var(--body);cursor:pointer}
     <!-- ONGLET PUBLICATIONS -->
     <section class="tab-panel" data-panel="publications">
       <div class="sec-head"><h2>Publications</h2><p class="card-sub">Crée les posts, le client les valide et cale les dates dans son espace. Une fois validé, tu publies via Meta Business Suite (ou la Suite d’outils TikTok).</p></div>
-      <div class="pub-top"><button class="btn-primary" id="pub-new-btn" type="button" onclick="pubFormToggle()">＋ Nouvelle publication</button><div id="pub-ok" style="font-size:.86rem;color:#7BC93A"></div><button type="button" class="pub-meta" id="pub-meta" onclick="pubMetaPanneau()">Stats Meta…</button></div>
+      <div class="pub-top"><button class="btn-primary" id="pub-new-btn" type="button" onclick="pubFormToggle()">＋ Nouvelle publication</button><div id="pub-ok" style="font-size:.86rem;color:#7BC93A"></div><button type="button" class="pub-meta" id="pub-meta" onclick="pubMetaPanneau()">Stats Meta…</button><button type="button" class="pub-meta" id="pub-tt" style="margin-left:8px" onclick="pubTtPanneau()">Stats TikTok…</button></div>
       <div class="card" id="pub-form-card" style="margin-bottom:18px;display:none">
         <h3>Nouvelle publication</h3>
         <div class="nc-row">
@@ -1020,6 +1020,10 @@ button{font-family:var(--body);cursor:pointer}
       if (path === '/admin/meta-medias') return { ok:true, data:[{ id:'m1', ts:new Date(Date.now()-86400e3).toISOString(), texte:'Celui-là, à votre avis, il coûte combien ? 🎂', image:'' }, { id:'m2', ts:new Date(Date.now()-3*86400e3).toISOString(), texte:'📅 Commandez votre gâteau jusqu’au 18 décembre !', image:'' }] };
       if (path === '/admin/meta-lier' || path === '/admin/meta-refresh'){ if(DEMO_PUBS){ DEMO_PUBS.forEach(function(p){ if(p.id===body.id && body.reseau){ p.meta_ids=Object.assign({}, p.meta_ids||{}); p.stats=Object.assign({}, p.stats||{}); if(body.media_id){ p.meta_ids[body.reseau]=body.media_id; p.stats[body.reseau]={ vues:1234, portee:980, likes:56, commentaires:3, partages:5, enregistrements:7, lien:'https://www.instagram.com/', maj:new Date().toISOString() }; } else { delete p.meta_ids[body.reseau]; delete p.stats[body.reseau]; } } }); } return { ok:true, data:{ meta_lies:1, meta_stats:2, meta_erreurs:[] } }; }
       if (path === '/admin/meta-assign' || path === '/admin/meta-disconnect') return { ok:true, data:{ ok:true } };
+      if (path === '/admin/tiktok-status') return { ok:true, data:{ configure:true, comptes:[{ open_id:'tt1', nom:'Cake Délice', client_id:(DATA.clients[0]&&DATA.clients[0].id)||'demo-1', maj:new Date(Date.now()-5*3600e3).toISOString(), refresh_exp:new Date(Date.now()+300*864e5).toISOString() }] } };
+      if (path === '/admin/tiktok-medias') return { ok:true, data:[{ id:'v1', ts:new Date(Date.now()-86400e3).toISOString(), texte:'On vous montre comment commander votre gâteau 🎂', image:'' }] };
+      if (path === '/admin/tiktok-lier' || path === '/admin/tiktok-refresh'){ if(DEMO_PUBS){ DEMO_PUBS.forEach(function(p){ if(p.id===body.id){ p.meta_ids=Object.assign({}, p.meta_ids||{}); p.stats=Object.assign({}, p.stats||{}); if(body.media_id){ p.meta_ids.tiktok=body.media_id; p.stats.tiktok={ vues:4321, likes:210, commentaires:12, partages:9, lien:'https://www.tiktok.com/', maj:new Date().toISOString() }; } else if(path==='/admin/tiktok-lier'){ delete p.meta_ids.tiktok; delete p.stats.tiktok; } } }); } return { ok:true, data:{ tiktok_lies:1, tiktok_stats:1, tiktok_erreurs:[] } }; }
+      if (path === '/admin/tiktok-assign' || path === '/admin/tiktok-disconnect') return { ok:true, data:{ ok:true } };
       if (path === '/admin/update-publication'){ if(DEMO_PUBS){ for(var pi=0;pi<DEMO_PUBS.length;pi++){ if(DEMO_PUBS[pi].id===body.id){ for(var kk in body){ if(kk!=='id') DEMO_PUBS[pi][kk]=body[kk]; } } } } return { ok:true, data:{ updated:true } }; }
       if (path === '/admin/delete-publication'){ if(DEMO_PUBS){ DEMO_PUBS=DEMO_PUBS.filter(function(x){ return x.id!==body.id; }); } return { ok:true, data:{ deleted:true } }; }
       if (path === '/create-devis'){
@@ -1193,6 +1197,13 @@ button{font-family:var(--body);cursor:pointer}
       var txt = mr.etat==='ok' ? '<div class="pubmeta-ok">✅ Meta connecté : '+esc(mr.n||'0')+' Page'+((+mr.n)>1?'s':'')+' trouvée'+((+mr.n)>1?'s':'')+'. Vérifie ci-dessous que chaque Page est rattachée au bon client.</div>'
         : '<div class="pub-al rouge">'+(mr.etat==='refus' ? 'Connexion annulée dans la fenêtre Facebook.' : mr.etat==='expire' ? 'Lien de connexion expiré : recommence.' : 'Meta a refusé : '+esc(mr.m||''))+'</div>';
       setTimeout(function(){ pubMetaPanneau(txt); }, 600);
+    }
+    if(TT_RETOUR){
+      var tr=TT_RETOUR; TT_RETOUR=null;
+      switchTab('publications', document.querySelector('.snav-item[data-tab=publications]'));
+      var ttxt = tr.etat==='ok' ? '<div class="pubmeta-ok">✅ TikTok connecté'+(tr.n?' : <b>'+esc(tr.n)+'</b>':'')+'. Vérifie ci-dessous qu’il est rattaché au bon client.</div>'
+        : '<div class="pub-al rouge">'+(tr.etat==='refus' ? 'Connexion annulée dans la fenêtre TikTok.' : tr.etat==='expire' ? 'Lien de connexion expiré : recommence.' : 'TikTok a refusé : '+esc(tr.m||''))+'</div>';
+      setTimeout(function(){ pubTtPanneau(ttxt); }, 600);
     }
   }
 
@@ -2686,7 +2697,7 @@ button{font-family:var(--body);cursor:pointer}
     var rxb=g('pub-reseaux'); if(rxb && !rxb.children.length) pubRenderReseauxPicker();
     var sel = g('pub-client');
     if(sel){ var cur=sel.value; sel.innerHTML = '<option value="">— choisir un client —</option>' + DATA.clients.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.commerce||((c.prenom||'')+' '+(c.nom||'')))+'</option>'; }).join(''); if(cur) sel.value=cur; }
-    if(!silencieux) pubMetaCharger();
+    if(!silencieux){ pubMetaCharger(); pubTtCharger(); }
     var r = await api('/admin/publications', {});
     if(!r.ok){ var el0=g('pubs-list'); if(el0) el0.innerHTML='<p class="empty" style="color:#ff8b8b">Impossible de charger les publications ('+esc(r.error||'erreur')+'). Déconnecte-toi puis reconnecte-toi.</p>'; return; }
     var sig = JSON.stringify(r.data||[]) + '|' + DATA.clients.length;
@@ -3016,11 +3027,11 @@ button{font-family:var(--body);cursor:pointer}
     if(!pubPartie(c)) return '';
     var st=c.stats||{}, ids=c.meta_ids||{}, id=esc(c.id);
     return '<div class="pubst"><div class="pubst-h">📊 Résultats</div>'+pubReseaux(c).map(function(r){
-      var s=st[r], meta=(r==='instagram'||r==='facebook') && META_ETAT.connecte;
+      var s=st[r], meta=((r==='instagram'||r==='facebook') && META_ETAT.connecte) || (r==='tiktok' && pubTtCompte(c.client_id));
       var corps = s && pubStatsLigne(s) ? '<span class="pubst-v">'+pubStatsLigne(s)+'</span>'
-        : '<span class="pubst-vide">'+(meta ? (ids[r] ? 'Chiffres pas encore disponibles' : 'Post pas encore retrouvé automatiquement') : 'Pas encore de chiffres')+'</span>';
+        : '<span class="pubst-vide">'+(meta ? (ids[r] ? 'Chiffres pas encore disponibles' : (r==='tiktok' ? 'Vidéo pas encore retrouvée automatiquement' : 'Post pas encore retrouvé automatiquement')) : 'Pas encore de chiffres')+'</span>';
       var info = s ? '<small>'+(s.manuel?'Saisi':'Relevé')+' '+pubDepuis(s.maj)+(s.lien?' · <a href="'+esc(s.lien)+'" target="_blank" rel="noopener">voir le post ↗</a>':'')+'</small>' : '';
-      var act = meta ? '<button type="button" onclick="pubMetaChoisir(\''+id+'\',\''+r+'\')">🔗 '+(ids[r]?'Changer de post':'Lier au post')+'</button>'+(ids[r]?'<button type="button" title="Relever les chiffres maintenant" onclick="pubMetaRelever(\''+id+'\',this)">↻</button>':'')
+      var act = meta ? '<button type="button" onclick="pubMetaChoisir(\''+id+'\',\''+r+'\')">🔗 '+(ids[r]?'Changer de '+(r==='tiktok'?'vidéo':'post'):'Lier '+(r==='tiktok'?'à la vidéo':'au post'))+'</button>'+(ids[r]?'<button type="button" title="Relever les chiffres maintenant" onclick="pubMetaRelever(\''+id+'\',this)">↻</button>':'')
         : '<button type="button" onclick="pubStatsSaisir(\''+id+'\',\''+r+'\')">✏️ '+(s?'Corriger':'Saisir')+' les chiffres</button>';
       return '<div class="pubst-l"><span class="pubst-r">'+pubLogo(r)+esc(pubReseauLabel(r))+'</span>'+corps+info+'<span class="pubst-a">'+act+'</span><div class="pubst-f" id="pubst-f-'+id+'-'+r+'"></div></div>';
     }).join('')+'</div>';
@@ -3046,9 +3057,11 @@ button{font-family:var(--body);cursor:pointer}
   };
   window.pubMetaRelever = async function(id, btn){
     if(btn){ btn.disabled=true; btn.textContent='…'; }
-    var r=await api('/admin/meta-refresh', { id:id });
+    var c=(PUBS||[]).filter(function(x){ return x.id===id; })[0], tt=c && pubReseaux(c).indexOf('tiktok')>=0 && pubTtCompte(c.client_id);
+    var r=await api('/admin/meta-refresh', { id:id }), e=r.data && r.data.meta_erreurs || [];
+    if(tt){ var r2=await api('/admin/tiktok-refresh', { id:id }); if(!r2.ok) e=e.concat(['TikTok : '+(r2.error||'erreur')]); else if(r2.data && r2.data.tiktok_erreurs) e=e.concat(r2.data.tiktok_erreurs.map(function(x){ return 'TikTok : '+x; })); }
     if(!r.ok) alert('Meta : '+(r.error||'erreur'));
-    else if(r.data && r.data.meta_erreurs && r.data.meta_erreurs.length) alert('Meta a répondu : '+r.data.meta_erreurs.join(' · '));
+    else if(e.length) alert('Réponse des réseaux : '+e.join(' · '));
     loadPublications();
   };
   // Fenêtre Meta (réglages + choix d'un post)
@@ -3101,7 +3114,7 @@ button{font-family:var(--body);cursor:pointer}
     var c=(PUBS||[]).filter(function(x){ return x.id===id; })[0]; if(!c) return;
     var t='<h3>'+pubLogo(r)+' Quel post '+esc(pubReseauLabel(r))+' correspond ?</h3><p class="card-sub">'+esc(pubNomClient(c.client_id))+' · prévue '+esc(pubQuand(c).txt)+'</p>';
     pubMetaFenetre(t+'<p class="card-sub">Chargement des derniers posts…</p>');
-    var res=await api('/admin/meta-medias', { client_id:c.client_id, reseau:r });
+    var res=await api(r==='tiktok' ? '/admin/tiktok-medias' : '/admin/meta-medias', { client_id:c.client_id, reseau:r });
     if(!res.ok){ pubMetaFenetre(t+'<div class="pub-al rouge">'+esc(res.error||'Erreur')+'</div>'); return; }
     var lie=(c.meta_ids||{})[r];
     pubMetaFenetre(t+'<div class="pubmeta-g">'+(res.data||[]).map(function(m){
@@ -3110,9 +3123,66 @@ button{font-family:var(--body);cursor:pointer}
   };
   window.pubMetaLier = async function(id, r, mid, btn){
     if(btn) btn.disabled=true;
-    var res=await api('/admin/meta-lier', { id:id, reseau:r, media_id:mid||null });
+    var res=await api(r==='tiktok' ? '/admin/tiktok-lier' : '/admin/meta-lier', { id:id, reseau:r, media_id:mid||null });
     if(!res.ok){ alert('Erreur : '+(res.error||'')); if(btn) btn.disabled=false; return; }
     pubMetaFermer(); await loadPublications();
+  };
+  // ===== TIKTOK : statistiques par vidéo (connexion Login Kit d'un compte TikTok client) =====
+  var TT_ETAT = { charge:false, configure:false, comptes:[] };
+  var TT_RETOUR = (function(){ try{ var q=new URLSearchParams(location.search); if(!q.get('tiktok')) return null; var o={ etat:q.get('tiktok'), n:q.get('n'), m:q.get('m') }; history.replaceState(null, '', location.pathname); return o; }catch(e){ return null; } })();
+  function pubTtCompte(cid){ return TT_ETAT.comptes.filter(function(c){ return c.client_id && c.client_id===cid; })[0] || null; }
+  async function pubTtCharger(){
+    var r = await api('/admin/tiktok-status', {});
+    if(r.ok && r.data) TT_ETAT = { charge:true, configure:!!r.data.configure, comptes:r.data.comptes||[] }; else TT_ETAT.charge=true;
+    var b=g('pub-tt'); if(!b) return;
+    var lies=TT_ETAT.comptes.filter(function(c){ return c.client_id; }).length;
+    b.className='pub-meta'+(TT_ETAT.comptes.length?' on':'');
+    b.innerHTML='<span class="pubr-ico">'+PUB_SVG.tiktok+'</span>'+(TT_ETAT.comptes.length ? 'Stats TikTok · '+lies+' client'+(lies>1?'s':'') : 'Connecter TikTok pour les stats');
+    if(typeof renderPublications==='function' && PUBS && PUBS.length) renderPublications();
+  }
+  function pubTtEcheance(c){
+    var t=Date.parse(c.refresh_exp||''); if(!t) return '';
+    var j=Math.round((t-Date.now())/864e5);
+    if(j<0) return '<small style="color:#ff8a8a">accès expiré : reconnecter</small>';
+    return j<=30 ? '<small style="color:#ffcf66">accès à renouveler dans '+j+' j</small>' : '<small>accès valable jusqu’au '+esc(new Date(t).toLocaleDateString('fr-FR',{ day:'numeric', month:'short', year:'numeric' }))+'</small>';
+  }
+  window.pubTtPanneau = async function(msg){
+    pubMetaFenetre('<h3>'+pubLogo('tiktok')+' Statistiques TikTok</h3><p class="card-sub">Chargement…</p>');
+    await pubTtCharger();
+    var e=TT_ETAT, h='<h3>'+pubLogo('tiktok')+' Statistiques TikTok</h3>'+(msg||'');
+    h+='<p class="card-sub">Le titulaire du compte TikTok clique une fois sur « Autoriser ». Ensuite le dashboard retrouve tout seul chaque vidéo publiée (heure + début du texte) et relève ses chiffres toutes les 6 h : vues, J’aime, commentaires, partages. Lecture seule : rien n’est publié.</p>';
+    if(!e.configure){ pubMetaFenetre(h+'<div class="pub-al">Il reste un réglage côté serveur : la clé TikTok (TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET).</div>'); return; }
+    if(e.comptes.length){
+      h+='<div class="pubmeta-l">'+e.comptes.map(function(c){
+        return '<div class="pubmeta-i"><span class="pubmeta-n"><span class="pubr-ico">'+PUB_SVG.tiktok+'</span><b>'+esc(c.nom||'Compte TikTok')+'</b>'+pubTtEcheance(c)+(c.erreur?'<small style="color:#ff8a8a">'+esc(c.erreur)+'</small>':'')+'</span>'+
+          '<span style="display:flex;gap:6px;align-items:center"><select onchange="pubTtRattacher(\''+esc(c.open_id)+'\',this.value)"><option value="">— pas un client —</option>'+DATA.clients.map(function(cl){ return '<option value="'+esc(cl.id)+'"'+(cl.id===c.client_id?' selected':'')+'>'+esc(pubNomClient(cl.id))+'</option>'; }).join('')+'</select>'+
+          '<button type="button" class="dv-addline" onclick="pubTtDeconnecter(\''+esc(c.open_id)+'\',this)">Retirer</button></span></div>';
+      }).join('')+'</div>';
+    }
+    h+='<div class="pubmeta-b" style="align-items:center"><select id="pubtt-cl" style="background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:9px 10px;font:inherit;font-size:.85rem"><option value="">Pour quel client ?</option>'+DATA.clients.map(function(cl){ return '<option value="'+esc(cl.id)+'">'+esc(pubNomClient(cl.id))+'</option>'; }).join('')+'</select><button type="button" class="btn-primary" onclick="pubTtConnecter(this)">Connecter un compte TikTok</button>'+
+      (e.comptes.length?'<button type="button" class="dv-addline" onclick="pubTtToutRelever(this)">↻ Relever les chiffres maintenant</button>':'')+'</div>';
+    h+='<p class="pub-edit-note">La fenêtre TikTok officielle s’ouvre dans ce navigateur : il faut y être connecté avec le compte TikTok du client (ou le lui faire faire). Personne ne te donne de mot de passe.</p>';
+    pubMetaFenetre(h);
+  };
+  window.pubTtConnecter = async function(btn){
+    if(MODE==='demo'){ alert('Mode démo : la vraie connexion TikTok ne marche qu’une fois connecté au vrai dashboard.'); return; }
+    var cl=g('pubtt-cl'), cid=cl?cl.value:'';
+    if(!cid && !confirm('Aucun client choisi : tu pourras rattacher le compte après. Continuer ?')) return;
+    if(btn){ btn.disabled=true; btn.textContent='Ouverture de TikTok…'; }
+    var r=await api('/admin/tiktok-connect-url', { client_id:cid||null });
+    if(!r.ok || !r.data || !r.data.url){ if(btn){ btn.disabled=false; btn.textContent='Connecter un compte TikTok'; } alert(r.error||'Erreur'); return; }
+    location.href=r.data.url;
+  };
+  window.pubTtRattacher = async function(oid, cid){ var r=await api('/admin/tiktok-assign', { open_id:oid, client_id:cid||null }); if(!r.ok) alert('Erreur : '+(r.error||'')); await pubTtCharger(); };
+  window.pubTtDeconnecter = async function(oid, btn){
+    if(!confirm('Retirer ce compte TikTok ? Les chiffres déjà relevés restent ; ils ne seront plus mis à jour.')) return;
+    if(btn) btn.disabled=true; await api('/admin/tiktok-disconnect', { open_id:oid }); await pubTtPanneau();
+  };
+  window.pubTtToutRelever = async function(btn){
+    if(btn){ btn.disabled=true; btn.textContent='Relevé en cours…'; }
+    var r=await api('/admin/tiktok-refresh', {});
+    var d=r.data||{}, msg = r.ok ? '<div class="pubmeta-ok">'+(d.tiktok_lies||0)+' vidéo'+((d.tiktok_lies||0)>1?'s':'')+' retrouvée'+((d.tiktok_lies||0)>1?'s':'')+' · chiffres relevés sur '+(d.tiktok_stats||0)+' publication'+((d.tiktok_stats||0)>1?'s':'')+(d.tiktok_erreurs&&d.tiktok_erreurs.length?'<br><small>TikTok a répondu : '+esc(d.tiktok_erreurs.join(' · '))+'</small>':'')+(d.tiktok_info?'<br><small>'+esc(d.tiktok_info)+'</small>':'')+'</div>' : '<div class="pub-al rouge">'+esc(r.error||'Erreur')+'</div>';
+    await loadPublications(); pubTtPanneau(msg);
   };
   // Formulaire « Nouvelle publication » replié par défaut : la liste reste visible en arrivant sur l'onglet.
   window.pubFormToggle = function(ouvrir){
