@@ -341,6 +341,52 @@ button{font-family:var(--body);cursor:pointer}
 .pubcal-sans .pubcalk{width:auto;max-width:240px}
 .pubcal-rien{display:none}
 @media(max-width:760px){.pubcal{grid-template-columns:1fr}.pubcalk{flex-direction:row;align-items:center;gap:8px}.pubcal-wd,.pubcal-d.vide,.pubcal-d.hors,.pubcal-n{display:none}.pubcal-d{min-height:0}.pubcal-lg{display:block;font-size:.8rem;font-weight:700;margin-bottom:2px}.pubcal-lg::first-letter{text-transform:uppercase}.pubcalk{font-size:.8rem;padding:7px 8px}.pubcal.rien+.pubcal-rien{display:block}.pubcal-leg{margin-left:0}}
+.pub-meta{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px dashed rgba(176,107,214,.6);background:rgba(123,31,162,.12);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.pub-meta.on{border-style:solid;border-color:rgba(123,201,58,.55);background:rgba(99,175,33,.1)}
+.pub-meta .pubr-ico{width:16px;height:16px;border-radius:4px}
+.pubk-s{font-size:.74rem;font-weight:700;color:#8fd0ff}
+.pubst{margin-top:12px;padding:12px;border:1px solid rgba(63,169,255,.28);background:rgba(63,169,255,.05);border-radius:12px;display:grid;gap:10px}
+.pubst-h{font-weight:700;font-size:.88rem}
+.pubst-l{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+.pubst-l:first-of-type{border-top:0;padding-top:0}
+.pubst-r{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;grid-row:span 2;align-self:start}
+.pubst-r .pubr-ico{width:16px;height:16px;border-radius:4px}
+.pubst-v{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;color:var(--mut)}
+.pubst-v b{color:var(--ink);font-size:.92rem}
+.pubst-vide{font-size:.8rem;color:#8a8296}
+.pubst-l small{grid-column:2;font-size:.72rem;color:#8a8296}
+.pubst-l small a{color:#8fd0ff}
+.pubst-a{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.pubst-a button{border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);border-radius:9px;padding:4px 10px;font:inherit;font-size:.75rem;font-weight:600;cursor:pointer}
+.pubst-f{grid-column:1/-1}
+.pubst-form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;margin-top:4px}
+.pubst-form label{display:grid;gap:4px;font-size:.72rem;color:var(--mut)}
+.pubst-form label.large{grid-column:1/-2}
+.pubst-form input{width:100%;background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:7px 8px;font:inherit;font-size:.86rem;color-scheme:dark}
+.pubst-form .btn-primary{padding:9px 12px}
+@media(max-width:640px){.pubst-form{grid-template-columns:1fr 1fr}.pubst-form label.large{grid-column:1/-1}}
+.pubmeta{z-index:90}
+.pubmeta .pubd-box{width:min(620px,100%)}
+.pubmeta-c{margin:0;background:rgba(24,8,36,.97)}
+.pubmeta-c h3{display:flex;align-items:center;gap:8px}
+.pubmeta-c h3 .pubr-ico{width:20px;height:20px;border-radius:5px}
+.pubmeta-c .card-sub{margin:6px 0 12px}
+.pubmeta-go{width:auto;padding:12px 22px}
+.pubmeta-ok{background:rgba(99,175,33,.12);color:#a6e36d;border-radius:10px;padding:8px 11px;font-size:.84rem;margin:8px 0}
+.pubmeta-l{display:grid;gap:8px;margin:10px 0}
+.pubmeta-i{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 10px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.03)}
+.pubmeta-n{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85rem}
+.pubmeta-n .pubr-ico{width:15px;height:15px;border-radius:4px}
+.pubmeta-n small{color:#8a8296}
+.pubmeta-i select{background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:6px 8px;font:inherit;font-size:.82rem}
+.pubmeta-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pubmeta-b .btn-primary{width:auto;padding:10px 16px}
+.pubmeta-g{display:grid;gap:8px;max-height:60vh;overflow-y:auto}
+.pubmeta-m{display:flex;gap:10px;text-align:left;padding:8px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(20,4,32,.7);color:var(--ink);font:inherit;cursor:pointer}
+.pubmeta-m:hover,.pubmeta-m.on{border-color:rgba(176,107,214,.75)}
+.pubmeta-th{flex:none;width:54px;height:54px;border-radius:8px;background:#2a1636 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#8a8296}
+.pubmeta-tx{display:grid;gap:3px;font-size:.8rem;min-width:0}
+.pubmeta-tx span{color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .pubd{position:fixed;inset:0;z-index:80;background:rgba(6,2,10,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 16px}
 .pubd.on{display:flex}
 .pubd-box{position:relative;width:min(560px,100%)}
@@ -713,7 +759,7 @@ button{font-family:var(--body);cursor:pointer}
     <!-- ONGLET PUBLICATIONS -->
     <section class="tab-panel" data-panel="publications">
       <div class="sec-head"><h2>Publications</h2><p class="card-sub">Crée les posts, le client les valide et cale les dates dans son espace. Une fois validé, tu publies via Meta Business Suite (ou la Suite d’outils TikTok).</p></div>
-      <div class="pub-top"><button class="btn-primary" id="pub-new-btn" type="button" onclick="pubFormToggle()">＋ Nouvelle publication</button><div id="pub-ok" style="font-size:.86rem;color:#7BC93A"></div></div>
+      <div class="pub-top"><button class="btn-primary" id="pub-new-btn" type="button" onclick="pubFormToggle()">＋ Nouvelle publication</button><div id="pub-ok" style="font-size:.86rem;color:#7BC93A"></div><button type="button" class="pub-meta" id="pub-meta" onclick="pubMetaPanneau()">Stats Meta…</button></div>
       <div class="card" id="pub-form-card" style="margin-bottom:18px;display:none">
         <h3>Nouvelle publication</h3>
         <div class="nc-row">
@@ -970,6 +1016,10 @@ button{font-family:var(--body);cursor:pointer}
         { id:'p2', client_id:(DATA.clients[0]&&DATA.clients[0].id)||'demo-1', reseau:'facebook', legende:'Ouverture exceptionnelle ce dimanche de 9 h à 13 h !', image_url:'', date_proposee:'2026-07-09', statut:'a_valider', reponse_client:'valide', commentaire_client:'Parfait ! Juste décaler à dimanche prochain si possible.', date_client:'2026-07-13', created_at:'2026-07-07T08:00:00Z' }
       ])) };
       if (path === '/admin/create-publication'){ if(!DEMO_PUBS) DEMO_PUBS=[]; var np={ id:'p'+Date.now(), client_id:body.client_id, reseau:body.reseau||'instagram', reseaux:body.reseaux||null, heures:body.heures||null, legende:body.legende||'', image_url:'', medias:body.medias||null, format:body.format||'post', date_proposee:body.date_proposee||null, statut:'a_valider', reponse_client:null, commentaire_client:null, date_client:null, created_at:new Date().toISOString() }; DEMO_PUBS.unshift(np); return { ok:true, data:np }; }
+      if (path === '/admin/meta-status') return { ok:true, data:{ configure:true, table:true, info:{ nom:'Darell-William Tirera', at:new Date(Date.now()-3*3600e3).toISOString() }, comptes:[{ page_id:'pg1', page_nom:'Cake Dé\'licé26', ig_username:'cakedelice26', client_id:(DATA.clients[0]&&DATA.clients[0].id)||'demo-1' }] } };
+      if (path === '/admin/meta-medias') return { ok:true, data:[{ id:'m1', ts:new Date(Date.now()-86400e3).toISOString(), texte:'Celui-là, à votre avis, il coûte combien ? 🎂', image:'' }, { id:'m2', ts:new Date(Date.now()-3*86400e3).toISOString(), texte:'📅 Commandez votre gâteau jusqu’au 18 décembre !', image:'' }] };
+      if (path === '/admin/meta-lier' || path === '/admin/meta-refresh'){ if(DEMO_PUBS){ DEMO_PUBS.forEach(function(p){ if(p.id===body.id && body.reseau){ p.meta_ids=Object.assign({}, p.meta_ids||{}); p.stats=Object.assign({}, p.stats||{}); if(body.media_id){ p.meta_ids[body.reseau]=body.media_id; p.stats[body.reseau]={ vues:1234, portee:980, likes:56, commentaires:3, partages:5, enregistrements:7, lien:'https://www.instagram.com/', maj:new Date().toISOString() }; } else { delete p.meta_ids[body.reseau]; delete p.stats[body.reseau]; } } }); } return { ok:true, data:{ meta_lies:1, meta_stats:2, meta_erreurs:[] } }; }
+      if (path === '/admin/meta-assign' || path === '/admin/meta-disconnect') return { ok:true, data:{ ok:true } };
       if (path === '/admin/update-publication'){ if(DEMO_PUBS){ for(var pi=0;pi<DEMO_PUBS.length;pi++){ if(DEMO_PUBS[pi].id===body.id){ for(var kk in body){ if(kk!=='id') DEMO_PUBS[pi][kk]=body[kk]; } } } } return { ok:true, data:{ updated:true } }; }
       if (path === '/admin/delete-publication'){ if(DEMO_PUBS){ DEMO_PUBS=DEMO_PUBS.filter(function(x){ return x.id!==body.id; }); } return { ok:true, data:{ deleted:true } }; }
       if (path === '/create-devis'){
@@ -1137,6 +1187,13 @@ button{font-family:var(--body);cursor:pointer}
     renderDevis();
     dvInitForm();
     if(MODE==='live') rtDemarrer();
+    if(META_RETOUR){
+      var mr=META_RETOUR; META_RETOUR=null;
+      switchTab('publications', document.querySelector('.snav-item[data-tab=publications]'));
+      var txt = mr.etat==='ok' ? '<div class="pubmeta-ok">✅ Meta connecté : '+esc(mr.n||'0')+' Page'+((+mr.n)>1?'s':'')+' trouvée'+((+mr.n)>1?'s':'')+'. Vérifie ci-dessous que chaque Page est rattachée au bon client.</div>'
+        : '<div class="pub-al rouge">'+(mr.etat==='refus' ? 'Connexion annulée dans la fenêtre Facebook.' : mr.etat==='expire' ? 'Lien de connexion expiré : recommence.' : 'Meta a refusé : '+esc(mr.m||''))+'</div>';
+      setTimeout(function(){ pubMetaPanneau(txt); }, 600);
+    }
   }
 
   // ===== TEMPS RÉEL : messages et demandes des clients sans recharger la page =====
@@ -2629,6 +2686,7 @@ button{font-family:var(--body);cursor:pointer}
     var rxb=g('pub-reseaux'); if(rxb && !rxb.children.length) pubRenderReseauxPicker();
     var sel = g('pub-client');
     if(sel){ var cur=sel.value; sel.innerHTML = '<option value="">— choisir un client —</option>' + DATA.clients.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.commerce||((c.prenom||'')+' '+(c.nom||'')))+'</option>'; }).join(''); if(cur) sel.value=cur; }
+    if(!silencieux) pubMetaCharger();
     var r = await api('/admin/publications', {});
     if(!r.ok){ var el0=g('pubs-list'); if(el0) el0.innerHTML='<p class="empty" style="color:#ff8b8b">Impossible de charger les publications ('+esc(r.error||'erreur')+'). Déconnecte-toi puis reconnecte-toi.</p>'; return; }
     var sig = JSON.stringify(r.data||[]) + '|' + DATA.clients.length;
@@ -2709,7 +2767,7 @@ button{font-family:var(--body);cursor:pointer}
       (avecClient?'<b class="pubk-c">'+esc(pubNomClient(c.client_id))+'</b>':'')+
       '<span class="pubk-d">📅 '+esc(q.txt)+'</span>'+
       (leg?'<span class="pubk-t">'+esc(leg.length>70?leg.slice(0,68)+'…':leg)+'</span>':'')+
-      (al?'<em class="pubk-tag '+al.niv+'">⏰ '+esc(al.txt.split(' · ')[0])+'</em>':pubTag(c))+(c.commentaire_client?'<span class="pubk-m">💬 '+esc(c.commentaire_client.slice(0,80))+'</span>':'')+'</span></button>';
+      (pubVuesTotal(c)!=null?'<span class="pubk-s">👁 '+pubNb(pubVuesTotal(c))+' vues</span>':'')+(al?'<em class="pubk-tag '+al.niv+'">⏰ '+esc(al.txt.split(' · ')[0])+'</em>':pubTag(c))+(c.commentaire_client?'<span class="pubk-m">💬 '+esc(c.commentaire_client.slice(0,80))+'</span>':'')+'</span></button>';
   }
   function pcalFormatDash(f){ return f==='story'?'Story':(f==='reel'?'Réel':(f==='carrousel'?'Carrousel':'Post')); }
   // Carte complète (maquette + actions) : liste détaillée et fiche ouverte depuis le tableau.
@@ -2734,7 +2792,7 @@ button{font-family:var(--body);cursor:pointer}
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><span class="pubc-nom"><b style="font-size:.9rem">'+esc(nom)+'</b><span class="pubc-logos">'+rsC.map(function(r){ return '<span title="'+esc(pubReseauLabel(r))+(hsC[r]?' · '+esc(pubHeureFR(hsC[r])):'')+'">'+pubLogo(r)+'</span>'; }).join('')+'</span></span>'+
         '<span style="background:'+sv.bg+';color:'+sv.col+';font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap">'+sv.txt+'</span></div>'+
       '<div id="pubmock-'+esc(c.id)+'">'+pubCarteMockup(c, nom)+'</div>'+
-      comm+dnote+progForm+'<div id="pubedit-'+esc(c.id)+'"></div>'+
+      comm+dnote+pubStatsHtml(c)+progForm+'<div id="pubedit-'+esc(c.id)+'"></div>'+
       '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">'+actPub+relBtn+editBtn+
         '<button type="button" class="dv-addline" title="Supprimer la publication" onclick="pubDelete(\''+esc(c.id)+'\',this)">🗑</button></div>'+
       '</div>';
@@ -2928,6 +2986,134 @@ button{font-family:var(--body);cursor:pointer}
       '<div class="pubcal'+(nMois?'':' rien')+'">'+cells+'</div>'+(nMois?'':'<p class="empty pubcal-rien">Rien de prévu ce mois-ci.</p>')+
       (sans.length?'<div class="pubcal-sans"><b>Sans date</b>'+sans.map(pubCalChip).join('')+'</div>':'');
   }
+  // ===== META : statistiques Instagram / Facebook par publication (+ saisie manuelle TikTok / LinkedIn) =====
+  var META_ETAT = { charge:false, configure:false, table:true, connecte:false, comptes:[], info:null };
+  var META_RETOUR = (function(){ try{ var q=new URLSearchParams(location.search); if(!q.get('meta')) return null; var o={ etat:q.get('meta'), n:q.get('n'), m:q.get('m') }; history.replaceState(null, '', location.pathname); return o; }catch(e){ return null; } })();
+  async function pubMetaCharger(){
+    var r = await api('/admin/meta-status', {});
+    if(r.ok && r.data){ META_ETAT = { charge:true, configure:!!r.data.configure, table:r.data.table!==false, connecte:(r.data.comptes||[]).length>0, comptes:r.data.comptes||[], info:r.data.info||null }; }
+    else META_ETAT.charge = true;
+    pubMetaPill();
+  }
+  function pubMetaPill(){
+    var b=g('pub-meta'); if(!b) return;
+    var lies=META_ETAT.comptes.filter(function(c){ return c.client_id; }).length;
+    b.className='pub-meta'+(META_ETAT.connecte?' on':'');
+    b.innerHTML='<span class="pubr-ico">'+PUB_SVG.instagram+'</span><span class="pubr-ico">'+PUB_SVG.facebook+'</span>'+(META_ETAT.connecte ? 'Stats Meta connectées · '+lies+' client'+(lies>1?'s':'') : 'Connecter Meta pour les stats');
+  }
+  function pubDepuis(iso){
+    var t=Date.parse(iso||''); if(!t) return '';
+    var m=Math.round((Date.now()-t)/60000);
+    if(m<2) return 'à l’instant'; if(m<60) return 'il y a '+m+' min'; if(m<24*60) return 'il y a '+Math.round(m/60)+' h';
+    return 'le '+new Date(t).toLocaleDateString('fr-FR',{ day:'numeric', month:'short' });
+  }
+  var PUB_STAT_LIB = [['vues','vues'],['portee','comptes touchés'],['likes','J’aime'],['commentaires','commentaires'],['partages','partages'],['enregistrements','enregistrements']];
+  function pubNb(n){ return Number(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,'\u00a0'); }
+  function pubStatsLigne(s){ return PUB_STAT_LIB.filter(function(k){ return s[k[0]]!=null; }).map(function(k){ return '<span><b>'+pubNb(s[k[0]])+'</b> '+k[1]+'</span>'; }).join(''); }
+  function pubPartie(c){ return c.statut==='publie' || (c.statut==='programme' && c.programmee_at && Date.parse(c.programmee_at)<Date.now()); }
+  function pubVuesTotal(c){ var st=c.stats||{}, t=0, ok=false; Object.keys(st).forEach(function(r){ if(st[r] && st[r].vues!=null){ t+=st[r].vues; ok=true; } }); return ok ? t : null; }
+  function pubStatsHtml(c){
+    if(!pubPartie(c)) return '';
+    var st=c.stats||{}, ids=c.meta_ids||{}, id=esc(c.id);
+    return '<div class="pubst"><div class="pubst-h">📊 Résultats</div>'+pubReseaux(c).map(function(r){
+      var s=st[r], meta=(r==='instagram'||r==='facebook') && META_ETAT.connecte;
+      var corps = s && pubStatsLigne(s) ? '<span class="pubst-v">'+pubStatsLigne(s)+'</span>'
+        : '<span class="pubst-vide">'+(meta ? (ids[r] ? 'Chiffres pas encore disponibles' : 'Post pas encore retrouvé automatiquement') : 'Pas encore de chiffres')+'</span>';
+      var info = s ? '<small>'+(s.manuel?'Saisi':'Relevé')+' '+pubDepuis(s.maj)+(s.lien?' · <a href="'+esc(s.lien)+'" target="_blank" rel="noopener">voir le post ↗</a>':'')+'</small>' : '';
+      var act = meta ? '<button type="button" onclick="pubMetaChoisir(\''+id+'\',\''+r+'\')">🔗 '+(ids[r]?'Changer de post':'Lier au post')+'</button>'+(ids[r]?'<button type="button" title="Relever les chiffres maintenant" onclick="pubMetaRelever(\''+id+'\',this)">↻</button>':'')
+        : '<button type="button" onclick="pubStatsSaisir(\''+id+'\',\''+r+'\')">✏️ '+(s?'Corriger':'Saisir')+' les chiffres</button>';
+      return '<div class="pubst-l"><span class="pubst-r">'+pubLogo(r)+esc(pubReseauLabel(r))+'</span>'+corps+info+'<span class="pubst-a">'+act+'</span><div class="pubst-f" id="pubst-f-'+id+'-'+r+'"></div></div>';
+    }).join('')+'</div>';
+  }
+  // Saisie manuelle (TikTok, LinkedIn, ou Instagram / Facebook tant que Meta n'est pas connecté)
+  window.pubStatsSaisir = function(id, r){
+    var box=g('pubst-f-'+id+'-'+r), c=(PUBS||[]).filter(function(x){ return x.id===id; })[0]; if(!box||!c) return;
+    if(box.innerHTML){ box.innerHTML=''; return; }
+    var s=(c.stats||{})[r]||{}, ch=[['vues','Vues'],['likes','J’aime'],['commentaires','Commentaires'],['partages','Partages'],['enregistrements','Enregistrements']];
+    box.innerHTML='<div class="pubst-form">'+ch.map(function(k){ return '<label>'+k[1]+'<input type="number" min="0" inputmode="numeric" data-k="'+k[0]+'" value="'+(s[k[0]]!=null?s[k[0]]:'')+'"></label>'; }).join('')+
+      '<label class="large">Lien du post (facultatif)<input type="url" data-k="lien" placeholder="https://…" value="'+esc(s.lien||'')+'"></label>'+
+      '<button type="button" class="btn-primary" onclick="pubStatsSauver(\''+esc(id)+'\',\''+r+'\',this)">Enregistrer</button></div>';
+  };
+  window.pubStatsSauver = async function(id, r, btn){
+    var c=(PUBS||[]).filter(function(x){ return x.id===id; })[0], box=g('pubst-f-'+id+'-'+r); if(!c||!box) return;
+    var s={ manuel:true, maj:new Date().toISOString() };
+    [].forEach.call(box.querySelectorAll('input[data-k]'), function(i){ var k=i.getAttribute('data-k'), v=i.value.trim(); if(v==='') return; if(k==='lien') s.lien=v; else s[k]=Math.max(0, parseInt(v,10)||0); });
+    var stats=Object.assign({}, c.stats||{}); stats[r]=s;
+    if(btn){ btn.disabled=true; btn.textContent='…'; }
+    var res=await api('/admin/update-publication', { id:id, stats:stats });
+    if(!res.ok){ if(btn){ btn.disabled=false; btn.textContent='Enregistrer'; } alert('Erreur : '+(res.error||'')); return; }
+    loadPublications();
+  };
+  window.pubMetaRelever = async function(id, btn){
+    if(btn){ btn.disabled=true; btn.textContent='…'; }
+    var r=await api('/admin/meta-refresh', { id:id });
+    if(!r.ok) alert('Meta : '+(r.error||'erreur'));
+    else if(r.data && r.data.meta_erreurs && r.data.meta_erreurs.length) alert('Meta a répondu : '+r.data.meta_erreurs.join(' · '));
+    loadPublications();
+  };
+  // Fenêtre Meta (réglages + choix d'un post)
+  function pubMetaFenetre(html){
+    var f=g('pubmeta');
+    if(!f){ f=document.createElement('div'); f.id='pubmeta'; f.className='pubd pubmeta'; f.setAttribute('aria-hidden','true'); f.onclick=function(e){ if(e.target===f) pubMetaFermer(); }; document.body.appendChild(f); }
+    f.innerHTML='<div class="pubd-box" role="dialog"><button type="button" class="pubd-x" onclick="pubMetaFermer()" aria-label="Fermer">×</button><div class="card pubmeta-c">'+html+'</div></div>';
+    f.classList.add('on'); f.setAttribute('aria-hidden','false');
+  }
+  window.pubMetaFermer = function(){ var f=g('pubmeta'); if(f){ f.classList.remove('on'); f.setAttribute('aria-hidden','true'); f.innerHTML=''; } };
+  document.addEventListener('keydown', function(e){ var f=g('pubmeta'); if(e.key==='Escape' && f && f.classList.contains('on')){ e.stopImmediatePropagation(); pubMetaFermer(); } }, true);
+  window.pubMetaPanneau = async function(msg){
+    pubMetaFenetre('<h3>Statistiques Instagram & Facebook</h3><p class="card-sub">Chargement…</p>');
+    await pubMetaCharger();
+    var e=META_ETAT, h='<h3>Statistiques Instagram & Facebook</h3>'+(msg||'');
+    h+='<p class="card-sub">Une fois Meta connecté, le dashboard retrouve tout seul chaque post publié (heure + début du texte) et relève ses chiffres toutes les 6 h : vues, comptes touchés, J’aime, commentaires, partages, enregistrements. Lecture seule : rien n’est publié à ta place.</p>';
+    if(!e.configure) h+='<div class="pub-al">Il reste un réglage côté serveur : la clé secrète de l’app Meta (META_APP_SECRET). Suis la marche à suivre que je t’ai donnée.</div>';
+    else if(!e.table) h+='<div class="pub-al">Il reste le SQL « meta_stats » à exécuter dans Supabase.</div>';
+    else if(!e.connecte) h+='<button type="button" class="btn-primary pubmeta-go" onclick="pubMetaConnecter(this)">Connecter Meta</button><p class="pub-edit-note">Une fenêtre Facebook officielle s’ouvre : tu choisis les Pages de tes clients et tu acceptes. C’est toi qui cliques, une seule fois.</p>';
+    else {
+      h+='<p class="pubmeta-ok">✅ Connecté'+(e.info&&e.info.nom?' en tant que <b>'+esc(e.info.nom)+'</b>':'')+(e.info&&e.info.at?' '+esc(pubDepuis(e.info.at)):'')+'</p>';
+      h+='<div class="pubmeta-l">'+e.comptes.map(function(c){
+        return '<div class="pubmeta-i"><span class="pubmeta-n"><span class="pubr-ico">'+PUB_SVG.facebook+'</span><b>'+esc(c.page_nom||c.page_id)+'</b>'+(c.ig_username?'<span class="pubr-ico">'+PUB_SVG.instagram+'</span>@'+esc(c.ig_username):'<small>(pas d’Instagram lié)</small>')+'</span>'+
+          '<select onchange="pubMetaRattacher(\''+esc(c.page_id)+'\',this.value)"><option value="">— pas un client —</option>'+DATA.clients.map(function(cl){ return '<option value="'+esc(cl.id)+'"'+(cl.id===c.client_id?' selected':'')+'>'+esc(pubNomClient(cl.id))+'</option>'; }).join('')+'</select></div>';
+      }).join('')+'</div>';
+      h+='<div class="pubmeta-b"><button type="button" class="btn-primary" onclick="pubMetaToutRelever(this)">↻ Relever les chiffres maintenant</button><button type="button" class="dv-addline" onclick="pubMetaConnecter(this)">Reconnecter / ajouter une Page</button><button type="button" class="dv-addline" onclick="pubMetaDeconnecter(this)">Déconnecter</button></div>';
+    }
+    pubMetaFenetre(h);
+  };
+  window.pubMetaConnecter = async function(btn){
+    if(MODE==='demo'){ alert('Mode démo : la vraie connexion Meta ne marche qu’une fois connecté au vrai dashboard.'); return; }
+    if(btn){ btn.disabled=true; btn.textContent='Ouverture de Facebook…'; }
+    var r=await api('/admin/meta-connect-url', {});
+    if(!r.ok || !r.data || !r.data.url){ if(btn){ btn.disabled=false; btn.textContent='Connecter Meta'; } alert(r.error||'Erreur'); return; }
+    location.href=r.data.url;
+  };
+  window.pubMetaRattacher = async function(page, cid){ var r=await api('/admin/meta-assign', { page_id:page, client_id:cid||null }); if(!r.ok) alert('Erreur : '+(r.error||'')); await pubMetaCharger(); };
+  window.pubMetaDeconnecter = async function(btn){
+    if(!confirm('Déconnecter Meta ? Les chiffres déjà relevés restent ; ils ne seront plus mis à jour.')) return;
+    if(btn) btn.disabled=true; await api('/admin/meta-disconnect', {}); await pubMetaPanneau(); renderPublications();
+  };
+  window.pubMetaToutRelever = async function(btn){
+    if(btn){ btn.disabled=true; btn.textContent='Relevé en cours…'; }
+    var r=await api('/admin/meta-refresh', {});
+    var d=r.data||{}, msg = r.ok ? '<div class="pubmeta-ok">'+(d.meta_lies||0)+' post'+((d.meta_lies||0)>1?'s':'')+' retrouvé'+((d.meta_lies||0)>1?'s':'')+' · chiffres relevés sur '+(d.meta_stats||0)+' réseau'+((d.meta_stats||0)>1?'x':'')+(d.meta_erreurs&&d.meta_erreurs.length?'<br><small>Meta a répondu : '+esc(d.meta_erreurs.join(' · '))+'</small>':'')+'</div>' : '<div class="pub-al rouge">'+esc(r.error||'Erreur')+'</div>';
+    await loadPublications(); pubMetaPanneau(msg);
+  };
+  // Choisir à la main le vrai post Instagram / Facebook d'une publication
+  window.pubMetaChoisir = async function(id, r){
+    var c=(PUBS||[]).filter(function(x){ return x.id===id; })[0]; if(!c) return;
+    var t='<h3>'+pubLogo(r)+' Quel post '+esc(pubReseauLabel(r))+' correspond ?</h3><p class="card-sub">'+esc(pubNomClient(c.client_id))+' · prévue '+esc(pubQuand(c).txt)+'</p>';
+    pubMetaFenetre(t+'<p class="card-sub">Chargement des derniers posts…</p>');
+    var res=await api('/admin/meta-medias', { client_id:c.client_id, reseau:r });
+    if(!res.ok){ pubMetaFenetre(t+'<div class="pub-al rouge">'+esc(res.error||'Erreur')+'</div>'); return; }
+    var lie=(c.meta_ids||{})[r];
+    pubMetaFenetre(t+'<div class="pubmeta-g">'+(res.data||[]).map(function(m){
+      return '<button type="button" class="pubmeta-m'+(m.id===lie?' on':'')+'" onclick="pubMetaLier(\''+esc(id)+'\',\''+r+'\',\''+esc(m.id)+'\',this)"><span class="pubmeta-th"'+(m.image?' style="background-image:url(\''+esc(m.image)+'\')"':'')+'>'+(m.image?'':'▶')+'</span><span class="pubmeta-tx"><b>'+esc(new Date(m.ts).toLocaleDateString('fr-FR',{ weekday:'short', day:'numeric', month:'short' })+' · '+new Date(m.ts).toLocaleTimeString('fr-FR',{ hour:'2-digit', minute:'2-digit' }).replace(':',' h '))+'</b><span>'+esc(String(m.texte||'').slice(0,110)||'(sans texte)')+'</span></span></button>';
+    }).join('')+'</div>'+(lie?'<button type="button" class="dv-addline" style="margin-top:12px" onclick="pubMetaLier(\''+esc(id)+'\',\''+r+'\',\'\',this)">Délier (ce n’est aucun de ceux-là)</button>':''));
+  };
+  window.pubMetaLier = async function(id, r, mid, btn){
+    if(btn) btn.disabled=true;
+    var res=await api('/admin/meta-lier', { id:id, reseau:r, media_id:mid||null });
+    if(!res.ok){ alert('Erreur : '+(res.error||'')); if(btn) btn.disabled=false; return; }
+    pubMetaFermer(); await loadPublications();
+  };
   // Formulaire « Nouvelle publication » replié par défaut : la liste reste visible en arrivant sur l'onglet.
   window.pubFormToggle = function(ouvrir){
     var f=g('pub-form-card'); if(!f) return;

@@ -281,6 +281,14 @@ button{font-family:var(--body);cursor:pointer}
 .home-pub{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.84rem}
 .home-pub:last-of-type{border-bottom:0}
 .pub-mock-wrap{display:flex;justify-content:center}
+.pub-res{margin:12px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.04);display:grid;gap:10px}
+.pub-res-h{font-size:.88rem;font-weight:600}
+.pub-res-l{display:grid;gap:4px;padding-top:9px;border-top:1px solid var(--border)}
+.pub-res-r{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
+.pub-res-v{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:.82rem;color:var(--mut)}
+.pub-res-v b{color:var(--ink);font-weight:700}
+.pub-res-l a{font-size:.78rem;color:var(--acc);text-decoration:none;font-weight:600}
+.pub-res-maj{font-size:.72rem;color:var(--mut)}
 .pub-state{text-align:center;font-size:.9rem;font-weight:600;margin:12px 0 2px}
 .pub-state.ok{color:var(--gl)}
 .pub-state.warn{color:#e8a33d}
@@ -1088,6 +1096,19 @@ button{font-family:var(--body);cursor:pointer}
     var rs=pubReseaux(c);
     return '<div class="pubr-sum">'+(rs.length>1?'<span style="width:100%;justify-content:center">Une seule publication, sur '+rs.length+' réseaux :</span>':'')+rs.map(function(r){ var h=pubHeureDe(c,r); return '<span>'+pcalLogo(r)+'<b>'+esc(pubReseauLabel(r))+'</b>'+(h?' · '+esc(h):'')+'</span>'; }).join('')+'</div>';
   }
+  // Résultats d'une publication en ligne (relevés par DWT : Instagram / Facebook automatiquement, TikTok à la main)
+  var PUB_STAT_LIB=[['vues','vues'],['portee','personnes touchées'],['likes','J\u2019aime'],['commentaires','commentaires'],['partages','partages'],['enregistrements','enregistrements']];
+  function pubNbC(n){ return Number(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,'\u00a0'); }
+  function pubResultats(c){
+    var st=c.stats||{}, rs=pubReseaux(c).filter(function(r){ return st[r] && PUB_STAT_LIB.some(function(k){ return st[r][k[0]]!=null; }); });
+    if(!rs.length) return '';
+    var tot=0, maj='';
+    rs.forEach(function(r){ if(st[r].vues!=null) tot+=st[r].vues; if(st[r].maj && st[r].maj>maj) maj=st[r].maj; });
+    return '<div class="pub-res"><div class="pub-res-h">📊 Résultats'+(tot?' · <b>'+pubNbC(tot)+'</b> vues au total':'')+'</div>'+rs.map(function(r){
+      var x=st[r];
+      return '<div class="pub-res-l"><span class="pub-res-r">'+pcalLogo(r)+esc(pubReseauLabel(r))+'</span><span class="pub-res-v">'+PUB_STAT_LIB.filter(function(k){ return x[k[0]]!=null; }).map(function(k){ return '<span><b>'+pubNbC(x[k[0]])+'</b> '+k[1]+'</span>'; }).join('')+'</span>'+(x.lien?'<a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Voir le post ↗</a>':'')+'</div>';
+    }).join('')+(maj?'<div class="pub-res-maj">Mis à jour le '+esc(new Date(maj).toLocaleDateString('fr-FR',{ day:'numeric', month:'long' }))+' · les chiffres évoluent pendant quelques jours</div>':'')+'</div>';
+  }
   var PUB_VUE_C={};
   function pubCarteMockup(c){
     var rs=pubReseaux(c), vue=rs.indexOf(PUB_VUE_C[c.id])>=0?PUB_VUE_C[c.id]:rs[0];
@@ -1179,7 +1200,7 @@ button{font-family:var(--body);cursor:pointer}
     list.innerHTML=head+pcalHtml()+rows.map(function(c,i){
       var published=c.statut==='publie', programmed=c.statut==='programme' && c.programmee_at;
       var banner='';
-      if(published) banner='<div class="pub-state ok">🎉 Publié</div>';
+      if(published) banner='<div class="pub-state ok">🎉 Publié</div>'+pubResultats(c);
       else if(programmed) banner='<div class="pub-state ok">📅 Programmée · '+esc(fmtProgFR(c.programmee_at))+'</div><p style="text-align:center;font-size:.82rem;color:var(--muted,#9a93a5);margin:4px 0 0">Elle partira toute seule, rien à faire de votre côté.</p>';
       else if(c.reponse_client==='valide') banner='<div class="pub-state ok">✅ Vous avez validé'+(c.date_client?' · vous proposez le '+esc(fmtDateFR(c.date_client)):'')+'</div>';
       else if(c.reponse_client==='a_modifier') banner='<div class="pub-state warn">✍️ Modification demandée — DWT revient vers vous</div>';
