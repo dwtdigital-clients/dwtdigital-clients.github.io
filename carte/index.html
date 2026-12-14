@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Darell-William Tirera — DWT Digital</title>
+<meta name="description" content="Carte de visite de Darell-William Tirera, fondateur de DWT Digital. Marketing digital pour les commerçants d'Île-de-France : appeler, écrire, enregistrer le contact.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0b0610">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Darell · DWT">
+<link rel="apple-touch-icon" href="/logo-200.png">
+<link rel="icon" href="/logo-200.png">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Darell-William Tirera — Fondateur de DWT Digital">
+<meta property="og:description" content="Je rends les commerçants d'Île-de-France visibles en ligne. Enregistrez mon contact en un geste.">
+<meta property="og:url" content="https://dwtdigital.fr/carte/">
+<meta property="og:image" content="https://dwtdigital.fr/assets/logo3d-glass-web.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0610;--v:#7B1FA2;--vd:#4F0F5C;--vdd:#2D0636;--g:#63AF21;--gl:#7BC93A;--ink:#F6F1FA;--mut:rgba(246,241,250,.62);--line:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;overflow-x:clip}
+body{min-height:100svh;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 28px)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 32% at 50% 14%,rgba(123,31,162,.55),transparent 70%),
+             radial-gradient(36% 30% at 85% 70%,rgba(79,15,92,.55),transparent 70%),
+             radial-gradient(30% 24% at 10% 92%,rgba(99,175,33,.12),transparent 70%)}
+main{width:100%;max-width:400px;display:flex;flex-direction:column;gap:22px}
+
+/* ── La carte ── */
+.stage{perspective:900px;padding:6px 0 4px}
+.card{position:relative;aspect-ratio:1.586;border-radius:22px;overflow:hidden;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  background:
+    radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.22),transparent 45%),
+    radial-gradient(90% 120% at 100% 100%,rgba(99,175,33,.18),transparent 55%),
+    linear-gradient(135deg,#9a3cc4 0%,var(--v) 30%,var(--vd) 62%,var(--vdd) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 0 0 1px rgba(255,255,255,.14) inset,0 30px 60px -20px rgba(123,31,162,.65),0 18px 40px -24px rgba(0,0,0,.9);
+  animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.card.live{transition:transform .08s linear}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(60% 80% at var(--sx,30%) var(--sy,20%),rgba(255,255,255,.55),transparent 60%)}
+.card .grain{position:absolute;inset:0;opacity:.13;pointer-events:none;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card .wm{position:absolute;right:-12%;bottom:-30%;width:62%;opacity:.10;pointer-events:none;transform:rotate(-8deg)}
+.card .in{position:absolute;inset:0;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.brand{display:flex;align-items:center;gap:8px;font-family:Syne;font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand svg{width:30px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.nfc{width:22px;height:22px;opacity:.85}
+.who h1{font-family:Syne;font-weight:800;font-size:clamp(22px,6.6vw,27px);white-space:nowrap;line-height:1.04;letter-spacing:-.01em}
+.who p{margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.78);letter-spacing:.01em}
+.meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.meta b{font-weight:600;color:#fff;letter-spacing:.04em;text-transform:none;font-size:12.5px}
+
+/* ── Accroche ── */
+.pitch{font-size:15px;line-height:1.5;color:var(--mut);text-align:center;padding:0 6px;animation:fade .8s .25s both}
+.pitch strong{color:var(--ink);font-weight:600}
+
+/* ── Boutons ── */
+.save{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:18px;border:0;
+  background:#fff;color:var(--vdd);font:600 16px Poppins;text-decoration:none;cursor:pointer;
+  box-shadow:0 12px 30px -12px rgba(255,255,255,.35);animation:fade .8s .35s both;transition:transform .15s}
+.save:active{transform:scale(.97)}
+.save svg{width:20px;height:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;animation:fade .8s .45s both}
+.tile{min-width:0;display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:18px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  box-shadow:0 0 0 1px var(--line) inset,0 1px 0 rgba(255,255,255,.08) inset;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .15s,background .2s}
+.tile:active{transform:scale(.97);background:rgba(255,255,255,.1)}
+.tile i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(123,31,162,.45);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+.tile i svg{width:18px;height:18px}
+.tile span{display:flex;flex-direction:column;min-width:0}
+.tile b{font-weight:600;font-size:14.5px}
+.tile small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border-radius:18px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(120deg,rgba(99,175,33,.22),rgba(99,175,33,.06));box-shadow:0 0 0 1px rgba(123,201,58,.35) inset;animation:fade .8s .55s both}
+.audit b{display:block;font-family:Syne;font-weight:700;font-size:16px}
+.audit small{display:block;margin-top:2px;line-height:1.35;font-size:12.5px;color:var(--mut)}
+.audit .arw{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--g);color:#0b0610}
+.audit .arw svg{width:18px;height:18px}
+.share{display:flex;gap:10px;animation:fade .8s .65s both}
+.share button{flex:1;height:48px;border-radius:14px;border:0;cursor:pointer;color:var(--ink);font:500 14px Poppins;
+  background:transparent;box-shadow:0 0 0 1px var(--line) inset;display:flex;align-items:center;justify-content:center;gap:8px}
+.share button svg{width:17px;height:17px;opacity:.85}
+footer{text-align:center;font-size:11.5px;color:rgba(246,241,250,.4);letter-spacing:.02em}
+footer a{color:inherit}
+
+/* ── QR plein écran ── */
+.qr{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:rgba(11,6,16,.78);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .25s}
+.qr.on{opacity:1;pointer-events:auto}
+.qr .box{width:min(84vw,340px);background:#fff;border-radius:28px;padding:26px 26px 20px;text-align:center;color:var(--vdd);
+  transform:scale(.94);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.qr.on .box{transform:none}
+.qr img{width:100%;display:block}
+.qr p{margin-top:14px;font:600 15px Poppins}
+.qr small{display:block;margin-top:2px;font-size:12px;color:#6a5d77}
+
+@media (max-width:360px){body{padding-left:14px;padding-right:14px}.tile{padding:12px;gap:9px}.tile i{width:30px;height:30px}.card .in{padding:16px 18px}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) rotateX(18deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="stage">
+    <div class="card" id="card" aria-label="Carte de visite de Darell-William Tirera, fondateur de DWT Digital">
+      <div class="grain"></div>
+      <svg class="wm" viewBox="355 235 545 445" aria-hidden="true"><path fill="#fff" d="M586.5,242.0 L601.0,243.5 L609.0,247.5 L619.5,258.0 L634.5,288.0 L637.5,290.0 L715.5,429.0 L719.5,440.0 L676.0,463.5 L617.5,359.0 L603.0,350.5 L591.0,352.5 L580.5,363.0 L470.5,566.0 L469.5,573.0 L475.0,574.5 L491.0,568.5 L649.0,501.5 L729.0,459.5 L785.0,420.5 L790.0,413.5 L789.5,417.0 L771.5,438.0 L737.0,470.5 L700.0,498.5 L558.0,594.5 L486.0,639.5 L444.0,659.5 L415.0,667.5 L402.0,667.5 L391.0,664.5 L376.5,654.0 L367.5,636.0 L367.5,620.0 L374.5,603.0 L557.5,260.0 L571.0,246.5 L586.0,242.5 Z M744.5,482.0 L748.5,482.0 L745.5,486.0 L747.5,490.0 L817.5,616.0 L818.5,631.0 L816.5,640.0 L810.5,651.0 L803.0,658.5 L793.0,664.5 L781.0,667.5 L513.5,667.0 L606.0,605.5 L747.0,606.5 L703.5,526.0 L744.5,483.0 Z M776.5,363.0 L805.0,362.5 L809.5,365.0 L809.5,397.0 L806.0,399.5 L777.0,399.5 L773.5,395.0 L773.5,367.0 L776.0,363.5 Z M814.5,321.0 L835.0,320.5 L837.5,324.0 L837.5,344.0 L835.0,346.5 L816.0,346.5 L812.5,343.0 L814.0,321.5 Z M824.5,395.0 L843.0,394.5 L846.5,399.0 L846.5,417.0 L844.0,419.5 L824.0,419.5 L821.5,417.0 L821.5,398.0 L824.0,395.5 Z M846.5,357.0 L868.0,357.5 L869.5,379.0 L867.0,381.5 L847.0,381.5 L844.5,379.0 L846.0,357.5 Z M870.5,305.0 L887.5,306.0 L887.5,324.0 L871.0,325.5 L868.5,323.0 L870.0,305.5 Z M795.5,428.0 L813.5,430.0 L813.5,447.0 L795.0,447.5 L795.0,428.5 Z M833.5,284.0 L845.0,284.5 L846.5,297.0 L844.0,299.5 L834.0,299.5 L831.5,297.0 L833.0,284.5 Z M863.5,265.0 L870.0,264.5 L871.5,271.0 L865.0,272.5 L863.0,265.5 Z"/></svg>
+      <div class="in">
+        <div class="top">
+          <div class="brand">
+            <svg viewBox="355 235 545 445" aria-hidden="true"><path fill="#7BC93A" d="M586.5,242.0 L601.0,243.5 L609.0,247.5 L619.5,258.0 L634.5,288.0 L637.5,290.0 L715.5,429.0 L719.5,440.0 L676.0,463.5 L617.5,359.0 L603.0,350.5 L591.0,352.5 L580.5,363.0 L470.5,566.0 L469.5,573.0 L475.0,574.5 L491.0,568.5 L649.0,501.5 L729.0,459.5 L785.0,420.5 L790.0,413.5 L789.5,417.0 L771.5,438.0 L737.0,470.5 L700.0,498.5 L558.0,594.5 L486.0,639.5 L444.0,659.5 L415.0,667.5 L402.0,667.5 L391.0,664.5 L376.5,654.0 L367.5,636.0 L367.5,620.0 L374.5,603.0 L557.5,260.0 L571.0,246.5 L586.0,242.5 Z M744.5,482.0 L748.5,482.0 L745.5,486.0 L747.5,490.0 L817.5,616.0 L818.5,631.0 L816.5,640.0 L810.5,651.0 L803.0,658.5 L793.0,664.5 L781.0,667.5 L513.5,667.0 L606.0,605.5 L747.0,606.5 L703.5,526.0 L744.5,483.0 Z M776.5,363.0 L805.0,362.5 L809.5,365.0 L809.5,397.0 L806.0,399.5 L777.0,399.5 L773.5,395.0 L773.5,367.0 L776.0,363.5 Z M814.5,321.0 L835.0,320.5 L837.5,324.0 L837.5,344.0 L835.0,346.5 L816.0,346.5 L812.5,343.0 L814.0,321.5 Z M824.5,395.0 L843.0,394.5 L846.5,399.0 L846.5,417.0 L844.0,419.5 L824.0,419.5 L821.5,417.0 L821.5,398.0 L824.0,395.5 Z M846.5,357.0 L868.0,357.5 L869.5,379.0 L867.0,381.5 L847.0,381.5 L844.5,379.0 L846.0,357.5 Z M870.5,305.0 L887.5,306.0 L887.5,324.0 L871.0,325.5 L868.5,323.0 L870.0,305.5 Z M795.5,428.0 L813.5,430.0 L813.5,447.0 L795.0,447.5 L795.0,428.5 Z M833.5,284.0 L845.0,284.5 L846.5,297.0 L844.0,299.5 L834.0,299.5 L831.5,297.0 L833.0,284.5 Z M863.5,265.0 L870.0,264.5 L871.5,271.0 L865.0,272.5 L863.0,265.5 Z"/></svg>
+            DWT Digital
+          </div>
+          <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M15.5 2.5a13 13 0 0 1 0 19"/></svg>
+        </div>
+        <div>
+          <div class="who">
+            <h1>Darell&#8209;William<br>Tirera</h1>
+            <p>Fondateur · Marketing digital local</p>
+          </div>
+          <div class="meta"><span>Île-de-France</span><b>dwtdigital.fr</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="pitch">J'aide les commerçants à être <strong>trouvés et choisis</strong> en ligne. Fiche Google, site, réseaux&nbsp;: un seul interlocuteur.</p>
+
+  <a class="save" href="/carte/darell-tirera.vcf" download="Darell-William Tirera.vcf" data-repere="Carte · Enregistrer le contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg>
+    Enregistrer le contact
+  </a>
+
+  <div class="grid">
+    <a class="tile" href="tel:+33751586389" data-repere="Carte · Appeler">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>
+      <span><b>Appeler</b><small>07&nbsp;51&nbsp;58&nbsp;63&nbsp;89</small></span>
+    </a>
+    <a class="tile" href="https://wa.me/33751586389?text=Bonjour%20Darell%2C%20" data-repere="Carte · WhatsApp">
+      <i style="background:rgba(37,211,102,.28)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></i>
+      <span><b>WhatsApp</b><small>Écrivez-moi</small></span>
+    </a>
+    <a class="tile" href="mailto:contact@dwtdigital.fr" data-repere="Carte · E-mail">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg></i>
+      <span><b>E-mail</b><small>Adresse pro</small></span>
+    </a>
+    <a class="tile" href="https://www.linkedin.com/in/darell-william-tirera-9a55531b8/" data-repere="Carte · LinkedIn">
+      <i style="background:rgba(10,102,194,.4)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></i>
+      <span><b>LinkedIn</b><small>Mon profil</small></span>
+    </a>
+  </div>
+
+  <a class="audit" href="https://dwtdigital.fr/?utm_source=carte#audit" data-repere="Carte · Audit de visibilité">
+    <span><b>Audit de visibilité offert</b><small>Votre commerce passé au crible, sans engagement</small></span>
+    <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <div class="share">
+    <button type="button" id="bQr" data-repere="Carte · Afficher le QR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg>QR code</button>
+    <button type="button" id="bShare" data-repere="Carte · Partager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager</button>
+  </div>
+
+  <footer>DWT Digital · Chaville, Île-de-France · <a href="https://dwtdigital.fr/?utm_source=carte">dwtdigital.fr</a></footer>
+</main>
+
+<div class="qr" id="qr" role="dialog" aria-label="QR code de la carte">
+  <div class="box">
+    <img src="/carte/qr.svg" alt="QR code vers dwtdigital.fr/carte">
+    <p>Scannez avec l'appareil photo</p>
+    <small>Touchez pour fermer</small>
+  </div>
+</div>
+
+<script>
+(function(){
+  var card=document.getElementById('card');
+  function tilt(x,y){ // x,y entre -1 et 1
+    card.style.setProperty('--ry',(x*10).toFixed(2)+'deg');
+    card.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+    card.style.setProperty('--sx',(50+x*45).toFixed(1)+'%');
+    card.style.setProperty('--sy',(40+y*45).toFixed(1)+'%');
+  }
+  card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect();card.classList.add('live');
+    tilt((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);
+  });
+  card.addEventListener('pointerleave',function(){card.classList.remove('live');tilt(0,0)});
+  // Inclinaison au gyroscope (Android direct ; iOS après un toucher sur la carte)
+  function gyro(e){if(e.gamma==null)return;card.classList.add('live');
+    tilt(Math.max(-1,Math.min(1,e.gamma/25)),Math.max(-1,Math.min(1,(e.beta-45)/25)));}
+  function startGyro(){window.addEventListener('deviceorientation',gyro)}
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    card.addEventListener('click',function(){DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')startGyro()}).catch(function(){})},{once:true});
+  } else startGyro();
+
+  var qr=document.getElementById('qr');
+  document.getElementById('bQr').onclick=function(){qr.classList.add('on')};
+  qr.onclick=function(){qr.classList.remove('on')};
+  document.getElementById('bShare').onclick=function(){
+    var d={title:'Darell-William Tirera — DWT Digital',text:'Ma carte de visite :',url:'https://dwtdigital.fr/carte/'};
+    if(navigator.share)navigator.share(d).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){alert('Lien copié')});
+  };
+})();
+</script>
+<script src="/tracker.js" defer></script>
+</body>
+</html>
