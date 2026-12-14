@@ -1106,7 +1106,7 @@ button{font-family:var(--body);cursor:pointer}
     rs.forEach(function(r){ if(st[r].vues!=null) tot+=st[r].vues; if(st[r].maj && st[r].maj>maj) maj=st[r].maj; });
     return '<div class="pub-res"><div class="pub-res-h">📊 Résultats'+(tot?' · <b>'+pubNbC(tot)+'</b> vues au total':'')+'</div>'+rs.map(function(r){
       var x=st[r];
-      return '<div class="pub-res-l"><span class="pub-res-r">'+pcalLogo(r)+esc(pubReseauLabel(r))+'</span><span class="pub-res-v">'+PUB_STAT_LIB.filter(function(k){ return x[k[0]]!=null; }).map(function(k){ return '<span><b>'+pubNbC(x[k[0]])+'</b> '+k[1]+'</span>'; }).join('')+'</span>'+(x.lien?'<a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Voir le post ↗</a>':'')+'</div>';
+      return '<div class="pub-res-l"><span class="pub-res-r">'+pcalLogo(r)+esc(pubReseauLabel(r))+'</span><span class="pub-res-v">'+PUB_STAT_LIB.filter(function(k){ return x[k[0]]!=null; }).map(function(k){ return '<span><b>'+pubNbC(x[k[0]])+'</b> '+(x[k[0]]===1 && k[0]!=='likes' ? k[1].replace('personnes touchées','personne touchée').replace(/s$/,'') : k[1])+'</span>'; }).join('')+'</span>'+(x.lien?'<a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Voir le post ↗</a>':'')+'</div>';
     }).join('')+(maj?'<div class="pub-res-maj">Mis à jour le '+esc(new Date(maj).toLocaleDateString('fr-FR',{ day:'numeric', month:'long' }))+' · les chiffres évoluent pendant quelques jours</div>':'')+'</div>';
   }
   var PUB_VUE_C={};
