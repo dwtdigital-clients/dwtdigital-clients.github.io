@@ -3156,7 +3156,7 @@ button{font-family:var(--body);cursor:pointer}
       h+='<div class="pubmeta-l">'+e.comptes.map(function(c){
         return '<div class="pubmeta-i"><span class="pubmeta-n"><span class="pubr-ico">'+PUB_SVG.tiktok+'</span><b>'+esc(c.nom||'Compte TikTok')+'</b>'+pubTtEcheance(c)+(c.erreur?'<small style="color:#ff8a8a">'+esc(c.erreur)+'</small>':'')+'</span>'+
           '<span style="display:flex;gap:6px;align-items:center"><select onchange="pubTtRattacher(\''+esc(c.open_id)+'\',this.value)"><option value="">— pas un client —</option>'+DATA.clients.map(function(cl){ return '<option value="'+esc(cl.id)+'"'+(cl.id===c.client_id?' selected':'')+'>'+esc(pubNomClient(cl.id))+'</option>'; }).join('')+'</select>'+
-          '<button type="button" class="dv-addline" onclick="pubTtDeconnecter(\''+esc(c.open_id)+'\',this)">Retirer</button></span></div>';
+          '<button type="button" class="dv-addline" onclick="pubTtDeconnecter(\''+esc(c.open_id)+'\',this)">⏏ Déconnecter</button></span></div>';
       }).join('')+'</div>';
     }
     h+='<div class="pubmeta-b" style="align-items:center"><select id="pubtt-cl" style="background:#140c1a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:9px 10px;font:inherit;font-size:.85rem"><option value="">Pour quel client ?</option>'+DATA.clients.map(function(cl){ return '<option value="'+esc(cl.id)+'">'+esc(pubNomClient(cl.id))+'</option>'; }).join('')+'</select><button type="button" class="btn-primary" onclick="pubTtConnecter(this)">Connecter un compte TikTok</button>'+
@@ -3175,7 +3175,7 @@ button{font-family:var(--body);cursor:pointer}
   };
   window.pubTtRattacher = async function(oid, cid){ var r=await api('/admin/tiktok-assign', { open_id:oid, client_id:cid||null }); if(!r.ok) alert('Erreur : '+(r.error||'')); await pubTtCharger(); };
   window.pubTtDeconnecter = async function(oid, btn){
-    if(!confirm('Retirer ce compte TikTok ? Les chiffres déjà relevés restent ; ils ne seront plus mis à jour.')) return;
+    if(!confirm('Déconnecter ce compte TikTok ? L’accès est retiré chez TikTok et effacé du serveur. Les chiffres déjà relevés restent. Pour reconnecter, la page « Autoriser » de TikTok s’affichera de nouveau.')) return;
     if(btn) btn.disabled=true; await api('/admin/tiktok-disconnect', { open_id:oid }); await pubTtPanneau();
   };
   window.pubTtToutRelever = async function(btn){
