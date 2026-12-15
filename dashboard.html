@@ -872,6 +872,25 @@ button{font-family:var(--body);cursor:pointer}
   </div>
 </div>
 
+<div class="pubm" id="fdc" aria-hidden="true">
+  <div class="pubm-panel" role="dialog" aria-modal="true" aria-label="Fin de contrat du client" style="max-width:520px">
+    <div class="pubm-head">
+      <div><b id="fdc-title">Fin de contrat</b><small id="fdc-sub"></small></div>
+      <button type="button" class="pubm-x" onclick="fdcFermer()" aria-label="Fermer">×</button>
+    </div>
+    <div class="pubm-body">
+      <p class="pubm-note">Laisse vide tant que le client reste avec toi&#8239;: il ne sera jamais supprimé. Remplis la date seulement le jour où il part.</p>
+      <div class="pubm-field" style="margin-top:16px"><label for="fdc-date">Date de fin de contrat</label><input type="date" id="fdc-date" oninput="fdcApercu()"></div>
+      <p class="pubm-note" id="fdc-info" style="margin-top:12px"></p>
+    </div>
+    <div class="pubm-foot">
+      <button type="button" class="pubm-btn primary" id="fdc-go" onclick="fdcEnregistrer(false)">Enregistrer</button>
+      <button type="button" class="pubm-btn ghost" onclick="fdcEnregistrer(true)">Client en cours (vider)</button>
+      <span class="pubm-status" id="fdc-status"></span>
+    </div>
+  </div>
+</div>
+
 <div class="pubm" id="rdc" aria-hidden="true">
   <div class="pubm-panel" role="dialog" aria-modal="true" aria-label="Réglages Radar du client">
     <div class="pubm-head">
@@ -1010,6 +1029,7 @@ button{font-family:var(--body);cursor:pointer}
       if (path === '/admin/delete-contact') return { ok:true, data:{ deleted:true } };
       if (path === '/admin/send-audit') return { ok:true, data:{ sent:true } };
       if (path === '/admin/rapport-test'){ return { ok:true, data:{ to:'contact@dwtdigital.fr (démo)', cur:{ visiteurs:0 } } }; }
+      if (path === '/admin/client-fin-contrat') return { ok:true, data:{ fin_contrat: body.fin_contrat || null } };
       if (path === '/admin/reset-client-password'){ var rc=clientById(body.client_id)||{}; return { ok:true, data:{ email:rc.email||'client@demo.fr', temp_password:genPwd() } }; }
       if (path === '/admin/publications') return { ok:true, data: (DEMO_PUBS || (DEMO_PUBS = [
         { id:'p1', client_id:(DATA.clients[0]&&DATA.clients[0].id)||'demo-1', reseau:'instagram', legende:'Nouvelle carte de printemps 🌸 Venez découvrir nos desserts de saison, faits maison chaque matin.', image_url:'', date_proposee:'2026-07-12', statut:'a_valider', reponse_client:null, commentaire_client:null, date_client:null, created_at:'2026-07-07T09:00:00Z' },
@@ -1327,7 +1347,7 @@ button{font-family:var(--body);cursor:pointer}
       '<div class="cc-meta">'+meta+'</div>'+
       '<div class="cc-foot">'+pal+pendHtml+'</div>'+
       '<div class="cc-site" data-site="'+esc(c.id)+'" onclick="event.stopPropagation()"></div>'+
-      '<div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button type="button" onclick="event.stopPropagation();rdcOuvrir(\''+esc(c.id)+'\')" title="Réglages du Radar tendances de ce client" style="font-size:.74rem;font-weight:600;color:#7BC93A;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">📡 Radar</button><button type="button" onclick="event.stopPropagation();rapportTest(\''+esc(c.id)+'\',this)" title="M\'envoyer (à DWT, pas au client) le rapport hebdo des 7 derniers jours" style="font-size:.74rem;font-weight:600;color:#9fe36a;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">📊 Rapport test</button><button type="button" onclick="event.stopPropagation();resetClientAccess(\''+esc(c.id)+'\')" title="Régénérer le mot de passe d\'accès du client" style="font-size:.74rem;font-weight:600;color:#d49bff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">🔑 Réinitialiser l\'accès</button></div>'+
+      '<div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button type="button" onclick="event.stopPropagation();rdcOuvrir(\''+esc(c.id)+'\')" title="Réglages du Radar tendances de ce client" style="font-size:.74rem;font-weight:600;color:#7BC93A;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">📡 Radar</button><button type="button" onclick="event.stopPropagation();rapportTest(\''+esc(c.id)+'\',this)" title="M\'envoyer (à DWT, pas au client) le rapport hebdo des 7 derniers jours" style="font-size:.74rem;font-weight:600;color:#9fe36a;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">📊 Rapport test</button><button type="button" onclick="event.stopPropagation();fdcOuvrir(\''+esc(c.id)+'\')" title="Date de fin de contrat (vide = client en cours)" style="font-size:.74rem;font-weight:600;color:'+(c.fin_contrat?'#f3c27a':'rgba(255,255,255,.75)')+';background:rgba(255,255,255,.05);border:1px solid '+(c.fin_contrat?'rgba(243,194,122,.45)':'rgba(255,255,255,.12)')+';border-radius:9px;padding:5px 10px;cursor:pointer">📅 '+(c.fin_contrat?'Fin\u00a0: '+esc(fdcFr(c.fin_contrat)):'Fin de contrat')+'</button><button type="button" onclick="event.stopPropagation();resetClientAccess(\''+esc(c.id)+'\')" title="Régénérer le mot de passe d\'accès du client" style="font-size:.74rem;font-weight:600;color:#d49bff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:5px 10px;cursor:pointer">🔑 Réinitialiser l\'accès</button></div>'+
       '</div>';
   }
   window.rapportTest = async function(id, btn){
@@ -2254,6 +2274,37 @@ button{font-family:var(--body);cursor:pointer}
     return cf;
   }
   function rdcStatut(t, ok){ var e=g('rdc-status'); e.textContent=t||''; e.style.color = ok===false ? '#e06666' : (ok ? '#7BC93A' : ''); }
+  // ===== FIN DE CONTRAT (purge RGPD : fiche supprimée 3 ans après, préavis e-mail 7 jours avant ; vide = jamais) =====
+  var FDC_ID = null;
+  function fdcFr(d){ var p=String(d||'').slice(0,10).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : ''; }
+  window.fdcFr = fdcFr;
+  function fdcPlus3(d){ var p=d.split('-'); var y=+p[0]+3, m=p[1], j=p[2]; if(m==='02' && j==='29') j='28'; return y+'-'+m+'-'+j; }
+  window.fdcApercu = function(){
+    var v=g('fdc-date').value, el=g('fdc-info');
+    if(!v){ el.innerHTML='<b style="color:#7BC93A">Client en cours</b> — aucune suppression prévue.'; return; }
+    el.innerHTML='Après le <b style="color:#f3c27a">'+esc(fdcFr(fdcPlus3(v)))+'</b> (3 ans après), tu reçois un e-mail de préavis&#8239;; 7 jours plus tard, la fiche, ses fichiers et son accès sont supprimés. Les devis signés sont conservés 10 ans.';
+  };
+  window.fdcOuvrir = function(id){
+    var c = clientById(id) || {}; FDC_ID = id;
+    g('fdc-title').textContent = 'Fin de contrat · '+(c.commerce||'client');
+    g('fdc-sub').textContent = [c.prenom, c.pack, c.ville].filter(Boolean).join(' · ');
+    g('fdc-date').value = c.fin_contrat ? String(c.fin_contrat).slice(0,10) : '';
+    g('fdc-status').textContent=''; fdcApercu();
+    var m=g('fdc'); m.classList.add('on'); m.setAttribute('aria-hidden','false');
+  };
+  window.fdcFermer = function(){ var m=g('fdc'); m.classList.remove('on'); m.setAttribute('aria-hidden','true'); FDC_ID=null; };
+  window.fdcEnregistrer = async function(vider){
+    if(!FDC_ID) return;
+    var v = vider ? '' : g('fdc-date').value, st=g('fdc-status'), b=g('fdc-go');
+    if(!vider && !v){ st.textContent='Choisis une date, ou « Client en cours ».'; return; }
+    b.disabled=true; st.textContent='Enregistrement…';
+    var r = await api('/admin/client-fin-contrat', { client_id:FDC_ID, fin_contrat: v || null });
+    b.disabled=false;
+    if(!r.ok){ st.textContent='Erreur : '+(r.error||'inconnue'); return; }
+    var c = clientById(FDC_ID); if(c) c.fin_contrat = (r.data && r.data.fin_contrat) || null;
+    fdcFermer(); var gr=g('clients-grid'); if(gr && DATA.clients.length){ gr.innerHTML = DATA.clients.map(clientCard).join(''); loadSites(); }
+  };
+
   window.rdcOuvrir = async function(id){
     var c = clientById(id) || {};
     g('rdc-title').textContent = 'Radar · '+(c.commerce||'client');
