@@ -39,6 +39,36 @@
   .kpi .lab{color:var(--mut);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
   .kpi .val{font-family:Syne;font-weight:800;font-size:2rem;line-height:1.1;margin-top:6px}
   .kpi.v .val{color:#fff} .kpi.p .val{color:#d6a7f5} .kpi.k .val{color:var(--blue)} .kpi.c .val{color:var(--lime)}
+  .delta{font-size:.74rem;margin-top:4px;color:var(--mut)} .delta b{font-weight:600} .delta .up{color:var(--lime)} .delta .dn{color:#e58fa3}
+  /* détail au clic */
+  [data-dd]{cursor:pointer;border-radius:10px;transition:background .15s}
+  [data-dd]:hover{background:rgba(214,167,245,.07)}
+  .funnel .st[data-dd],.rl[data-dd]{padding:6px 8px;margin-left:-8px;margin-right:-8px}
+  .kpi[data-dd]:hover{background:rgba(214,167,245,.1)}
+  .voir{color:var(--vio2);font-size:.72rem;font-weight:600;margin-left:6px;white-space:nowrap}
+  .dd-fond{position:fixed;inset:0;background:rgba(5,2,8,.6);backdrop-filter:blur(3px);z-index:50;display:none}
+  .dd-fond.on{display:block}
+  .dd{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:#140b1c;border-left:1px solid var(--line);z-index:51;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+  .dd.on{transform:none}
+  .dd-h{padding:20px 22px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+  .dd-h h3{font-family:Syne;font-size:1.05rem;margin:0 0 4px}
+  .dd-h .muted{font-size:.8rem}
+  .dd-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:1.1rem;cursor:pointer;flex:none}
+  .dd-l{overflow:auto;padding:6px 22px 30px}
+  .vv{padding:12px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+  .vv .l1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+  .vv .t{color:var(--mut);font-variant-numeric:tabular-nums}
+  .vv .res{margin-left:auto;font-weight:600;font-size:.78rem;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--mut)}
+  .vv .res.ok{background:rgba(123,201,58,.14);color:var(--lime)} .vv .res.ab{background:rgba(229,143,163,.14);color:#f0a6b7} .vv .res.cm{background:rgba(63,169,255,.12);color:#8ccaff}
+  .vv .k{color:var(--mut);font-size:.76rem;margin-top:5px}
+  @media (max-width:760px){#campagnes .jr{grid-template-columns:minmax(0,1.4fr) 3.2em 3.6em 3.6em!important;font-size:.78rem}#campagnes .jr>span:nth-child(2){display:none}.dd{left:0;top:auto;height:88vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(100%)}}
+  .funnel .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-bottom:12px;font-size:.85rem}
+  .funnel .bar2{grid-column:1/-1;height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+  .funnel .bar2 i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--vio),var(--vio2))}
+  .funnel .st.last .bar2 i{background:linear-gradient(90deg,#4f8f1a,var(--lime))}
+  .funnel .pct{color:var(--mut);font-size:.76rem}
+  .funnel .perte{grid-column:1/-1;color:#e58fa3;font-size:.74rem;margin-top:-2px}
+  .aide2{color:var(--mut);font-size:.74rem;margin-top:10px;line-height:1.5} .aide2 b{color:#e9d2fb;font-weight:600;word-break:break-all}
   .kpi .hint{color:var(--mut);font-size:.72rem;margin-top:4px}
   /* grid */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -86,6 +116,7 @@
   .rl .sub2 em{font-style:normal;color:var(--lime)}
   @media (max-width:760px){.pd{grid-template-columns:1fr auto}.pd .path{grid-column:1/-1}.pd .x{text-align:left}}
   .chart .bar:hover{filter:brightness(1.25)}
+  .chart .col:nth-last-child(-n+4) .bar span{left:auto;right:0;transform:none} .chart .col:nth-child(-n+4) .bar span{left:0;transform:none}
   .chart .bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.62rem;color:var(--mut);white-space:nowrap;opacity:0;transition:.15s;background:#1a0f24;padding:2px 5px;border-radius:5px;pointer-events:none;margin-bottom:4px}
   .chart .bar:hover span{opacity:1}
   .xax{display:flex;justify-content:space-between;color:var(--mut);font-size:.66rem;margin-top:8px}
@@ -135,7 +166,7 @@
   <section id="app" class="hide">
     <header>
       <div class="brand"><div class="logo">D</div><div><h1 id="siteTitle">Statistiques du site</h1><div class="sub" id="periodLabel">30 derniers jours</div></div></div>
-      <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <select id="siteSel" class="seg glass" aria-label="Site" style="color:var(--ink,#fff);font:inherit;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)"><option value="dwtdigital.fr">dwtdigital.fr</option></select>
         <div class="seg glass" role="tablist">
           <button data-d="7">7 j</button>
@@ -149,10 +180,10 @@
 
     <div id="statErr" class="hide" role="alert" style="margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,139,139,.45);background:rgba(255,139,139,.1);color:#ffb3b3;font-size:.86rem;line-height:1.5"></div>
     <div class="kpis">
-      <div class="kpi v glass"><div class="lab">Visiteurs</div><div class="val" id="kVis">–</div></div>
-      <div class="kpi p glass"><div class="lab">Pages vues</div><div class="val" id="kPv">–</div></div>
-      <div class="kpi k glass"><div class="lab">Clics</div><div class="val" id="kClics">–</div><div class="hint">Commander, Appeler, Instagram…</div></div>
-      <div class="kpi c glass"><div class="lab">Demandes envoyées</div><div class="val" id="kDem">–</div><div class="hint">Commandes et formulaires reçus</div></div>
+      <div class="kpi v glass" data-dd="tous" data-v=""><div class="lab">Visiteurs <span class="voir">Voir ›</span></div><div class="val" id="kVis">–</div><div class="delta" id="d_kVis"></div></div>
+      <div class="kpi p glass"><div class="lab">Pages vues</div><div class="val" id="kPv">–</div><div class="delta" id="d_kPv"></div></div>
+      <div class="kpi k glass"><div class="lab">Clics</div><div class="val" id="kClics">–</div><div class="delta" id="d_kClics"></div><div class="hint">Commander, Appeler, Instagram…</div></div>
+      <div class="kpi c glass" data-dd="f" data-v="3"><div class="lab">Demandes envoyées <span class="voir">Voir ›</span></div><div class="val" id="kDem">–</div><div class="delta" id="d_kDem"></div><div class="hint">Commandes et formulaires reçus</div></div>
     </div>
 
     <div class="panel glass" style="margin-bottom:16px">
@@ -174,6 +205,17 @@
     </div>
 
     <div class="grid" style="margin-top:16px">
+      <div class="panel glass funnel"><h2><span class="dot" style="background:var(--lime)"></span>Entonnoir de commande</h2>
+        <div class="muted" style="font-size:.76rem;margin:-8px 0 14px">Combien de visiteurs vont jusqu'au bout, et où les autres s'arrêtent.</div><div id="entonnoir"></div></div>
+      <div class="panel glass"><h2><span class="dot"></span>Pages d'entrée</h2>
+        <div class="muted" style="font-size:.76rem;margin:-8px 0 12px">La première page vue par chaque visiteur.</div><div class="rowlist" id="entrees"></div></div>
+    </div>
+
+    <div class="panel glass" style="margin-top:16px">
+      <h2><span class="dot"></span>Campagnes</h2><div id="campagnes"></div>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
       <div class="panel glass"><h2><span class="dot"></span>Détail des actions</h2><div class="chips" id="events"></div>
         <h3 class="sub">Boutons les plus cliqués</h3><div id="boutons"></div></div>
       <div class="panel glass"><h2><span class="dot"></span>Appareils utilisés</h2><div class="chips" id="devices"></div></div>
@@ -187,6 +229,12 @@
 
     <div class="foot"><a href="/dashboard.html">Dashboard CEO</a> · <a href="/">Site</a></div>
   </section>
+
+  <div class="dd-fond" id="ddFond"></div>
+  <aside class="dd" id="dd" aria-hidden="true" role="dialog" aria-label="Détail des visiteurs">
+    <div class="dd-h"><div><h3 id="ddTitre"></h3><div class="muted" id="ddSous"></div></div><button class="dd-x" id="ddX" aria-label="Fermer">✕</button></div>
+    <div class="dd-l" id="ddListe"></div>
+  </aside>
 
   <div id="boot" class="muted" style="text-align:center;margin-top:12vh">Chargement…</div>
 </div>
@@ -272,6 +320,8 @@
 
     if (Array.isArray(d.sourcesVisiteurs)) sources(d.sourcesVisiteurs); else rows('sources', d.topSources, 'Aucune source pour l\'instant.', SRC);
     parcours(d.parcoursDemandes);
+    DATA = d;
+    deltas(d); entonnoir(d.entonnoir); entrees(d.entrees); campagnes(d.campagnes);
     rows('pages', d.topPages, 'Aucune page vue pour l\'instant.');
     chips('events', d.events, 'Aucune action encore. Une commande, un appel, un clic « Commander » ou « Audit » apparaîtra ici.', EVT);
     journal(d.journal);
@@ -329,10 +379,97 @@
     var max = list[0].visiteurs || 1;
     el.innerHTML = list.map(function(it){
       var k = esc(SRC[it.k] || it.k), pct = Math.round(it.visiteurs / max * 100);
-      var det = it.clics + ' clic' + (it.clics > 1 ? 's' : '') + (it.demandes ? ' · <em>' + it.demandes + ' demande' + (it.demandes > 1 ? 's' : '') + '</em>' : '');
-      return '<div class="rl"><div class="k" title="'+k+'">'+k+'</div><div class="c">'+fmt(it.visiteurs)+' <small style="color:var(--mut);font-weight:400">visiteur'+(it.visiteurs>1?'s':'')+'</small></div>'+
+      var det = it.clics + ' clic' + (it.clics > 1 ? 's' : '') + (it.demandes ? ' · <em>' + it.demandes + ' demande' + (it.demandes > 1 ? 's' : '') + '</em> · ' + taux(it.demandes, it.visiteurs) + ' commandent' : '');
+      return '<div class="rl" data-dd="src" data-v="'+esc(it.k)+'"><div class="k" title="'+k+'">'+k+'</div><div class="c">'+fmt(it.visiteurs)+' <small style="color:var(--mut);font-weight:400">visiteur'+(it.visiteurs>1?'s':'')+'</small></div>'+
              '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div><div class="sub2">'+det+'</div></div>';
     }).join('');
+  }
+
+  // ---- Détail au clic : la liste réelle des visiteurs derrière chaque chiffre ----
+  var DATA = null;
+  var ETAPES = ['Tous les visiteurs', 'Ont ouvert la page de commande ou de contact', 'Ont commencé le formulaire', 'Ont envoyé leur demande'];
+  function filtre(type, v){
+    var L = (DATA && DATA.visitesDetail) || [], i = +v, fl = ['', 'f2', 'f3', 'f4'];
+    if(type === 'tous') return { t: 'Tous les visiteurs', l: L };
+    if(type === 'f') return { t: ETAPES[i], l: i ? L.filter(function(x){ return x[fl[i]]; }) : L };
+    if(type === 'perte') return { t: i === 3 ? 'Ont commencé le formulaire sans l\'envoyer' : i === 2 ? 'Ont ouvert la page de commande sans commencer le formulaire' : 'Sont repartis sans ouvrir la page de commande',
+      l: L.filter(function(x){ return (i === 1 || x[fl[i-1]]) && !x[fl[i]]; }) };
+    if(type === 'src') return { t: 'Arrivés par : ' + (SRC[v] || v), l: L.filter(function(x){ return x.src === v; }) };
+    if(type === 'e') return { t: 'Arrivés sur la page : ' + (PAGE[v] || v), l: L.filter(function(x){ return x.e === v; }) };
+    if(type === 'cp') return { t: 'Campagne : ' + v, l: L.filter(function(x){ return x.cp === v; }) };
+    return { t: '', l: [] };
+  }
+  function duree(a, b){ var m = Math.round((Date.parse(b) - Date.parse(a)) / 6e4); return m < 1 ? 'moins d\'1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
+  function ouvrir(type, v){
+    if(!DATA || !Array.isArray(DATA.visitesDetail)){ return; }
+    var r = filtre(type, v), dem = r.l.filter(function(x){ return x.f4; }).length;
+    $('ddTitre').textContent = r.t;
+    $('ddSous').textContent = fmt(r.l.length) + ' visiteur' + (r.l.length > 1 ? 's' : '') + ' · ' + fmt(dem) + ' demande' + (dem > 1 ? 's' : '') + ' envoyée' + (dem > 1 ? 's' : '') +
+      (DATA.visitesDetail.length >= 600 ? ' · les 600 visites les plus récentes' : '');
+    $('ddListe').innerHTML = r.l.length ? r.l.map(function(x){
+      var res = x.f4 ? '<span class="res ok">✓ Demande envoyée</span>' : x.f3 ? '<span class="res ab">Formulaire commencé, pas envoyé</span>' :
+        x.f2 ? '<span class="res cm">A ouvert la page de commande</span>' : '<span class="res">A regardé ' + x.np + ' page' + (x.np > 1 ? 's' : '') + '</span>';
+      var pages = x.p.map(function(p){ return '<span>' + esc(PAGE[p] || p) + '</span>'; }).join('<i>→</i>') + (x.np > x.p.length ? '<i>…</i>' : '');
+      return '<div class="vv"><div class="l1"><span class="t">' + esc(DT.format(new Date(x.t))) + '</span><span class="src' + (x.src === 'inconnue' ? ' u' : '') + '">' + esc(x.src === 'direct' ? 'Direct' : (SRC[x.src] || x.src)) + '</span>' +
+        (x.cp ? '<span class="src">' + esc(x.cp) + '</span>' : '') + res + '</div><div class="path">' + pages + '</div>' +
+        (x.k.length ? '<div class="k">A cliqué : ' + esc(x.k.join(' · ')) + '</div>' : '') +
+        '<div class="k">' + esc(DEV[x.dev] || x.dev || '') + ' · sur le site pendant ' + duree(x.t, x.fin) + '</div></div>';
+    }).join('') : '<div class="muted" style="padding:18px 0">Personne dans cette catégorie sur la période.</div>';
+    $('dd').classList.add('on'); $('ddFond').classList.add('on'); $('dd').setAttribute('aria-hidden', 'false'); $('ddX').focus();
+  }
+  function fermer(){ $('dd').classList.remove('on'); $('ddFond').classList.remove('on'); $('dd').setAttribute('aria-hidden', 'true'); }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-dd]') : null;
+    if(t){ e.stopPropagation(); ouvrir(t.getAttribute('data-dd'), t.getAttribute('data-v')); }
+  });
+  $('ddX').addEventListener('click', fermer); $('ddFond').addEventListener('click', fermer);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fermer(); });
+
+  // Évolution par rapport à la période précédente de même durée
+  function deltas(d){
+    var a = d.avant, map = { kVis:'visiteurs', kPv:'pageviews', kClics:'clics', kDem:'demandes' };
+    Object.keys(map).forEach(function(id){
+      var el = $('d_' + id); if(!el) return;
+      if(!a){ el.innerHTML = ''; return; }
+      var now = d[map[id]] || 0, prev = a[map[id]] || 0, per = d.days + ' j d\'avant';
+      if(!prev && !now){ el.innerHTML = ''; return; }
+      if(!prev){ el.innerHTML = '<b class="up">nouveau</b> · 0 les ' + per; return; }
+      var p = Math.round((now - prev) / prev * 100);
+      el.innerHTML = '<b class="' + (p >= 0 ? 'up' : 'dn') + '">' + (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + '\u00a0%</b> vs ' + fmt(prev) + ' les ' + per;
+    });
+  }
+  function taux(a, b){ if(!b) return '0\u00a0%'; var x = a / b * 100; return (x > 0 && x < 1 ? x.toFixed(1).replace('.', ',') : Math.round(x)) + '\u00a0%'; }
+  function entonnoir(e){
+    var el = $('entonnoir');
+    if(!e){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; return; }
+    if(!e.visites){ el.innerHTML = '<div class="muted">Aucune visite sur la période.</div>'; return; }
+    var st = [['Visiteurs', e.visites], ['Ont ouvert la page de commande ou de contact', e.pageCommande], ['Ont commencé le formulaire', e.formCommence], ['Ont envoyé leur demande', e.envoye]];
+    el.innerHTML = st.map(function(s, i){
+      var w = Math.max(Math.round(s[1] / e.visites * 100), s[1] ? 2 : 0), prev = i ? st[i-1][1] : 0, perdu = i ? prev - s[1] : 0;
+      return '<div class="st' + (i === 3 ? ' last' : '') + '" data-dd="f" data-v="' + i + '"><span>' + s[0] + ' <span class="voir">Voir ›</span></span><span><b>' + fmt(s[1]) + '</b> <span class="pct">sur ' + fmt(e.visites) + ' · ' + taux(s[1], e.visites) + '</span></span>' +
+        '<div class="bar2"><i style="width:' + w + '%"></i></div>' + (i && perdu > 0 ? '<div class="perte" data-dd="perte" data-v="' + i + '">' + fmt(perdu) + (perdu > 1 ? ' se sont arrêtés' : ' s\'est arrêté') + ' à l\'étape d\'avant (' + taux(perdu, prev) + ') <span class="voir">Qui ? ›</span></div>' : '') + '</div>';
+    }).join('') + '<div class="aide2">« Formulaire commencé » est mesuré depuis mi-décembre 2026 : sur les jours précédents, seuls ceux qui ont envoyé y sont comptés.</div>';
+  }
+  function entrees(list){
+    var el = $('entrees');
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted">Aucune visite sur la période.</div>'; return; }
+    var max = list[0].visiteurs || 1;
+    el.innerHTML = list.map(function(it){
+      var k = esc((PAGE[it.k] || it.k) + (PAGE[it.k] ? '  ' + it.k : ''));
+      return '<div class="rl" data-dd="e" data-v="' + esc(it.k) + '"><div class="k">' + esc(PAGE[it.k] || it.k) + ' <small style="color:var(--mut)">' + esc(it.k) + '</small></div><div class="c">' + fmt(it.visiteurs) + '</div>' +
+        '<div class="track"><div class="fill" style="width:' + Math.round(it.visiteurs / max * 100) + '%"></div></div>' +
+        '<div class="sub2">' + (it.demandes ? '<em>' + it.demandes + ' demande' + (it.demandes > 1 ? 's' : '') + '</em> · ' + taux(it.demandes, it.visiteurs) + ' de ceux qui arrivent ici' : 'aucune demande') + '</div></div>';
+    }).join('');
+  }
+  function campagnes(list){
+    var el = $('campagnes');
+    var aide = '<div class="aide2">Pour suivre une pub ou une publication, ajoute une étiquette à la fin du lien, par exemple <b>cake-delice.fr/?utm_source=instagram&amp;utm_campaign=fetes-2026</b>. Chaque étiquette aura ici ses visiteurs et ses demandes.</div>';
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted">Aucune campagne sur la période.</div>' + aide; return; }
+    el.innerHTML = '<div class="jr h" style="grid-template-columns:minmax(0,1.6fr) 1fr 6em 6em 7em"><span>Campagne</span><span>Source</span><span>Visiteurs</span><span>Demandes</span><span>Taux</span></div>' +
+      list.map(function(c){ return '<div class="jr" data-dd="cp" data-v="' + esc(c.k) + '" style="grid-template-columns:minmax(0,1.6fr) 1fr 6em 6em 7em"><span class="e"><span>' + esc(c.k) + '</span></span><span class="x">' + esc(SRC[c.source] || c.source) +
+        '</span><span>' + fmt(c.visiteurs) + '</span><span>' + fmt(c.demandes) + '</span><span>' + taux(c.demandes, c.visiteurs) + '</span></div>'; }).join('') + aide;
   }
 
   // Parcours de chaque demande : d'où la personne est arrivée -> pages vues -> demande envoyée

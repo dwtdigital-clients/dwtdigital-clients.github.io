@@ -36,6 +36,9 @@
   // Source lue UNE fois à l'arrivée (avant de nettoyer l'adresse) : les clics et commandes
   // faits ensuite sur la même page gardent la bonne source (TikTok, Instagram…).
   var SOURCE0 = source();
+  // Campagne de pub (lien « ?utm_campaign=… ») : lue une fois aussi, pour savoir quelle pub a amené le visiteur.
+  var CAMPAGNE0 = null;
+  try { var c0 = new URL(location.href).searchParams.get("utm_campaign"); if (c0) CAMPAGNE0 = c0.toLowerCase().replace(/[^a-z0-9àâçéèêëîïôûùüÿñæœ _.-]/g, "").slice(0, 60) || null; } catch (e) {}
   // Le visiteur ne voit jamais « ?utm_source=… » : on l'efface de la barre d'adresse (sans recharger).
   try {
     var u0 = new URL(location.href), sale = false;
@@ -90,7 +93,8 @@
         referrer: (document.referrer || "").slice(0, 300),
         source: SOURCE0,
         device: device(),
-        detail: detail || null
+        detail: detail || null,
+        campagne: CAMPAGNE0
       });
       // text/plain => requete CORS "simple" (pas de preflight) => sendBeacon fiable au unload
       var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
@@ -133,6 +137,18 @@
     // (data-dwt-succes sur le <form>) → on ne compte pas la simple tentative.
     if (EXEMPT) { if (!f.hasAttribute("data-dwt-succes")) send("form_submit"); return; }
     if (f.id === "contactForm" || (f.querySelector && f.querySelector("#consentement, [name='consentement']"))) send("form_submit");
+  }, true);
+
+  // Entonnoir : le visiteur commence à remplir un vrai formulaire (3 champs ou plus, pas une barre de recherche).
+  // Une seule fois par page. Rien n'est lu dans les champs.
+  var formCommence = false;
+  document.addEventListener("focusin", function (e) {
+    if (formCommence) return;
+    var t = e.target, f = t && t.closest ? t.closest("form") : null;
+    if (!f || f.getAttribute("role") === "search" || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    if (f.querySelectorAll("input:not([type=hidden]), select, textarea").length < 3) return;
+    formCommence = true;
+    send("form_debut");
   }, true);
 
   // Sites clients : les gestes qui comptent pour un commerçant (appel, email, réseaux, bouton « Commander »…)
