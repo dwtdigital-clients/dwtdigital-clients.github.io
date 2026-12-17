@@ -71,6 +71,20 @@
   .pt.d{background:var(--lime);box-shadow:0 0 0 3px rgba(123,201,58,.18)} .pt.k{background:var(--blue)}
   .chip .pt{display:inline-block;margin-right:7px;vertical-align:0}
   .jlist{max-height:440px;overflow:auto}
+  /* parcours des demandes */
+  .pd{display:grid;grid-template-columns:9.5em 9em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:.84rem;padding:11px 0;border-top:1px solid var(--line)}
+  .pd .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+  .src{display:inline-flex;align-items:center;gap:6px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(214,167,245,.12);color:#e9d2fb;white-space:nowrap;font-size:.8rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .src.u{background:rgba(255,255,255,.06);color:var(--mut);font-weight:500}
+  .path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+  .path i{font-style:normal;color:var(--mut)} .path span{background:rgba(255,255,255,.06);border-radius:7px;padding:2px 7px;white-space:nowrap}
+  .path b{color:var(--lime);font-weight:600;white-space:nowrap}
+  .path small{flex-basis:100%;color:var(--mut);font-size:.74rem}
+  .pd .x{color:var(--mut);font-size:.78rem;text-align:right;white-space:nowrap}
+  .resume{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 6px}
+  .rl .sub2{grid-column:1/-1;color:var(--mut);font-size:.74rem;margin-top:-2px}
+  .rl .sub2 em{font-style:normal;color:var(--lime)}
+  @media (max-width:760px){.pd{grid-template-columns:1fr auto}.pd .path{grid-column:1/-1}.pd .x{text-align:left}}
   .chart .bar:hover{filter:brightness(1.25)}
   .chart .bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.62rem;color:var(--mut);white-space:nowrap;opacity:0;transition:.15s;background:#1a0f24;padding:2px 5px;border-radius:5px;pointer-events:none;margin-bottom:4px}
   .chart .bar:hover span{opacity:1}
@@ -148,8 +162,14 @@
       <div class="xax" id="xax"></div>
     </div>
 
+    <div class="panel glass" style="margin-bottom:16px">
+      <h2><span class="dot" style="background:var(--lime)"></span>D'où viennent les demandes</h2>
+      <div class="resume" id="pdResume"></div>
+      <div id="parcours"></div>
+    </div>
+
     <div class="grid">
-      <div class="panel glass"><h2><span class="dot"></span>Sources de trafic</h2><div class="rowlist" id="sources"></div></div>
+      <div class="panel glass"><h2><span class="dot"></span>Sources de trafic</h2><div class="muted" style="font-size:.76rem;margin:-8px 0 12px">D'où chaque visiteur est arrivé sur le site, et ce qu'il a fait ensuite.</div><div class="rowlist" id="sources"></div></div>
       <div class="panel glass"><h2><span class="dot"></span>Pages les plus vues</h2><div class="rowlist" id="pages"></div></div>
     </div>
 
@@ -250,7 +270,8 @@
       xa.innerHTML = '<span>'+first.slice(8,10)+'/'+first.slice(5,7)+'</span><span>'+last.slice(8,10)+'/'+last.slice(5,7)+'</span>';
     }
 
-    rows('sources', d.topSources, 'Aucune source pour l\'instant.', SRC);
+    if (Array.isArray(d.sourcesVisiteurs)) sources(d.sourcesVisiteurs); else rows('sources', d.topSources, 'Aucune source pour l\'instant.', SRC);
+    parcours(d.parcoursDemandes);
     rows('pages', d.topPages, 'Aucune page vue pour l\'instant.');
     chips('events', d.events, 'Aucune action encore. Une commande, un appel, un clic « Commander » ou « Audit » apparaîtra ici.', EVT);
     journal(d.journal);
@@ -285,7 +306,7 @@
 
   var DEMANDES = { commande:1, form_submit:1 };
   var DEV = { mobile:'📱 Téléphone', desktop:'💻 Ordinateur', tablet:'Tablette' };
-  var SRC = { direct:'Direct (lien tapé, appli, favori)', interne:'Navigation dans le site', ig:'Instagram', instagram:'Instagram', facebook:'Facebook', fb:'Facebook', tiktok:'TikTok', google:'Google', 'google-fiche':'Fiche Google', linkedin:'LinkedIn', youtube:'YouTube', bing:'Bing', twitter:'X (Twitter)' };
+  var SRC = { direct:'Direct (lien tapé, appli, favori)', interne:'Navigation dans le site', inconnue:'Origine inconnue', ig:'Instagram', instagram:'Instagram', facebook:'Facebook', fb:'Facebook', tiktok:'TikTok', google:'Google', 'google-fiche':'Fiche Google', linkedin:'LinkedIn', youtube:'YouTube', bing:'Bing', twitter:'X (Twitter)' };
   var esc = function(x){ return String(x == null ? '' : x).replace(/[<>&"']/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var DT = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', weekday:'short', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
   function journal(list){
@@ -298,6 +319,40 @@
       return '<div class="jr"><span class="t">'+esc(t)+'</span><span class="e"><i class="pt '+(dem?'d':'k')+'"></i><span class="et"><span>'+esc(EVT[r.event] || r.event)+'</span>'+
              (r.detail ? '<small>'+esc(r.detail)+'</small>' : '')+'</span></span>'+
              '<span class="x">'+esc(r.page || '—')+'</span><span class="x">'+esc(SRC[r.source] || r.source || '—')+'</span><span class="x">'+esc(DEV[r.device] || r.device || '—')+'</span></div>';
+    }).join('');
+  }
+
+  // Sources par visiteur : nombre de visiteurs + ce qu'ils ont fait (clics, demandes)
+  function sources(list){
+    var el = $('sources');
+    if(!list.length){ el.innerHTML = '<div class="muted">Aucune visite sur la période.</div>'; return; }
+    var max = list[0].visiteurs || 1;
+    el.innerHTML = list.map(function(it){
+      var k = esc(SRC[it.k] || it.k), pct = Math.round(it.visiteurs / max * 100);
+      var det = it.clics + ' clic' + (it.clics > 1 ? 's' : '') + (it.demandes ? ' · <em>' + it.demandes + ' demande' + (it.demandes > 1 ? 's' : '') + '</em>' : '');
+      return '<div class="rl"><div class="k" title="'+k+'">'+k+'</div><div class="c">'+fmt(it.visiteurs)+' <small style="color:var(--mut);font-weight:400">visiteur'+(it.visiteurs>1?'s':'')+'</small></div>'+
+             '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div><div class="sub2">'+det+'</div></div>';
+    }).join('');
+  }
+
+  // Parcours de chaque demande : d'où la personne est arrivée -> pages vues -> demande envoyée
+  var PAGE = { '/':'Accueil', '/index.html':'Accueil', '/commander':'Commander', '/commander.html':'Commander', '/creations':'Créations', '/histoire':'Histoire', '/contact':'Contact', '/offres':'Offres', '/methode':'Méthode', '/audit':'Audit' };
+  function parcours(list){
+    var el = $('parcours'), rs = $('pdResume');
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; rs.innerHTML = ''; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted">Aucune demande sur la période. Chaque commande ou formulaire apparaîtra ici avec son parcours.</div>'; rs.innerHTML = ''; return; }
+    var par = {}; list.forEach(function(p){ par[p.source] = (par[p.source] || 0) + 1; });
+    rs.innerHTML = Object.keys(par).sort(function(a,b){ return par[b]-par[a]; }).map(function(k){
+      return '<div class="chip"><i class="pt d"></i>'+esc(SRC[k] || k)+' <b>'+par[k]+'</b></div>'; }).join('');
+    el.innerHTML = list.map(function(p){
+      var t = p.ts ? DT.format(new Date(p.ts)) : '';
+      var et = (p.etapes || []).map(function(x){ return '<span>'+esc(PAGE[x] || x)+'</span>'; }).join('<i>→</i>');
+      if (p.nbPages > (p.etapes || []).length) et = '<i>…</i>' + et;
+      var ck = (p.clics || []).filter(function(c){ return c.detail; }).map(function(c){ return c.detail; });
+      var unk = p.source === 'inconnue';
+      return '<div class="pd"><span class="t">'+esc(t)+'</span><span><span class="src'+(unk?' u':'')+'">'+esc(p.source === 'direct' ? 'Direct' : (SRC[p.source] || p.source))+'</span></span>'+
+             '<span class="path">'+et+(et ? '<i>→</i>' : '')+'<b>✓ '+esc(EVT[p.event] || p.event)+'</b>'+(ck.length ? '<small>A cliqué : '+esc(ck.join(' · '))+'</small>' : '')+'</span>'+
+             '<span class="x">'+esc(DEV[p.device] || p.device || '')+'<br>'+(p.minutes ? 'en '+(p.minutes >= 60 ? Math.floor(p.minutes/60)+' h '+(p.minutes%60) : p.minutes)+' min' : 'aussitôt')+'</span></div>';
     }).join('');
   }
 
