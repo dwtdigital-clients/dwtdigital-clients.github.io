@@ -492,6 +492,23 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .sv-price{font-family:var(--disp);font-weight:800;font-size:1.25rem;color:#fff;}
 .sv-price small{font-family:var(--body);font-weight:400;font-size:.72rem;color:rgba(246,241,250,.55);}
 /* mockup navigateur */
+/* tarifs du site, ligne par ligne */
+.sp{scroll-margin-top:110px;margin-top:56px;padding:34px 36px 30px;border-radius:22px;}
+.sp h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.2;color:#fff;}
+.sp-row{display:grid;grid-template-columns:1fr auto;gap:4px 28px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+.sp-row b{color:#fff;font-weight:600;font-size:1rem;}
+.sp-row p{grid-column:1;color:rgba(246,241,250,.74);font-size:.88rem;max-width:66ch;}
+.sp-prix{font-family:var(--disp);font-weight:800;font-size:1.2rem;color:var(--gl);white-space:nowrap;text-align:right;}
+.sp-prix small{font-family:var(--body);font-weight:400;font-size:.74rem;color:rgba(246,241,250,.7);}
+.sp details{grid-column:1/-1;margin-top:8px;}
+.sp summary{cursor:pointer;color:#d49bff;font-size:.88rem;font-weight:600;padding:8px 0;}
+.sp summary:focus-visible{outline:2px solid #d49bff;outline-offset:3px;border-radius:4px;}
+.sp-det{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;padding:12px 0 6px;}
+.sp-det li{font-size:.86rem;color:rgba(246,241,250,.74);}
+.sp-det li b{display:block;font-size:.9rem;}
+.sp .sp-hors{margin-top:12px;font-size:.84rem;color:rgba(246,241,250,.74);}
+.sp-foot{margin-top:18px;font-size:.84rem;color:rgba(246,241,250,.7);}
+@media(max-width:640px){.sp{padding:26px 20px 22px;margin-top:38px;}.sp-det{grid-template-columns:1fr;}.sp-row{gap:4px 14px;}.sp-row p{grid-column:1/-1;}}
 .sv-mock{border-radius:18px;overflow:hidden;}
 .sv-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);}
 .sv-dot{width:11px;height:11px;border-radius:50%;}
@@ -729,8 +746,8 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
           <li>Conçu pour Google (SEO) et pensé mobile d'abord</li>
           <li>Création en une fois — pas d'abonnement caché</li>
           <li>Nom de domaine à votre nom (prix selon le nom choisi)</li>
-          <li>Maintenance et mises à jour incluses dans le pack Premium</li>
-          <li>Boutique en ligne, click &amp; collect, réservation : sur devis</li>
+          <li>Entretien à 39&nbsp;€/mois sans engagement, inclus avec un pack</li>
+          <li>Rendez-vous et commandes en ligne en option, à prix fixe</li>
         </ul>
         <div class="sv-ctas">
           <a href="contact.html" class="btn btn-primary">Discuter de mon site →</a>
@@ -743,6 +760,35 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
         <div class="sv-rows"><i></i><i></i><i></i></div>
         <div class="sv-foot"><span class="b1">Horaires</span><span class="b1">La carte</span><span class="b2">Nous trouver</span></div>
       </div>
+    </div>
+    <div class="sp glass-d reveal" id="tarifs-site">
+      <h3>Ce que coûte votre site, ligne par ligne</h3>
+      <div class="sp-row"><b>Site vitrine, jusqu'à 4 pages</b><span class="sp-prix">690&nbsp;€</span>
+        <p>Design et textes propres à votre commerce, version téléphone, formulaire de contact, référencement de base, mise en ligne et lien de votre fiche Google mis à jour.</p></div>
+      <div class="sp-row"><b>Page en plus</b><span class="sp-prix">90&nbsp;€</span>
+        <p>Une page de texte et de photos, dans le même style.</p></div>
+      <div class="sp-row"><b>Page en plus travaillée</b><span class="sp-prix">150&nbsp;€</span>
+        <p>Une galerie, une carte ou un catalogue à organiser.</p></div>
+      <div class="sp-row"><b>Demande de rendez-vous</b><span class="sp-prix">190&nbsp;€</span>
+        <p>Votre client choisit son besoin et un créneau dans vos horaires. Vous confirmez.</p></div>
+      <div class="sp-row"><b>Commande sur mesure</b><span class="sp-prix">490&nbsp;€</span>
+        <p>Le formulaire prend la commande à votre place, avec vos règles et vos prix, même quand vous êtes fermé.</p>
+        <details open><summary>Ce qui est compris</summary>
+          <ul class="sp-det">
+            <li><b>Vos produits et leurs options</b>Tailles, parfums, finitions : seules les questions utiles s'affichent.</li>
+            <li><b>Le prix calculé en direct</b>Jusqu'à 20 tarifs. Le total change à chaque choix du client.</li>
+            <li><b>Vos offres appliquées toutes seules</b>Par exemple « 3 achetés, le 4<sup>e</sup> offert ».</li>
+            <li><b>Plusieurs articles par commande</b>Jusqu'à 6, chacun avec ses propres options.</li>
+            <li><b>Un calendrier qui suit vos règles</b>Délai de préparation par produit et jours de fermeture bloqués.</li>
+            <li><b>Livraison ou retrait</b>L'adresse est demandée si besoin, le seuil de livraison offerte s'affiche.</li>
+            <li><b>Des demandes complètes</b>Oublis signalés au client, filtre anti-spam, accord RGPD et conditions de vente.</li>
+            <li><b>Tout arrive chez vous</b>Un email détaillé par commande, et une copie archivée.</li>
+          </ul>
+          <p class="sp-hors">Non compris, sur devis : paiement en ligne, gestion du stock, agenda en temps réel, rappels par SMS.</p>
+        </details></div>
+      <div class="sp-row"><b>Entretien, sans pack</b><span class="sp-prix">39&nbsp;€ <small>/mois</small></span>
+        <p>Hébergement, renouvellement du nom de domaine, sécurité et 2 petites modifications par mois. Sans engagement.</p></div>
+      <p class="sp-foot">TVA non applicable, art. 293 B du CGI : le prix affiché est le prix à payer. Achat du nom de domaine en plus, selon le nom choisi.</p>
     </div>
   </div>
 </section>
@@ -792,9 +838,9 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
       </div>
 
       <div class="oneshot">
-        <div class="os"><b>Site vitrine</b><div class="p">dès 690&nbsp;€</div><span>Création one-shot — maintenance incluse dans Premium</span></div>
+        <div class="os"><b>Site vitrine</b><div class="p">dès 690&nbsp;€</div><span>Jusqu'à 4 pages. <a href="#tarifs-site" style="text-decoration:underline">Voir le détail des prix</a></span></div>
         <div class="os"><b>Audit de visibilité</b><div class="p">Offert</div><span>Via le formulaire — sinon 90&nbsp;€ en prestation seule</span></div>
-        <div class="os"><b>E-commerce</b><div class="p">Sur devis</div><span>Boutique en ligne, click &amp; collect, réservation</span></div>
+        <div class="os"><b>E-commerce</b><div class="p">Sur devis</div><span>Boutique avec paiement en ligne, stock, agenda en temps réel</span></div>
       </div>
     </div>
   </div>
