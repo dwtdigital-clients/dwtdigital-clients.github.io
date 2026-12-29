@@ -228,7 +228,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid #d49bf
     <a href="qui-sommes-nous.html" class="cur" aria-current="page">Qui sommes-nous</a>
     <a href="contact.html">Contact</a>
   </div>
-  <a href="contact.html" class="nav-cta">Audit de visibilité offert</a>
+  <a href="index.html#audit" class="nav-cta">Audit de visibilité offert</a>
 </div></nav>
 
 <nav class="dotnav" aria-label="Sections de la page">
@@ -501,7 +501,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   menu.className='dwt-mmenu'; menu.id='dwtMobileMenu'; menu.setAttribute('aria-label','Menu mobile');
   var html='';
   links.forEach(function(l){var cur=(l[0]===here)?' class="cur" aria-current="page"':'';html+='<a href="'+l[0]+'"'+cur+'>'+l[1]+'</a>';});
-  html+='<a href="contact.html" class="cta">Audit de visibilité offert</a>';
+  html+='<a href="index.html#audit" class="cta">Audit de visibilité offert</a>';
   menu.innerHTML=html;
   document.body.appendChild(menu);
   function close(){btn.setAttribute('aria-expanded','false');menu.classList.remove('open');}

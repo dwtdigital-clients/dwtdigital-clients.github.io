@@ -6,6 +6,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pj.js"></script>
+<script src="radar-view.js"></script>
 <style>
 :root{
   --v:#7B1FA2; --vd:#4F0F5C; --vdd:#2D0636;
@@ -90,6 +92,25 @@ button{font-family:var(--body);cursor:pointer}
   .main{padding:90px 18px 80px}
   .main-head .hi{font-size:1.5rem}
 }
+
+/* ===== ONGLET RADAR ===== */
+/* styles dans radar-view.js (partagés avec l'aperçu du dashboard) */
+/* Aperçu flouté de l'option Radar (clients sans Radar) */
+.rd-teaser{display:grid}
+.rd-teaser>*{grid-area:1/1;min-width:0}
+.rd-teaser-flou{filter:blur(7px) saturate(.9);opacity:.55;pointer-events:none;user-select:none;max-height:720px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.rd-teaser-carte{align-self:start;justify-self:center;margin:50px 0 30px;width:min(460px,calc(100% - 24px));position:relative;z-index:1;padding:26px 24px;border-radius:22px;text-align:center;
+  background:linear-gradient(160deg,rgba(79,15,92,.92),rgba(45,6,54,.94));border:1px solid rgba(212,155,255,.3);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rd-teaser-carte .k{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#7BC93A;font-weight:700}
+.rd-teaser-carte h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.45rem;line-height:1.2;margin:10px 0 8px}
+.rd-teaser-carte p{margin:0 0 14px;color:rgba(246,241,250,.78);font-size:.92rem;line-height:1.55}
+.rd-teaser-carte ul{list-style:none;padding:0;margin:0 0 18px;text-align:left;display:grid;gap:8px;font-size:.88rem}
+.rd-teaser-carte li{display:flex;gap:9px;align-items:flex-start}
+.rd-teaser-carte li span{flex-shrink:0}
+.rd-teaser-prix{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:14px}
+.rd-teaser-prix small{display:block;margin-top:4px;font-family:Poppins,sans-serif;font-weight:500;font-size:.8rem;color:rgba(246,241,250,.65)}
+.rd-teaser-carte button{width:100%;padding:13px 18px;border-radius:999px;border:none;font-weight:700;font-size:.95rem;color:#fff;cursor:pointer;background:linear-gradient(120deg,#7B1FA2,#63AF21)}
+.rd-teaser-fb{font-size:.82rem;margin-top:10px;min-height:1.2em}
 
 /* ===== ONGLET IDENTITÉ ===== */
 .card-sub{color:var(--mut);font-size:.88rem;margin:0 0 16px}
@@ -213,21 +234,73 @@ button{font-family:var(--body);cursor:pointer}
 .lv-frame{flex:1;width:100%;border:0;background:#fff}
 @media(max-width:640px){.lv{padding:0}.lv-box{height:100%;border-radius:0}}
 .msg-dwt{align-self:flex-start;background:linear-gradient(135deg,rgba(123,31,162,.32),rgba(99,175,33,.16));border:1px solid rgba(212,155,255,.25);border-bottom-left-radius:4px}
+.msg-etat{align-self:flex-end;margin:-4px 6px 0;font-size:.68rem;font-weight:600;letter-spacing:.02em;color:var(--mut)}
+.msg-etat.vu{color:var(--gl)}
 .msg-client{align-self:flex-end;background:rgba(255,255,255,.07);border:1px solid var(--border);border-bottom-right-radius:4px}
 .msg-compose{display:flex;gap:9px;align-items:flex-end}
 .msg-compose textarea{flex:1;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);font-size:.88rem;font-family:var(--body);resize:vertical}
 .msg-compose textarea:focus{outline:none;border-color:var(--acc);background:rgba(255,255,255,.08)}
 .msg-compose .btn-primary{width:auto;margin-top:0;padding:11px 18px;white-space:nowrap}
+@media(max-width:560px){.msg-compose{flex-wrap:wrap}.msg-compose textarea{flex:1 1 100%;order:-1}.msg-compose .btn-primary{margin-left:auto}}
 .suivi-list{margin:0 0 14px;padding-left:18px;color:var(--mut);font-size:.9rem}
 .suivi-list li{margin:5px 0}
 @media(max-width:880px){.suivi-grid{grid-template-columns:1fr}}
 .pub-head h3{margin:0 0 4px;font-size:1.15rem}
 .pub-sub{color:var(--mut);font-size:.88rem;margin:0 0 18px}
 .pub-card{max-width:420px;margin:0 auto 26px}
+/* Calendrier des publications */
+.pcal{max-width:560px;margin:0 auto 26px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:16px 16px 14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pcal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pcal-top h4{margin:0;font-family:var(--disp);font-weight:700;font-size:1.05rem;text-transform:capitalize}
+.pcal-nav{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);font-size:1.1rem;cursor:pointer;line-height:1}
+.pcal-nav:hover{background:rgba(255,255,255,.1)}
+.pcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pcal-dow{text-align:center;font-size:.7rem;font-weight:600;color:var(--mut);padding:2px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.pcal-day{position:relative;min-height:54px;border-radius:10px;padding:5px 4px 4px;background:rgba(255,255,255,.025);border:1px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;color:var(--ink)}
+.pcal-day.out{opacity:.28}
+.pcal-day.today{border-color:rgba(123,201,58,.55)}
+.pcal-day.has{cursor:pointer;background:rgba(123,31,162,.18)}
+.pcal-day.has:hover,.pcal-day.sel{background:rgba(123,31,162,.36);border-color:rgba(212,155,255,.5)}
+.pcal-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.pcal-dot{width:9px;height:9px;border-radius:50%}
+.pcal-dot.ring{background:transparent!important;border:2px solid currentColor}
+.pcal-ico{display:inline-flex;width:18px;height:18px;flex:none;border-radius:5px}
+.pcal-ico svg{width:100%;height:100%;display:block}
+.pcal-ico.val{opacity:.4;outline:1.5px dashed rgba(255,210,122,.9);outline-offset:1px}
+.pcal-day .pcal-ico{width:16px;height:16px}
+.pcal-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:.8rem;color:var(--mut)}
+.pcal-legend span{display:inline-flex;align-items:center;gap:5px}
+.pcal-list{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.pcal-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:6px;cursor:pointer;font-size:.84rem}
+.pcal-item:hover{background:rgba(255,255,255,.08)}
+.pcal-item b{font-weight:600}
+.pcal-st{margin-left:auto;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pcal-st.prog{color:var(--gl);background:rgba(99,175,33,.14)}
+.pcal-st.val{color:#ffd27a;background:rgba(255,190,60,.12)}
+.pcal-st.pub{color:#9fd7ff;background:rgba(63,169,255,.14)}
+.home-pub{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.84rem}
+.home-pub:last-of-type{border-bottom:0}
 .pub-mock-wrap{display:flex;justify-content:center}
+.pub-res{margin:12px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.04);display:grid;gap:10px}
+.pub-res-h{font-size:.88rem;font-weight:600}
+.pub-res-l{display:grid;gap:4px;padding-top:9px;border-top:1px solid var(--border)}
+.pub-res-r{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
+.pub-res-v{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:.82rem;color:var(--mut)}
+.pub-res-v b{color:var(--ink);font-weight:700}
+.pub-res-l a{font-size:.78rem;color:var(--acc);text-decoration:none;font-weight:600}
+.pub-res-maj{font-size:.72rem;color:var(--mut)}
 .pub-state{text-align:center;font-size:.9rem;font-weight:600;margin:12px 0 2px}
 .pub-state.ok{color:var(--gl)}
 .pub-state.warn{color:#e8a33d}
+/* Publication sur plusieurs réseaux : onglets d'aperçu + résumé des réseaux/heures */
+.pubr-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto 12px}
+.pubr-tab{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--mut);font:600 .8rem var(--body);cursor:pointer}
+.pubr-tab.on{color:var(--ink);border-color:rgba(212,155,255,.7);background:rgba(123,31,162,.28)}
+.pubr-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:12px;font-size:.82rem;color:var(--mut)}
+.pubr-sum>span{display:inline-flex;align-items:center;gap:6px}
+.pubr-sum .pcal-ico,.pubr-tab .pcal-ico{width:16px;height:16px;border-radius:4px}
+.pubr-sum b{color:var(--ink);font-weight:600}
+.pcal-logos{display:inline-flex;gap:3px;flex:none}
 .pub-actions{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:15px;margin-top:12px}
 .pub-lab{display:block;font-size:.82rem;color:var(--mut);margin-bottom:12px}
 .pub-lab input[type=date]{margin-top:6px;width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);font-size:.9rem;font-family:var(--body)}
@@ -268,7 +341,8 @@ button{font-family:var(--body);cursor:pointer}
     <a class="snav-item" data-tab="site" onclick="switchTab('site',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Mon site</span></a>
     <a class="snav-item" data-tab="identity" onclick="switchTab('identity',this)"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 5 5.6.8-4 4 1 5.6L12 20l-5 2.4 1-5.6-4-4 5.6-.8z"/></svg><span>Identité</span></a>
     <a class="snav-item" data-tab="connect" onclick="switchTab('connect',this)"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 8.5l3 8M16.5 8.5l-3 8"/></svg><span>Réseaux</span></a>
-    <a class="snav-item" data-tab="suivi" onclick="switchTab('suivi',this)"><svg viewBox="0 0 24 24"><path d="M3 18l5-6 4 3 5-7 4 5"/><path d="M3 21h18"/></svg><span>Suivi</span></a>
+    <a class="snav-item" data-tab="radar" id="nav-radar" style="display:none" onclick="switchTab('radar',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg><span>Radar</span></a>
+    <a class="snav-item" data-tab="suivi" onclick="switchTab('suivi',this)"><svg viewBox="0 0 24 24"><path d="M3 18l5-6 4 3 5-7 4 5"/><path d="M3 21h18"/></svg><span>Suivi</span><span class="snav-badge" id="nav-suivi-n" style="display:none"></span></a>
     <button class="snav-logout" type="button" onclick="dwtLogout()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Déconnexion</span></button>
   </aside>
 
@@ -280,11 +354,13 @@ button{font-family:var(--body);cursor:pointer}
 
     <section class="tab-panel on" data-panel="dashboard">
       <div class="grid">
-        <div class="card"><h3>Vos publications</h3><p>Vos prochains posts programmés apparaîtront ici.</p><span class="soon">Bientôt</span></div>
+        <div class="card" id="home-pubs-card"><h3>Vos publications</h3><div id="home-pubs-body"><p>Vos prochains posts programmés apparaîtront ici.</p></div></div>
         <div class="card" id="home-site-card"><h3>Votre site</h3><p id="home-site-txt">Aperçu et demandes de modification de votre site.</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><span class="soon" id="home-site-badge">Bientôt</span><button type="button" class="btn-sec btn-sm" id="home-site-go" style="display:none" onclick="switchTab('site',document.querySelector('[data-tab=site]'))">Voir mon site</button></div></div>
+        <div class="card" id="home-radar-card" style="display:none"><h3>Radar de la semaine</h3><p id="home-radar-txt"></p><button type="button" class="btn-sec btn-sm" onclick="switchTab('radar',document.querySelector('[data-tab=radar]'))">Voir mes 3 vidéos à filmer</button></div>
         <div class="card"><h3>Suivi mensuel</h3><p>Vos résultats, dès que les premières données arrivent.</p><span class="soon">Bientôt</span></div>
       </div>
     </section>
+    <section class="tab-panel" data-panel="radar"><div id="radar-body"></div></section>
     <section class="tab-panel" data-panel="posts">
       <div class="pub-head"><h3>Vos publications</h3><p class="pub-sub">DWT prépare vos posts. Validez-les ou demandez une modification, et proposez une autre date si besoin.</p></div>
       <div id="pubs-list-client"><p class="pub-empty">Chargement…</p></div>
@@ -385,9 +461,12 @@ button{font-family:var(--body);cursor:pointer}
       <div class="suivi-grid">
         <div class="card">
           <h3>Messages avec DWT</h3>
-          <p class="card-sub">Une question, une remarque&nbsp;? Écrivez-nous ici.</p>
+          <p class="card-sub">Une question, une remarque&nbsp;? Écrivez-nous ici, avec une capture d'écran si besoin (3 maximum).</p>
           <div class="msg-thread" id="msg-thread"><p class="modif-empty">Aucun message pour l'instant.</p></div>
-          <div class="msg-compose">
+          <div class="pj-prev" id="msg-pj-prev" aria-live="polite"></div>
+          <div class="msg-compose" id="msg-compose">
+            <button type="button" class="pj-btn" id="msg-pj-btn" aria-label="Joindre une capture d'écran (3 maximum)" title="Joindre une capture d'écran (3 maximum)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L8 19"/></svg></button>
+            <input type="file" id="msg-pj-input" accept="image/*" multiple hidden>
             <textarea id="msg-input" rows="2" placeholder="Votre message à DWT..."></textarea>
             <button class="btn-primary" type="button" id="msg-btn" onclick="suiviSendMsg()">Envoyer</button>
           </div>
@@ -426,6 +505,7 @@ button{font-family:var(--body);cursor:pointer}
     var panels = document.querySelectorAll('.tab-panel');
     for (var j=0;j<panels.length;j++){ panels[j].classList.toggle('on', panels[j].getAttribute('data-panel')===id); }
     if(id==='posts' && typeof loadPubsClient==='function'){ loadPubsClient(); } // recharge les publications à l'ouverture
+    if(id==='suivi' && typeof window.rtLu==='function') window.rtLu();
   };
 
   window.dwtLogin = async function(){
@@ -493,7 +573,59 @@ button{font-family:var(--body);cursor:pointer}
     loadModifs();
     loadNotifs();
     loadPubsClient();
+    loadRadar();
+    rtDemarrer();
   }
+
+  // ===== ONGLET RADAR TENDANCES (rapports PUBLIÉS par DWT uniquement — RLS) =====
+  var RADARS = [];
+  async function loadRadar(){
+    if(!sb || !CLIENT.id) return;
+    try{
+      var r = await sb.from('radar_rapports').select('id,semaine,contenu,publie_at').eq('client_id', CLIENT.id).eq('statut','publie').order('semaine',{ ascending:false }).limit(8);
+      RADARS = (r && !r.error && Array.isArray(r.data)) ? r.data.filter(function(x){ return x.contenu; }) : [];
+    }catch(e){ RADARS = []; }
+    if(!RADARS.length){ radarTeaser(); return; }
+    g('nav-radar').style.display='';
+    var hc=g('home-radar-card'); if(hc){ hc.style.display=''; g('home-radar-txt').textContent = RADARS[0].contenu.resume || ''; }
+    renderRadar(0);
+  }
+  // Client SANS Radar (pas inclus dans son pack, option non activée) : aperçu flouté + « Ça m'intéresse »
+  var RADAR_PACKS_INCLUS = ['Essential','Premium','Tous les packs'];
+  var RADAR_EXEMPLE = { resume:'Les fêtes approchent : vos clients choisissent maintenant. Voici 3 vidéos simples à filmer cette semaine.',
+    chez_vous:'Votre vidéo « avant / après » a fait 6 fois vos vues habituelles. On reprend ce format.', chez_vous_badge:'×6,2 · 4 800 vues',
+    tendances:[{ titre:'Le geste filmé de tout près', constat:'Dans votre métier, les gros plans sur le geste font 8 fois les vues habituelles.', pour_vous:'Approchez le téléphone de vos mains.', badge:'×8,4 · 52 300 vues' },
+      { titre:'Le avant / après en 10 secondes', constat:'Les vidéos courtes qui montrent le résultat final retiennent jusqu’au bout.', pour_vous:'Finissez toujours sur le résultat.', badge:'×5,1 · 18 900 vues' },
+      { titre:'Les commandes des fêtes', constat:'Les fêtes tombent dans 3 semaines : c’est maintenant que vos clients réservent.', pour_vous:'Dites jusqu’à quand on peut commander.' }],
+    idees:[{ titre:'Votre best-seller, vu du dessus', accroche:'POV : vous commandez chez le meilleur artisan de la ville', plans:['Filmez le produit nu','Montrez le geste clé','Révélez le résultat','Tendez-le à la caméra'], duree:'20 à 30 s', quand:'Mardi, 18 h', badge:'×8,4 · 52 300 vues' },
+      { titre:'Une journée en 15 secondes', accroche:'5 h du matin, l’atelier se réveille', plans:['Ouvrez la porte','Allumez la lumière','Montrez le premier geste'], duree:'15 s', quand:'Jeudi, 12 h' },
+      { titre:'Le compte à rebours des fêtes', accroche:'Plus que 10 jours pour commander', plans:['Montrez le calendrier','Présentez 3 produits','Annoncez la date limite'], duree:'20 s', quand:'Samedi, 10 h' }], sources:[] };
+  async function radarTeaser(){
+    if(RADAR_PACKS_INCLUS.indexOf(CLIENT.pack)>=0) return;   // inclus dans son pack : son premier Radar arrive, pas de pub
+    try{ var r=await sb.from('radar_config').select('actif').eq('client_id', CLIENT.id).maybeSingle(); }catch(e){ return; }
+    if(!r || r.error) return;                                  // lecture impossible : on ne montre rien plutôt qu'une pub à tort
+    if(r.data && r.data.actif) return;                         // option déjà prise : son premier Radar arrive
+    g('nav-radar').style.display='';
+    var lundi=new Date(); lundi.setDate(lundi.getDate()-((lundi.getDay()+6)%7));
+    g('radar-body').innerHTML='<div class="rd-teaser"><div class="rd-teaser-flou" id="rd-teaser-flou" aria-hidden="true"></div>'+
+      '<div class="rd-teaser-carte"><div class="k">Option · Radar tendances</div><h3>Chaque lundi, 3 vidéos prêtes à filmer</h3>'+
+      '<p>On regarde pour vous ce qui marche dans votre métier sur les réseaux, les fêtes et les événements de votre ville. Vous recevez 3 idées concrètes, avec la phrase d’accroche.</p>'+
+      '<ul><li><span>📈</span>Les vidéos de votre métier qui font beaucoup plus de vues que d’habitude</li><li><span>🎬</span>3 idées à filmer seul avec votre téléphone, en moins d’une heure</li><li><span>📅</span>Le bon jour pour publier, selon le calendrier et votre ville</li></ul>'+
+      '<div class="rd-teaser-prix">60\u00A0€ / mois<small>Inclus dans les packs Essential et Premium</small></div>'+
+      '<button type="button" id="rd-teaser-btn" onclick="radarInteret(this)">Ça m’intéresse</button><div class="rd-teaser-fb" id="rd-teaser-fb"></div></div></div>';
+    if(window.RadarView) RadarView.render(g('rd-teaser-flou'), [{ semaine:lundi.toISOString().slice(0,10), contenu:RADAR_EXEMPLE }], 0);
+  }
+  window.radarInteret = async function(btn){
+    var fb=g('rd-teaser-fb'); btn.disabled=true;
+    try{
+      var ins=await sb.from('notifications').insert({ client_id:CLIENT.id, type:'message', titre:'Intérêt : option Radar tendances', contenu:(CLIENT.commerce||'Le client')+' est intéressé(e) par l’option Radar tendances (60 € / mois) — clic depuis son espace.', direction:'client_to_ceo' });
+      if(ins.error) throw ins.error;
+      notifierDWT();
+      btn.textContent='Demande envoyée ✓'; fb.style.color='var(--gl)'; fb.textContent='L’équipe DWT vous recontacte très vite.';
+    }catch(e){ btn.disabled=false; fb.style.color='#e06666'; fb.textContent='Envoi impossible, réessayez ou écrivez-nous dans Messages.'; }
+  };
+  // Affichage partagé avec l'aperçu du dashboard : radar-view.js
+  window.renderRadar = function(k){ if(window.RadarView) RadarView.render(g('radar-body'), RADARS, k, 'renderRadar'); };
 
   // ===== ONGLET IDENTITÉ (palette) =====
   var S = { palette:{ primary:'#7B1FA2', secondary:'#63AF21', bg:'#141019' }, identity:false };
@@ -948,25 +1080,96 @@ button{font-family:var(--body);cursor:pointer}
   // ===== ONGLET PUBLICATIONS (valider les posts créés par DWT) =====
   var PUBS_CLIENT = [];
   window.reloadPubsClient = function(){ loadPubsClient(); }; // bouton Rafraîchir (script en IIFE)
-  function pubReseauLabel(r){ return r==='facebook'?'Facebook':(r==='linkedin'?'LinkedIn':'Instagram'); }
+  function pubReseauLabel(r){ return r==='facebook'?'Facebook':(r==='linkedin'?'LinkedIn':(r==='tiktok'?'TikTok':'Instagram')); }
   function pubInitiale(n){ n=(n||'').trim(); return n?n.charAt(0).toUpperCase():'•'; }
+  // Une publication peut partir sur plusieurs réseaux (colonne `reseaux`, le 1er = mis en avant) ; les anciennes n'ont que `reseau`.
+  var PUB_RESEAUX_OK=['tiktok','instagram','facebook','linkedin'];
+  function pubReseaux(c){
+    var a=Array.isArray(c&&c.reseaux)?c.reseaux.filter(function(r,i,t){ return PUB_RESEAUX_OK.indexOf(r)>=0 && t.indexOf(r)===i; }):[];
+    return a.length?a:[(c&&c.reseau)||'instagram'];
+  }
+  function pubHeures(c){ return (c&&c.heures&&typeof c.heures==='object'&&!Array.isArray(c.heures))?c.heures:{}; }
+  function pubHeureFR(h){ var m=/^(\d{1,2}):(\d{2})/.exec(h||''); return m?(+m[1])+'\u00a0h'+(m[2]!=='00'?'\u00a0'+m[2]:''):''; }
+  // Heure d'un réseau : celle prévue par réseau, sinon l'heure programmée (publication à un seul réseau).
+  function pubHeureDe(c, r){ var h=pubHeures(c)[r]; if(h) return pubHeureFR(h); if(c.statut==='programme' && c.programmee_at){ var d=new Date(c.programmee_at); if(!isNaN(d.getTime())) return pubHeureFR(('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)); } return ''; }
+  function pubReseauxResume(c){
+    var rs=pubReseaux(c);
+    return '<div class="pubr-sum">'+(rs.length>1?'<span style="width:100%;justify-content:center">Une seule publication, sur '+rs.length+' réseaux :</span>':'')+rs.map(function(r){ var h=pubHeureDe(c,r); return '<span>'+pcalLogo(r)+'<b>'+esc(pubReseauLabel(r))+'</b>'+(h?' · '+esc(h):'')+'</span>'; }).join('')+'</div>';
+  }
+  // Résultats d'une publication en ligne (relevés par DWT : Instagram / Facebook automatiquement, TikTok à la main)
+  var PUB_STAT_LIB=[['vues','vues'],['portee','personnes touchées'],['likes','J\u2019aime'],['commentaires','commentaires'],['partages','partages'],['enregistrements','enregistrements']];
+  function pubNbC(n){ return Number(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,'\u00a0'); }
+  function pubResultats(c){
+    var st=c.stats||{}, rs=pubReseaux(c).filter(function(r){ return st[r] && PUB_STAT_LIB.some(function(k){ return st[r][k[0]]!=null; }); });
+    if(!rs.length) return '';
+    var tot=0, maj='';
+    rs.forEach(function(r){ if(st[r].vues!=null) tot+=st[r].vues; if(st[r].maj && st[r].maj>maj) maj=st[r].maj; });
+    return '<div class="pub-res"><div class="pub-res-h">📊 Résultats'+(tot?' · <b>'+pubNbC(tot)+'</b> vues au total':'')+'</div>'+rs.map(function(r){
+      var x=st[r];
+      return '<div class="pub-res-l"><span class="pub-res-r">'+pcalLogo(r)+esc(pubReseauLabel(r))+'</span><span class="pub-res-v">'+PUB_STAT_LIB.filter(function(k){ return x[k[0]]!=null; }).map(function(k){ return '<span><b>'+pubNbC(x[k[0]])+'</b> '+(x[k[0]]===1 && k[0]!=='likes' ? k[1].replace('personnes touchées','personne touchée').replace(/s$/,'') : k[1])+'</span>'; }).join('')+'</span>'+(x.lien?'<a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Voir le post ↗</a>':'')+'</div>';
+    }).join('')+(maj?'<div class="pub-res-maj">Mis à jour le '+esc(new Date(maj).toLocaleDateString('fr-FR',{ day:'numeric', month:'long' }))+' · les chiffres évoluent pendant quelques jours</div>':'')+'</div>';
+  }
+  var PUB_VUE_C={};
+  function pubCarteMockup(c){
+    var rs=pubReseaux(c), vue=rs.indexOf(PUB_VUE_C[c.id])>=0?PUB_VUE_C[c.id]:rs[0];
+    var tabs=rs.length>1?'<div class="pubr-tabs">'+rs.map(function(r){ return '<button type="button" class="pubr-tab'+(r===vue?' on':'')+'" onclick="pubVoirClient(\''+esc(c.id)+'\',\''+r+'\')">'+pcalLogo(r)+'Voir en '+esc(pubReseauLabel(r))+'</button>'; }).join('')+'</div>':'';
+    return tabs+'<div class="pub-mock-wrap">'+postMockup({ commerce:CLIENT.commerce, reseau:vue, heure:pubHeures(c)[vue]||'', imageUrl:c.image_url, medias:c.medias, format:c.format, legende:c.legende, date:(c.date_client||c.date_proposee) })+'</div>'+
+      (rs.length>1||Object.keys(pubHeures(c)).length?pubReseauxResume(c):'');
+  }
+  window.pubVoirClient=function(id, r){ PUB_VUE_C[id]=r; var c=(PUBS_CLIENT||[]).filter(function(x){ return x.id===id; })[0], box=g('pubmock-'+id); if(c&&box) box.innerHTML=pubCarteMockup(c); };
+  function fmtProgFR(iso){ try{ var d=new Date(iso); if(isNaN(d.getTime())) return ''; var s=d.toLocaleDateString('fr-FR',{ weekday:'long', day:'numeric', month:'long' })+' à '+d.toLocaleTimeString('fr-FR',{ hour:'2-digit', minute:'2-digit' }).replace(':','\u00a0h\u00a0'); return s.charAt(0).toUpperCase()+s.slice(1); }catch(e){ return ''; } }
   function fmtDateFR(d){ if(!d) return ''; try{ var dt=new Date(d); if(isNaN(dt.getTime())) return String(d); return dt.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}); }catch(e){ return String(d); } }
+  // Médias d'une publication : image seule, carrousel (glisser) ou vidéo verticale (Story / Réel).
+  function pubMediaHtml(o){
+    var ms = (o.medias && o.medias.length) ? o.medias : (o.imageUrl ? [{ type:'image', url:o.imageUrl }] : []);
+    if(!ms.length) return '<div style="width:100%;padding-bottom:75%;background:#eceef1;position:relative"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa0a6;font-size:13px">Visuel à venir</span></div>';
+    var vertical = o.format==='story' || o.format==='reel' || o.format==='tiktok' || ms.some(function(m){ return m.type==='video'; });
+    var ratio = vertical ? '177.78%' : '100%';
+    var slides = ms.map(function(m){
+      var inner = m.type==='video'
+        ? '<video src="'+esc(m.url)+'"'+(m.poster?' poster="'+esc(m.poster)+'"':'')+' controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>'
+        : '<img src="'+esc(m.url)+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';
+      return '<div style="position:relative;flex:0 0 100%;scroll-snap-align:start;padding-bottom:'+ratio+';background:#111">'+inner+'</div>';
+    }).join('');
+    var pill = 'position:absolute;top:10px;z-index:2;pointer-events:none;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px';
+    var badge = ms.length>1 ? '<div style="'+pill+';right:10px">'+ms.length+' visuels · glissez →</div>' : '';
+    var chip = (o.format==='story'||o.format==='reel') ? '<div style="'+pill+';left:10px">'+(o.format==='story'?'Story':'Réel')+'</div>' : '';
+    return '<div style="position:relative">'+badge+chip+'<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none">'+slides+'</div></div>';
+  }
   // Mockup « façon post » — identique au dashboard (le client voit le rendu réel).
+  // Mockup « façon TikTok » : vidéo plein écran 9:16, icônes à droite, @compte + légende en bas.
+  function tiktokMockup(o){
+    var handle=(o.commerce||'moncommerce').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'moncommerce';
+    var ico=function(p,l){ return '<div style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)"><svg width="30" height="30" viewBox="0 0 24 24" style="fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))">'+p+'</svg>'+l+'</div>'; };
+    var heart=ico('<path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.1 2 5 4.4 2.6 7.5 2.6c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1C19.6 2.6 22 5 22 8.1c0 3.8-3.4 6.9-8.6 11.6L12 21z"/>','J’aime');
+    var com=ico('<path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l4-1.9c1.1.3 2.3.5 3.6.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/>','Commenter');
+    var fav=ico('<path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/>','Favoris');
+    var share=ico('<path d="M14 4l8 7.5-8 7.5v-4.5c-5.5 0-9 1.6-12 5.5 1.1-5.6 4.4-10.5 12-11.5V4z"/>','Partager');
+    var media=pubMediaHtml(Object.assign({}, o, { format:'tiktok' }));
+    var legende=o.legende?'<div style="font-size:12.5px;line-height:1.4;color:#fff;white-space:pre-wrap;word-break:break-word;max-height:7.2em;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.7)">'+esc(o.legende)+'</div>':'';
+    var dateline=o.date?'<div style="padding:9px 14px;font-size:11px;color:#8e8e8e;background:#fff">Publication prévue : '+esc(fmtDateFR(o.date))+(o.heure?' à '+esc(pubHeureFR(o.heure)):'')+'</div>':'';
+    return '<div style="max-width:300px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.30);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;background:#000">'+
+      '<div style="position:relative">'+media+
+        '<div style="position:absolute;top:10px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:700;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)">Pour toi</div>'+
+        '<div style="position:absolute;right:8px;bottom:112px;display:flex;flex-direction:column;gap:14px;pointer-events:none">'+heart+com+fav+share+'</div>'+
+        '<div style="position:absolute;left:12px;right:62px;bottom:52px;pointer-events:none"><div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:4px;text-shadow:0 1px 3px rgba(0,0,0,.7)">@'+esc(handle)+'</div>'+legende+'</div>'+
+      '</div>'+dateline+
+    '</div>';
+  }
   function postMockup(o){
     var reseau=o.reseau||'instagram';
+    if(reseau==='tiktok') return tiktokMockup(o);
     var avaBg = reseau==='facebook' ? 'linear-gradient(135deg,#1877f2,#0a56c2)'
               : reseau==='linkedin' ? 'linear-gradient(135deg,#0a66c2,#004182)'
               : 'linear-gradient(45deg,#f09433,#e6683c 28%,#dc2743 55%,#cc2366 75%,#bc1888)';
-    var img = o.imageUrl
-      ? '<div style="position:relative;width:100%;padding-bottom:100%;background:#f0f0f0"><img src="'+esc(o.imageUrl)+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>'
-      : '<div style="width:100%;padding-bottom:75%;background:#eceef1;position:relative"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa0a6;font-size:13px">Visuel à venir</span></div>';
+    var img = pubMediaHtml(o);
     var ic='fill:none;stroke:#262626;stroke-width:1.8';
     var heart='<svg width="23" height="23" viewBox="0 0 24 24" style="'+ic+'"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
     var chat='<svg width="23" height="23" viewBox="0 0 24 24" style="'+ic+'"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg>';
     var share='<svg width="23" height="23" viewBox="0 0 24 24" style="'+ic+'"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
-    var handle=(o.commerce||'moncommerce').toLowerCase().replace(/[^a-z0-9]+/g,'')||'moncommerce';
+    var handle=(o.commerce||'moncommerce').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'moncommerce';
     var legende = o.legende ? '<div style="padding:2px 14px 10px;font-size:13px;line-height:1.45;color:#16181c;word-break:break-word;white-space:pre-wrap"><b>'+esc(handle)+'</b> '+esc(o.legende)+'</div>' : '';
-    var dateline = o.date ? '<div style="padding:0 14px 12px;font-size:11px;color:#8e8e8e">Publication prévue : '+esc(fmtDateFR(o.date))+'</div>' : '';
+    var dateline = o.date ? '<div style="padding:0 14px 12px;font-size:11px;color:#8e8e8e">Publication prévue : '+esc(fmtDateFR(o.date))+(o.heure?' à '+esc(pubHeureFR(o.heure)):'')+'</div>' : '';
     return '<div style="max-width:338px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.30);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif">'+
       '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px">'+
         '<div style="width:34px;height:34px;border-radius:50%;background:'+avaBg+';display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0">'+esc(pubInitiale(o.commerce))+'</div>'+
@@ -992,16 +1195,17 @@ button{font-family:var(--body);cursor:pointer}
     var list=g('pubs-list-client'); if(!list) return;
     var rows=PUBS_CLIENT||[];
     var head='<div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button type="button" onclick="reloadPubsClient()" style="font-size:.8rem;font-weight:600;color:var(--acc);background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer">↻ Rafraîchir</button></div>';
+    renderHomePubs();
     if(!rows.length){ list.innerHTML=head+'<p class="pub-empty">Aucune publication pour l\'instant.<br>DWT vous préviendra dès qu\'un post est prêt à valider.</p>'; return; }
-    list.innerHTML=head+rows.map(function(c,i){
-      var published=c.statut==='publie';
-      var mock=postMockup({ commerce:CLIENT.commerce, reseau:c.reseau, imageUrl:c.image_url, legende:c.legende, date:(c.date_client||c.date_proposee) });
+    list.innerHTML=head+pcalHtml()+rows.map(function(c,i){
+      var published=c.statut==='publie', programmed=c.statut==='programme' && c.programmee_at;
       var banner='';
-      if(published) banner='<div class="pub-state ok">🎉 Publié</div>';
+      if(published) banner='<div class="pub-state ok">🎉 Publié</div>'+pubResultats(c);
+      else if(programmed) banner='<div class="pub-state ok">📅 Programmée · '+esc(fmtProgFR(c.programmee_at))+'</div><p style="text-align:center;font-size:.82rem;color:var(--muted,#9a93a5);margin:4px 0 0">Elle partira toute seule, rien à faire de votre côté.</p>';
       else if(c.reponse_client==='valide') banner='<div class="pub-state ok">✅ Vous avez validé'+(c.date_client?' · vous proposez le '+esc(fmtDateFR(c.date_client)):'')+'</div>';
       else if(c.reponse_client==='a_modifier') banner='<div class="pub-state warn">✍️ Modification demandée — DWT revient vers vous</div>';
       var actions='';
-      if(!published){
+      if(!published && !programmed){
         var dp=c.date_client||c.date_proposee||'';
         actions='<div class="pub-actions">'+
           '<label class="pub-lab">Une autre date vous conviendrait mieux ?<input type="date" id="pubdate-'+i+'" value="'+esc(dp)+'"></label>'+
@@ -1010,8 +1214,87 @@ button{font-family:var(--body);cursor:pointer}
           '<button type="button" class="pub-mod" onclick="pubClientRespond(\''+esc(c.id)+'\','+i+',\'a_modifier\')">✍️ Demander une modif</button></div>'+
           '<div class="pub-fb" id="pubfb-'+i+'"></div></div>';
       }
-      return '<div class="pub-card"><div class="pub-mock-wrap">'+mock+'</div>'+banner+actions+'</div>';
+      return '<div class="pub-card" id="pubcard-'+i+'" style="scroll-margin-top:90px"><div id="pubmock-'+esc(c.id)+'">'+pubCarteMockup(c)+'</div>'+banner+actions+'</div>';
     }).join('');
+  }
+
+  // ===== CALENDRIER DES PUBLICATIONS (vue mois) + aperçu accueil =====
+  var PCAL_MOIS=null, PCAL_SEL=null;
+  var PCAL_COUL={ instagram:'#e1306c', facebook:'#1877f2', tiktok:'#25f4ee', linkedin:'#0a66c2' };
+
+  var PCAL_SVG={
+    instagram:'<svg viewBox="0 0 24 24"><defs><linearGradient id="pcal-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".62" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#pcal-ig)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg>',
+    facebook:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.5 24v-8.6h2.8l.4-3.3h-3.2V10c0-.95.27-1.6 1.63-1.6h1.7V5.46c-.3-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25v2.5H7.45v3.3h2.77V24z" fill="#fff"/></svg>',
+    tiktok:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#000"/><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="rgba(255,255,255,.35)"/><g transform="translate(3.6 3.4) scale(.7)"><path transform="translate(-.9 -.7)" fill="#25f4ee" d="M16.6 5.8a3.9 3.9 0 0 1-.9-2.3h-2.8v11.3a2.4 2.4 0 1 1-1.7-2.3V9.6a5.2 5.2 0 1 0 4.5 5.2V9a6.6 6.6 0 0 0 3.8 1.2V7.4a3.9 3.9 0 0 1-2.9-1.6z"/><path transform="translate(.9 .7)" fill="#fe2c55" d="M16.6 5.8a3.9 3.9 0 0 1-.9-2.3h-2.8v11.3a2.4 2.4 0 1 1-1.7-2.3V9.6a5.2 5.2 0 1 0 4.5 5.2V9a6.6 6.6 0 0 0 3.8 1.2V7.4a3.9 3.9 0 0 1-2.9-1.6z"/><path fill="#fff" d="M16.6 5.8a3.9 3.9 0 0 1-.9-2.3h-2.8v11.3a2.4 2.4 0 1 1-1.7-2.3V9.6a5.2 5.2 0 1 0 4.5 5.2V9a6.6 6.6 0 0 0 3.8 1.2V7.4a3.9 3.9 0 0 1-2.9-1.6z"/></g></svg>',
+    linkedin:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.5h-2.6V19h2.6zM5.8 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19.5 13.7c0-2.6-1.4-4.4-3.8-4.4-1.2 0-2 .6-2.4 1.3V9.5h-2.5V19h2.6v-4.9c0-1.3.5-2.3 1.7-2.3s1.6 1 1.6 2.4V19h2.8z"/></svg>'
+  };
+  function pcalLogo(r, val){ return '<span class="pcal-ico'+(val?' val':'')+'" title="'+esc(pubReseauLabel(r))+(val?' · à valider':'')+'">'+(PCAL_SVG[r]||PCAL_SVG.instagram)+'</span>'; }
+  function pcalJour(d){ var x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
+  function pcalItems(){
+    return (PUBS_CLIENT||[]).map(function(c,i){
+      var st = c.statut==='publie' ? 'pub' : ((c.statut==='programme' && c.programmee_at) ? 'prog' : 'val');
+      var quand = (st!=='val' && c.programmee_at) ? c.programmee_at : (c.date_client||c.date_proposee||null);
+      if(!quand) return null;
+      var jour = /^\d{4}-\d{2}-\d{2}$/.test(quand) ? quand : pcalJour(quand);
+      var heure = (st!=='val' && c.programmee_at) ? pubHeureFR(new Date(c.programmee_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})) : '';
+      var rs=pubReseaux(c), hs=pubHeures(c);
+      if(rs.length>1 || Object.keys(hs).length){ var h0=rs.map(function(r){ return hs[r]||''; }).filter(Boolean).sort()[0]; if(h0) heure=pubHeureFR(h0); }
+      return { i:i, c:c, st:st, jour:jour, heure:heure, reseau:rs[0], reseaux:rs };
+    }).filter(Boolean).sort(function(a,b){ return (a.jour+a.heure)<(b.jour+b.heure)?-1:1; });
+  }
+  function pcalFormat(f){ return f==='story'?'Story':(f==='reel'?'Réel':(f==='carrousel'?'Carrousel':'Post')); }
+  function pcalStatut(st){ return st==='prog'?'<span class="pcal-st prog">Programmée</span>':(st==='pub'?'<span class="pcal-st pub">Publiée</span>':'<span class="pcal-st val">À valider</span>'); }
+  function pcalLigne(it){
+    var rs=it.reseaux||[it.reseau];
+    var noms = rs.length>1 ? rs.map(function(r){ var h=pubHeureDe(it.c,r); return esc(pubReseauLabel(r))+(h?' '+esc(h):''); }).join(' · ') : esc(pubReseauLabel(it.reseau))+(it.heure?' · '+esc(it.heure):'');
+    return '<div class="pcal-item" onclick="pcalVoir('+it.i+')"><span class="pcal-logos">'+rs.map(function(r){ return pcalLogo(r); }).join('')+'</span>'+
+      '<span><b>'+noms.split(' · ')[0]+'</b>'+(noms.indexOf(' · ')>0?' · '+noms.slice(noms.indexOf(' · ')+3):'')+' · '+esc(pcalFormat(it.c.format))+'</span>'+pcalStatut(it.st)+'</div>';
+  }
+  function pcalHtml(){
+    var items=pcalItems();
+    var auj=pcalJour(new Date());
+    if(!PCAL_MOIS){
+      var proch=items.find(function(x){ return x.jour>=auj; });
+      var base=proch?new Date(proch.jour+'T12:00:00'):new Date();
+      PCAL_MOIS=new Date(base.getFullYear(), base.getMonth(), 1);
+    }
+    var y=PCAL_MOIS.getFullYear(), m=PCAL_MOIS.getMonth();
+    var parJour={}; items.forEach(function(x){ (parJour[x.jour]=parJour[x.jour]||[]).push(x); });
+    var debut=new Date(y,m,1), dec=(debut.getDay()+6)%7, d0=new Date(y,m,1-dec);
+    var nbSem=Math.ceil((dec+new Date(y,m+1,0).getDate())/7);
+    var cells=['L','M','M','J','V','S','D'].map(function(j){ return '<div class="pcal-dow">'+j+'</div>'; }).join('');
+    for(var k=0;k<nbSem*7;k++){
+      var dt=new Date(d0.getFullYear(), d0.getMonth(), d0.getDate()+k), key=pcalJour(dt), its=parJour[key]||[];
+      var cls='pcal-day'+(dt.getMonth()!==m?' out':'')+(key===auj?' today':'')+(its.length?' has':'')+(key===PCAL_SEL?' sel':'');
+      var dots=its.map(function(x){ return (x.reseaux||[x.reseau]).map(function(r){ return pcalLogo(r, x.st==='val'); }).join(''); }).join('');
+      cells+='<div class="'+cls+'"'+(its.length?' onclick="pcalJourClic(\''+key+'\')"':'')+'><span>'+dt.getDate()+'</span><div class="pcal-dots">'+dots+'</div></div>';
+    }
+    var titre=PCAL_MOIS.toLocaleDateString('fr-FR',{ month:'long', year:'numeric' });
+    var reseaux={ instagram:1, facebook:1, tiktok:1 }; items.forEach(function(x){ (x.reseaux||[x.reseau]).forEach(function(r){ reseaux[r]=1; }); });
+    var legende='<b style="color:var(--ink);font-weight:600;width:100%">Légende</b>'+Object.keys(reseaux).map(function(r){ return '<span>'+pcalLogo(r)+esc(pubReseauLabel(r))+'</span>'; }).join('')+
+      '<span style="width:100%;height:0"></span><span style="white-space:nowrap">'+pcalLogo('instagram')+'Logo net = programmée</span><span style="white-space:nowrap">'+pcalLogo('instagram',true)+'Logo pâle = à valider</span>';
+    var liste='';
+    if(PCAL_SEL && parJour[PCAL_SEL]){
+      var dsel=new Date(PCAL_SEL+'T12:00:00').toLocaleDateString('fr-FR',{ weekday:'long', day:'numeric', month:'long' });
+      liste='<div class="pcal-list"><div style="font-size:.8rem;color:var(--mut);margin-bottom:8px">'+esc(dsel.charAt(0).toUpperCase()+dsel.slice(1))+'</div>'+parJour[PCAL_SEL].map(pcalLigne).join('')+'</div>';
+    }
+    return '<div class="pcal" id="pcal"><div class="pcal-top"><button type="button" class="pcal-nav" onclick="pcalNav(-1)" aria-label="Mois précédent">‹</button><h4>'+esc(titre)+'</h4><button type="button" class="pcal-nav" onclick="pcalNav(1)" aria-label="Mois suivant">›</button></div>'+
+      '<div class="pcal-grid">'+cells+'</div><div class="pcal-legend">'+legende+'</div>'+liste+'</div>';
+  }
+  function pcalMaj(){ var el=g('pcal'); if(el) el.outerHTML=pcalHtml(); }
+  window.pcalNav=function(n){ PCAL_MOIS=new Date(PCAL_MOIS.getFullYear(), PCAL_MOIS.getMonth()+n, 1); PCAL_SEL=null; pcalMaj(); };
+  window.pcalJourClic=function(k){ PCAL_SEL=(PCAL_SEL===k)?null:k; pcalMaj(); };
+  window.pcalVoir=function(i){ var el=g('pubcard-'+i); if(el){ el.scrollIntoView({ behavior:'smooth', block:'start' }); el.style.transition='box-shadow .3s'; el.style.boxShadow='0 0 0 2px rgba(212,155,255,.7)'; el.style.borderRadius='16px'; setTimeout(function(){ el.style.boxShadow=''; }, 1600); } };
+  function renderHomePubs(){
+    var body=g('home-pubs-body'); if(!body) return;
+    var auj=pcalJour(new Date());
+    var proch=pcalItems().filter(function(x){ return x.jour>=auj && x.st!=='pub'; }).slice(0,3);
+    if(!proch.length){ body.innerHTML='<p>Aucune publication prévue pour le moment.</p>'; return; }
+    body.innerHTML=proch.map(function(x){
+      var d=new Date(x.jour+'T12:00:00').toLocaleDateString('fr-FR',{ weekday:'short', day:'numeric', month:'short' });
+      var rs=x.reseaux||[x.reseau];
+      return '<div class="home-pub"><span class="pcal-logos">'+rs.map(function(r){ return pcalLogo(r); }).join('')+'</span><span><b>'+esc(d)+'</b>'+(x.heure?' · '+esc(x.heure):'')+' · '+rs.map(function(r){ return esc(pubReseauLabel(r)); }).join(' + ')+'</span>'+pcalStatut(x.st)+'</div>';
+    }).join('')+'<button type="button" class="btn-sec btn-sm" style="margin-top:10px" onclick="switchTab(\'posts\',document.querySelector(\'[data-tab=posts]\'))">Voir le calendrier</button>';
   }
   window.pubClientRespond = async function(id, i, reponse){
     var fb=g('pubfb-'+i), dateEl=g('pubdate-'+i), commEl=g('pubcomm-'+i);
@@ -1151,6 +1434,36 @@ button{font-family:var(--body);cursor:pointer}
   };
   window.lieuFermer=function(){ var b=g('lv'); if(b){ b.classList.remove('on'); var fr=g('lv-frame'); if(fr){ fr.onload=null; fr.src='about:blank'; } } };
 
+  // ===== TEMPS RÉEL : les messages de DWT arrivent sans recharger la page =====
+  // Supabase Realtime (instantané, la base ne transmet que les lignes de CE client) + relève de secours toutes les 15 s.
+  var NOTIF_SIG=null, RT_CANAL=null, RT_NON_LUS=0, TITRE=document.title;
+  function rtBadge(){
+    var b=g('nav-suivi-n'); if(b){ b.textContent=RT_NON_LUS; b.style.display=RT_NON_LUS?'':'none'; }
+    document.title=(RT_NON_LUS?'('+RT_NON_LUS+') ':'')+TITRE;
+  }
+  function suiviVisible(){ var p=document.querySelector('.tab-panel[data-panel="suivi"]'); return !!(p && p.classList.contains('on')) && !document.hidden; }
+  window.rtLu=function(){ RT_NON_LUS=0; rtBadge(); };
+  function rtNouveaux(arr){
+    if(!arr.length) return;
+    if(!suiviVisible()){ RT_NON_LUS+=arr.filter(function(n){ return n.type==='message'; }).length; rtBadge(); }
+    // une publication proposée ou une demande mise à jour : on rafraîchit aussi ces onglets
+    if(arr.some(function(n){ return n.type!=='message'; })){
+      try{ if(typeof loadPubsClient==='function') loadPubsClient(); }catch(e){}
+      try{ if(typeof loadModifs==='function') loadModifs(); }catch(e){}
+    }
+  }
+  function rtDemarrer(){
+    if(RT_CANAL || !sb || !CLIENT.id) return;
+    try{
+      RT_CANAL=sb.channel('notifs-'+CLIENT.id)
+        .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications', filter:'client_id=eq.'+CLIENT.id }, function(){ loadNotifs(); })
+        .on('postgres_changes', { event:'UPDATE', schema:'public', table:'notifications', filter:'client_id=eq.'+CLIENT.id }, function(){ loadNotifs(); }) // « Vu » dès que DWT lit
+        .subscribe();
+    }catch(e){ RT_CANAL=true; }
+    setInterval(function(){ if(!document.hidden) loadNotifs(); }, 15000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ loadNotifs(); if(suiviVisible()) window.rtLu(); } });
+  }
+
   // ===== ONGLET SUIVI (messages avec DWT) =====
   function msgFromClient(dir){ return String(dir||'').toLowerCase().indexOf('client')===0; }
 
@@ -1162,34 +1475,76 @@ button{font-family:var(--body);cursor:pointer}
       if(r.error) throw r.error;
       var rows=(r.data||[]).slice();
       rows.sort(function(a,b){ return String(a.created_at||a.created||a.id||'').localeCompare(String(b.created_at||b.created||b.id||'')); });
+      // Rien de nouveau : on ne retouche pas le fil (pas de clignotement des images)
+      var sig=rows.map(function(n){ return String(n.id)+(Array.isArray(n.pieces_jointes)?n.pieces_jointes.length:'')+(msgFromClient(n.direction)&&n.lu?'v':''); }).join(',');
+      if(sig===NOTIF_SIG) return;
+      var premier=(NOTIF_SIG===null), connus={};
+      MSGS.forEach(function(n){ connus[n.id]=1; });
+      NOTIF_SIG=sig;
+      if(!premier) rtNouveaux(rows.filter(function(n){ return !connus[n.id] && !msgFromClient(n.direction); }));
       if(!rows.length){ thread.innerHTML='<p class="modif-empty">Aucun message pour l\'instant.</p>'; return; }
       MSGS=rows;
-      thread.innerHTML = rows.map(function(n){
+      // « Vu » / « Envoyé » sous le dernier message du client (DWT l'a ouvert dans son dashboard = lu)
+      var dernierCl=-1; rows.forEach(function(n, i){ if(msgFromClient(n.direction)) dernierCl=i; });
+      thread.innerHTML = rows.map(function(n, i){
         var fromCl=msgFromClient(n.direction), L=fromCl ? null : msgLieuDe(n);
         var lieu=L ? '<div class="msg-lieu"><b>Endroit</b>'+esc(L.lieu)+(L.page?'<br><button type="button" class="msg-voir" onclick="msgVoirEndroit(\''+esc(String(n.id))+'\')">Voir l\'endroit</button>':'')+'</div>' : '';
-        return '<div class="msg-bubble '+(fromCl?'msg-client':'msg-dwt')+'"><div class="who">'+(fromCl?'Vous':'DWT Digital')+'</div>'+lieu+'<p>'+esc(L ? L.reste : (n.contenu||n.titre||''))+'</p></div>';
+        var npj=Array.isArray(n.pieces_jointes) ? n.pieces_jointes.length : 0;
+        var corps=L ? L.reste : (n.contenu||(npj?'':n.titre)||'');
+        return '<div class="msg-bubble '+(fromCl?'msg-client':'msg-dwt')+'"><div class="who">'+(fromCl?'Vous':'DWT Digital')+'</div>'+lieu+(npj?DWTPJ.grille(n.id, npj):'')+(corps?'<p>'+esc(corps)+'</p>':'')+'</div>'+
+          (i===dernierCl ? (n.lu ? '<div class="msg-etat vu">Vu</div>' : '<div class="msg-etat">Envoyé</div>') : '');
       }).join('');
       thread.scrollTop=thread.scrollHeight;
+      if(window.DWTPJ) DWTPJ.remplir(thread, pjUrls);
     }catch(e){ thread.innerHTML='<p class="modif-empty">Impossible de charger les messages.</p>'; }
+  }
+
+  // ===== CAPTURES D'ÉCRAN DANS LES MESSAGES (bucket privé « messages », via le Worker) =====
+  var PJ=null;
+  async function jeton(){ var s=await sb.auth.getSession(); return (s && s.data && s.data.session) ? s.data.session.access_token : null; }
+  async function workerPost(path, body){
+    var tok=await jeton(); if(!tok) throw new Error('Session expirée, reconnectez-vous.');
+    var r=await fetch(DWT_WORKER+path,{ method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+tok }, body:JSON.stringify(body||{}) });
+    var j=await r.json().catch(function(){ return null; });
+    if(!r.ok) throw new Error((j && j.error) || ('HTTP '+r.status));
+    return j && j.data;
+  }
+  function pjUrls(ids){ return workerPost('/msg-media', { ids:ids }); }
+  function pjInit(){
+    if(PJ || !window.DWTPJ || !g('msg-pj-input')) return;
+    PJ=DWTPJ.composer({ bouton:g('msg-pj-btn'), input:g('msg-pj-input'), apercu:g('msg-pj-prev'), zone:g('msg-compose'), saisie:g('msg-input'),
+      onErreur:function(m){ var fb=g('msg-feedback'); if(fb){ fb.style.color='#ff8b8b'; fb.textContent=m; } } });
   }
 
   window.suiviSendMsg = async function(){
     var fb=g('msg-feedback'), inp=g('msg-input'); var txt=inp.value.trim();
     fb.style.color='var(--gl)'; fb.textContent='';
     if(!CLIENT.id){ fb.style.color='#ff8b8b'; fb.textContent='Profil non chargé.'; return; }
-    if(!txt){ fb.style.color='#ff8b8b'; fb.textContent='Écrivez un message.'; return; }
-    var btn=g('msg-btn'); btn.disabled=true;
+    var npj=PJ ? PJ.nombre() : 0;
+    if(!txt && !npj){ fb.style.color='#ff8b8b'; fb.textContent='Écrivez un message ou joignez une capture.'; return; }
+    if(PJ && !PJ.pret()){ fb.style.color='var(--gl)'; fb.textContent='Préparation des images en cours…'; return; }
+    var btn=g('msg-btn'); btn.disabled=true; if(PJ) PJ.occupe(true);
     try{
-      var ins=await sb.from('notifications').insert({ client_id:CLIENT.id, type:'message', titre:'Message client', contenu:txt, direction:'client_to_ceo' });
+      var chemins=[], blobs=PJ ? PJ.blobs() : [];
+      for(var i=0;i<blobs.length;i++){
+        fb.textContent='Envoi de l\'image '+(i+1)+' sur '+blobs.length+'…';
+        var u=await workerPost('/client/msg-upload-url', { mime:blobs[i].type, size:blobs[i].size });
+        await DWTPJ.envoyer(u.upload_url, blobs[i], SUPABASE_ANON);
+        chemins.push(u.path);
+      }
+      var row={ client_id:CLIENT.id, type:'message', titre:'Message client', contenu:txt, direction:'client_to_ceo' };
+      if(chemins.length) row.pieces_jointes=chemins;
+      var ins=await sb.from('notifications').insert(row);
       if(ins.error) throw ins.error;
       notifierDWT();
-      inp.value=''; fb.style.color='var(--gl)'; fb.textContent='Message envoyé ✓';
+      inp.value=''; if(PJ) PJ.vider(); fb.style.color='var(--gl)'; fb.textContent='Message envoyé ✓';
       loadNotifs();
-    }catch(e){ fb.style.color='#ff8b8b'; fb.textContent='Erreur : '+(e&&e.message?e.message:e); }
-    btn.disabled=false;
+    }catch(e){ fb.style.color='#ff8b8b'; fb.textContent='Erreur\u00a0: '+(e&&e.message?e.message:e); }
+    btn.disabled=false; if(PJ) PJ.occupe(false);
   };
 
   async function bootstrap(){
+    pjInit();
     var pass = g('login-pass');
     if (pass) pass.addEventListener('keydown', function(e){ if (e.key === 'Enter') window.dwtLogin(); });
     if (!sb){ var ee = g('login-err'); if (ee) ee.textContent = 'Connexion indisponible (réseau ou bloqueur ?). Rechargez la page.'; return; }

@@ -38,7 +38,38 @@
   .kpi{padding:18px}
   .kpi .lab{color:var(--mut);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
   .kpi .val{font-family:Syne;font-weight:800;font-size:2rem;line-height:1.1;margin-top:6px}
-  .kpi.v .val{color:#d6a7f5} .kpi.p .val{color:var(--blue)} .kpi.c .val{color:var(--lime)} .kpi.t .val{color:#fff}
+  .kpi.v .val{color:#fff} .kpi.p .val{color:#d6a7f5} .kpi.k .val{color:var(--blue)} .kpi.c .val{color:var(--lime)}
+  .delta{font-size:.74rem;margin-top:4px;color:var(--mut)} .delta b{font-weight:600} .delta .up{color:var(--lime)} .delta .dn{color:#e58fa3}
+  /* détail au clic */
+  [data-dd]{cursor:pointer;border-radius:10px;transition:background .15s}
+  [data-dd]:hover{background:rgba(214,167,245,.07)}
+  .funnel .st[data-dd],.rl[data-dd]{padding:6px 8px;margin-left:-8px;margin-right:-8px}
+  .kpi[data-dd]:hover{background:rgba(214,167,245,.1)}
+  .voir{color:var(--vio2);font-size:.72rem;font-weight:600;margin-left:6px;white-space:nowrap}
+  .dd-fond{position:fixed;inset:0;background:rgba(5,2,8,.6);backdrop-filter:blur(3px);z-index:50;display:none}
+  .dd-fond.on{display:block}
+  .dd{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:#140b1c;border-left:1px solid var(--line);z-index:51;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+  .dd.on{transform:none}
+  .dd-h{padding:20px 22px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+  .dd-h h3{font-family:Syne;font-size:1.05rem;margin:0 0 4px}
+  .dd-h .muted{font-size:.8rem}
+  .dd-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:1.1rem;cursor:pointer;flex:none}
+  .dd-l{overflow:auto;padding:6px 22px 30px}
+  .vv{padding:12px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+  .vv .l1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+  .vv .t{color:var(--mut);font-variant-numeric:tabular-nums}
+  .vv .res{margin-left:auto;font-weight:600;font-size:.78rem;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--mut)}
+  .vv .res.ok{background:rgba(123,201,58,.14);color:var(--lime)} .vv .res.ab{background:rgba(229,143,163,.14);color:#f0a6b7} .vv .res.cm{background:rgba(63,169,255,.12);color:#8ccaff}
+  .vv .k{color:var(--mut);font-size:.76rem;margin-top:5px}
+  @media (max-width:760px){#campagnes .jr{grid-template-columns:minmax(0,1.4fr) 3.2em 3.6em 3.6em!important;font-size:.78rem}#campagnes .jr>span:nth-child(2){display:none}.dd{left:0;top:auto;height:88vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(100%)}}
+  .funnel .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-bottom:12px;font-size:.85rem}
+  .funnel .bar2{grid-column:1/-1;height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+  .funnel .bar2 i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--vio),var(--vio2))}
+  .funnel .st.last .bar2 i{background:linear-gradient(90deg,#4f8f1a,var(--lime))}
+  .funnel .pct{color:var(--mut);font-size:.76rem}
+  .funnel .perte{grid-column:1/-1;color:#e58fa3;font-size:.74rem;margin-top:-2px}
+  .aide2{color:var(--mut);font-size:.74rem;margin-top:10px;line-height:1.5} .aide2 b{color:#e9d2fb;font-weight:600;word-break:break-all}
+  .kpi .hint{color:var(--mut);font-size:.72rem;margin-top:4px}
   /* grid */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .panel{padding:18px}
@@ -46,8 +77,46 @@
   .panel h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--vio2)}
   /* bar chart jours */
   .chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:8px}
-  .chart .bar{flex:1;background:linear-gradient(180deg,var(--vio2),var(--vio));border-radius:4px 4px 0 0;min-height:2px;position:relative;transition:.2s}
+  .chart .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative}
+  .chart .bar{display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:visible;min-height:2px;position:relative;transition:.2s;background:rgba(255,255,255,.05)}
+  .chart .seg-v{background:linear-gradient(180deg,var(--vio2),var(--vio))}
+  .chart .seg-k{background:var(--blue)}
+  .chart .seg-d{background:var(--lime)}
+  .chart .bar>i{display:block;width:100%}
+  .chart .bar>i:last-of-type{border-radius:4px 4px 0 0}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:var(--mut);margin:-4px 0 10px}
+  .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .xax.all span{flex:1;text-align:center}
+  /* journal */
+  .jr{display:grid;grid-template-columns:9.5em minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) 5.5em;gap:10px;align-items:center;font-size:.84rem;padding:9px 0;border-top:1px solid var(--line)}
+  .jr.h{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;border-top:0;padding-top:0}
+  .jr .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+  .jr .e{display:flex;align-items:center;gap:8px;min-width:0}
+  .jr .e span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jr .e small{display:block;color:var(--mut);font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jr .e .et{min-width:0;display:block}
+  h3.sub{font-size:.78rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
+  .jr .x{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+  .pt{width:9px;height:9px;border-radius:50%;flex:none}
+  .pt.d{background:var(--lime);box-shadow:0 0 0 3px rgba(123,201,58,.18)} .pt.k{background:var(--blue)}
+  .chip .pt{display:inline-block;margin-right:7px;vertical-align:0}
+  .jlist{max-height:440px;overflow:auto}
+  /* parcours des demandes */
+  .pd{display:grid;grid-template-columns:9.5em 9em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:.84rem;padding:11px 0;border-top:1px solid var(--line)}
+  .pd .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+  .src{display:inline-flex;align-items:center;gap:6px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(214,167,245,.12);color:#e9d2fb;white-space:nowrap;font-size:.8rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .src.u{background:rgba(255,255,255,.06);color:var(--mut);font-weight:500}
+  .path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+  .path i{font-style:normal;color:var(--mut)} .path span{background:rgba(255,255,255,.06);border-radius:7px;padding:2px 7px;white-space:nowrap}
+  .path b{color:var(--lime);font-weight:600;white-space:nowrap}
+  .path small{flex-basis:100%;color:var(--mut);font-size:.74rem}
+  .pd .x{color:var(--mut);font-size:.78rem;text-align:right;white-space:nowrap}
+  .resume{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 6px}
+  .rl .sub2{grid-column:1/-1;color:var(--mut);font-size:.74rem;margin-top:-2px}
+  .rl .sub2 em{font-style:normal;color:var(--lime)}
+  @media (max-width:760px){.pd{grid-template-columns:1fr auto}.pd .path{grid-column:1/-1}.pd .x{text-align:left}}
   .chart .bar:hover{filter:brightness(1.25)}
+  .chart .col:nth-last-child(-n+4) .bar span{left:auto;right:0;transform:none} .chart .col:nth-child(-n+4) .bar span{left:0;transform:none}
   .chart .bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.62rem;color:var(--mut);white-space:nowrap;opacity:0;transition:.15s;background:#1a0f24;padding:2px 5px;border-radius:5px;pointer-events:none;margin-bottom:4px}
   .chart .bar:hover span{opacity:1}
   .xax{display:flex;justify-content:space-between;color:var(--mut);font-size:.66rem;margin-top:8px}
@@ -75,7 +144,7 @@
   .foot{margin-top:26px;text-align:center;color:var(--mut);font-size:.76rem}
   .foot a{margin:0 8px}
   .hide{display:none!important}
-  @media(max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:1fr} }
+  @media(max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:1fr} .jr{grid-template-columns:7.2em minmax(0,1fr)} .jr .x{display:none} .jr.h{display:none} }
 </style>
 </head>
 <body>
@@ -96,42 +165,76 @@
   <!-- ===== APP ===== -->
   <section id="app" class="hide">
     <header>
-      <div class="brand"><div class="logo">D</div><div><h1>Statistiques du site</h1><div class="sub" id="periodLabel">30 derniers jours</div></div></div>
-      <div style="display:flex;align-items:center;gap:10px">
+      <div class="brand"><div class="logo">D</div><div><h1 id="siteTitle">Statistiques du site</h1><div class="sub" id="periodLabel">30 derniers jours</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <select id="siteSel" class="seg glass" aria-label="Site" style="color:var(--ink,#fff);font:inherit;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)"><option value="dwtdigital.fr">dwtdigital.fr</option></select>
         <div class="seg glass" role="tablist">
           <button data-d="7">7 j</button>
           <button data-d="30" class="on">30 j</button>
           <button data-d="90">90 j</button>
         </div>
+        <a href="/dashboard.html" class="seg glass" style="padding:8px 6px;text-decoration:none"><span style="padding:2px 8px;color:var(--ink,#fff);font-weight:600">← Dashboard</span></a>
         <button class="seg glass" id="logout" style="padding:8px 6px"><span style="padding:2px 8px;color:var(--mut)">Déconnexion</span></button>
       </div>
     </header>
 
+    <div id="statErr" class="hide" role="alert" style="margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,139,139,.45);background:rgba(255,139,139,.1);color:#ffb3b3;font-size:.86rem;line-height:1.5"></div>
     <div class="kpis">
-      <div class="kpi v glass"><div class="lab">Visiteurs</div><div class="val" id="kVis">–</div></div>
-      <div class="kpi p glass"><div class="lab">Pages vues</div><div class="val" id="kPv">–</div></div>
-      <div class="kpi c glass"><div class="lab">Conversions</div><div class="val" id="kConv">–</div></div>
-      <div class="kpi t glass"><div class="lab">Événements</div><div class="val" id="kTot">–</div></div>
+      <div class="kpi v glass" data-dd="tous" data-v=""><div class="lab">Visiteurs <span class="voir">Voir ›</span></div><div class="val" id="kVis">–</div><div class="delta" id="d_kVis"></div></div>
+      <div class="kpi p glass"><div class="lab">Pages vues</div><div class="val" id="kPv">–</div><div class="delta" id="d_kPv"></div></div>
+      <div class="kpi k glass"><div class="lab">Clics</div><div class="val" id="kClics">–</div><div class="delta" id="d_kClics"></div><div class="hint">Commander, Appeler, Instagram…</div></div>
+      <div class="kpi c glass" data-dd="f" data-v="3"><div class="lab">Demandes envoyées <span class="voir">Voir ›</span></div><div class="val" id="kDem">–</div><div class="delta" id="d_kDem"></div><div class="hint">Commandes et formulaires reçus</div></div>
     </div>
 
     <div class="panel glass" style="margin-bottom:16px">
-      <h2><span class="dot"></span>Visites par jour</h2>
+      <h2><span class="dot"></span>Activité par jour</h2>
+      <div class="legend"><span><b style="background:var(--vio2)"></b>Pages vues</span><span><b style="background:var(--blue)"></b>Clics</span><span><b style="background:var(--lime)"></b>Demandes envoyées</span></div>
       <div class="chart" id="chart"></div>
       <div class="xax" id="xax"></div>
     </div>
 
+    <div class="panel glass" style="margin-bottom:16px">
+      <h2><span class="dot" style="background:var(--lime)"></span>D'où viennent les demandes</h2>
+      <div class="resume" id="pdResume"></div>
+      <div id="parcours"></div>
+    </div>
+
     <div class="grid">
-      <div class="panel glass"><h2><span class="dot"></span>Sources de trafic</h2><div class="rowlist" id="sources"></div></div>
+      <div class="panel glass"><h2><span class="dot"></span>Sources de trafic</h2><div class="muted" style="font-size:.76rem;margin:-8px 0 12px">D'où chaque visiteur est arrivé sur le site, et ce qu'il a fait ensuite.</div><div class="rowlist" id="sources"></div></div>
       <div class="panel glass"><h2><span class="dot"></span>Pages les plus vues</h2><div class="rowlist" id="pages"></div></div>
     </div>
 
     <div class="grid" style="margin-top:16px">
-      <div class="panel glass"><h2><span class="dot"></span>Conversions</h2><div class="chips" id="events"></div></div>
-      <div class="panel glass"><h2><span class="dot"></span>Appareils</h2><div class="chips" id="devices"></div></div>
+      <div class="panel glass funnel"><h2><span class="dot" style="background:var(--lime)"></span>Entonnoir de commande</h2>
+        <div class="muted" style="font-size:.76rem;margin:-8px 0 14px">Combien de visiteurs vont jusqu'au bout, et où les autres s'arrêtent.</div><div id="entonnoir"></div></div>
+      <div class="panel glass"><h2><span class="dot"></span>Pages d'entrée</h2>
+        <div class="muted" style="font-size:.76rem;margin:-8px 0 12px">La première page vue par chaque visiteur.</div><div class="rowlist" id="entrees"></div></div>
+    </div>
+
+    <div class="panel glass" style="margin-top:16px">
+      <h2><span class="dot"></span>Campagnes</h2><div id="campagnes"></div>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="panel glass"><h2><span class="dot"></span>Détail des actions</h2><div class="chips" id="events"></div>
+        <h3 class="sub">Boutons les plus cliqués</h3><div id="boutons"></div></div>
+      <div class="panel glass"><h2><span class="dot"></span>Appareils utilisés</h2><div class="chips" id="devices"></div></div>
+    </div>
+
+    <div class="panel glass" style="margin-top:16px">
+      <h2><span class="dot"></span>Journal des actions</h2>
+      <div class="jr h"><span>Date et heure</span><span>Action</span><span>Page</span><span>Source</span><span>Appareil</span></div>
+      <div class="jlist" id="journal"></div>
     </div>
 
     <div class="foot"><a href="/dashboard.html">Dashboard CEO</a> · <a href="/">Site</a></div>
   </section>
+
+  <div class="dd-fond" id="ddFond"></div>
+  <aside class="dd" id="dd" aria-hidden="true" role="dialog" aria-label="Détail des visiteurs">
+    <div class="dd-h"><div><h3 id="ddTitre"></h3><div class="muted" id="ddSous"></div></div><button class="dd-x" id="ddX" aria-label="Fermer">✕</button></div>
+    <div class="dd-l" id="ddListe"></div>
+  </aside>
 
   <div id="boot" class="muted" style="text-align:center;margin-top:12vh">Chargement…</div>
 </div>
@@ -142,8 +245,9 @@
   var SUPABASE_URL = 'https://hamhhnulwmqpixazffoc.supabase.co';
   var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhbWhobnVsd21xcGl4YXpmZm9jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwNzEzOTgsImV4cCI6MjA5NTY0NzM5OH0.bJfSJccRR6TXg-uDjf9Jo_vc9pdWX6NGWQwSCESkpHY';
   var WORKER_BASE = 'https://dwt-admin.darellwilliampro1.workers.dev';
-  var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ storageKey:'dwt-admin-auth' } }); // même session que le dashboard CEO
   var days = 30;
+  var site = 'dwtdigital.fr';
 
   var $ = function(id){ return document.getElementById(id); };
   function show(el){ el.classList.remove('hide'); }
@@ -156,74 +260,253 @@
 
   function showLogin(msg){ hide($('boot')); hide($('app')); show($('login')); if(msg) $('loginNote').textContent = msg; }
   function showApp(){ hide($('boot')); hide($('login')); show($('app')); }
+  function erreur(t){ var e = $('statErr'); if(!e) return; e.textContent = t; if(t) show(e); else hide(e); }
 
   async function load(){
     var t = await token();
     if(!t){ showLogin(''); return; }
     var r;
     try{
-      r = await fetch(WORKER_BASE + '/admin/stats?days=' + days, {
+      r = await fetch(WORKER_BASE + '/admin/stats?days=' + days + '&site=' + encodeURIComponent(site), {
         method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + t }, body:'{}'
       });
-    }catch(e){ showApp(); return; }
-    if(r.status === 401){ showLogin('Accès refusé (compte non-admin) ou session expirée.'); return; }
-    if(!r.ok){ showApp(); return; }
+    }catch(e){ showApp(); erreur('Impossible de joindre le serveur des statistiques. Vérifie ta connexion puis recharge la page.'); return; }
+    if(r.status === 401 || r.status === 403){ showLogin('Accès refusé ou session expirée. Ouvre d\'abord le dashboard CEO et connecte-toi avec ton code à 6 chiffres, puis clique sur « Statistiques ».'); return; }
+    if(!r.ok){ showApp(); erreur('Le serveur des statistiques a répondu par une erreur (' + r.status + '). Les chiffres ne sont pas à jour.'); return; }
     var j = await r.json().catch(function(){ return null; });
-    if(!j || !j.data){ showApp(); return; }
-    showApp();
+    if(!j || !j.data){ showApp(); erreur('Réponse illisible du serveur des statistiques. Les chiffres ne sont pas à jour.'); return; }
+    showApp(); erreur('');
     render(j.data);
   }
 
   function render(d){
     $('kVis').textContent = fmt(d.visiteurs);
     $('kPv').textContent  = fmt(d.pageviews);
-    $('kConv').textContent= fmt(d.conversions);
-    $('kTot').textContent = fmt(d.total);
+    var dem = d.demandes, clk = d.clics;
+    if(dem == null){ dem = 0; clk = 0; Object.keys(d.events || {}).forEach(function(k){ if(DEMANDES[k]) dem += d.events[k]; else clk += d.events[k]; }); }
+    $('kClics').textContent = fmt(clk);
+    $('kDem').textContent = fmt(dem);
     $('periodLabel').textContent = d.days + ' derniers jours';
+    $('siteTitle').textContent = 'Statistiques · ' + site;
+    var sel = $('siteSel'), known = {}; known[site] = 1; known['dwtdigital.fr'] = 1;
+    (d.sites || []).forEach(function(x){ known[x.k] = 1; });
+    sel.innerHTML = Object.keys(known).sort().map(function(k){ var kk = String(k).replace(/[<>&"]/g,''); return '<option value="'+kk+'"'+(kk===site?' selected':'')+'>'+kk+'</option>'; }).join('');
 
-    // chart par jour (remplit tous les jours de la période, même à 0)
+    // barres par jour, empilées par type (remplit tous les jours de la période, même à 0)
     var series = [];
     for(var i = d.days - 1; i >= 0; i--){
       var day = new Date(Date.now() - i*86400000).toISOString().slice(0,10);
-      series.push({ day:day, n:(d.parJour && d.parJour[day]) ? d.parJour[day] : 0 });
+      var t = (d.parJourType && d.parJourType[day]) || null;
+      var v = t ? t.vues : ((d.parJour && d.parJour[day]) || 0), k = t ? t.clics : 0, dd = t ? t.demandes : 0;
+      series.push({ day:day, v:v, k:k, d:dd, n:v+k+dd });
     }
     var max = series.reduce(function(m,x){ return Math.max(m,x.n); }, 0) || 1;
     $('chart').innerHTML = series.map(function(x){
       var h = Math.round((x.n / max) * 100);
       var lab = x.day.slice(8,10) + '/' + x.day.slice(5,7);
-      return '<div class="bar" style="height:'+Math.max(h,x.n>0?4:1)+'%"><span>'+lab+' · '+x.n+'</span></div>';
+      var seg = function(n, c){ return n ? '<i class="'+c+'" style="height:'+(n/x.n*100)+'%"></i>' : ''; };
+      var tip = lab + ' · ' + x.v + ' vue' + (x.v>1?'s':'') + ' · ' + x.k + ' clic' + (x.k>1?'s':'') + ' · ' + x.d + ' demande' + (x.d>1?'s':'');
+      return '<div class="col" title="'+tip+'"><div class="bar" style="height:'+Math.max(h,x.n>0?4:1)+'%">'+seg(x.v,'seg-v')+seg(x.k,'seg-k')+seg(x.d,'seg-d')+'<span>'+tip+'</span></div></div>';
     }).join('');
-    var first = series[0].day, last = series[series.length-1].day;
-    $('xax').innerHTML = '<span>'+first.slice(8,10)+'/'+first.slice(5,7)+'</span><span>'+last.slice(8,10)+'/'+last.slice(5,7)+'</span>';
+    var xa = $('xax');
+    if(series.length <= 14){
+      xa.classList.add('all');
+      xa.innerHTML = series.map(function(x){ return '<span>'+x.day.slice(8,10)+'/'+x.day.slice(5,7)+'</span>'; }).join('');
+    } else {
+      xa.classList.remove('all');
+      var first = series[0].day, last = series[series.length-1].day;
+      xa.innerHTML = '<span>'+first.slice(8,10)+'/'+first.slice(5,7)+'</span><span>'+last.slice(8,10)+'/'+last.slice(5,7)+'</span>';
+    }
 
-    rows('sources', d.topSources, 'Aucune source pour l\'instant.');
+    if (Array.isArray(d.sourcesVisiteurs)) sources(d.sourcesVisiteurs); else rows('sources', d.topSources, 'Aucune source pour l\'instant.', SRC);
+    parcours(d.parcoursDemandes);
+    DATA = d;
+    deltas(d); entonnoir(d.entonnoir); entrees(d.entrees); campagnes(d.campagnes);
     rows('pages', d.topPages, 'Aucune page vue pour l\'instant.');
-    chips('events', d.events, 'Aucune conversion encore. Un envoi de formulaire ou un clic « Audit » apparaîtra ici.');
-    chips('devices', d.devices, 'Pas de données appareil.');
+    chips('events', d.events, 'Aucune action encore. Une commande, un appel, un clic « Commander » ou « Audit » apparaîtra ici.', EVT);
+    journal(d.journal);
+    boutons(d.boutons);
+    chips('devices', d.devices, 'Pas de données appareil.', DEV);
   }
 
-  function rows(id, list, empty){
+  function rows(id, list, empty, labels){
     var el = $(id);
     if(!list || !list.length){ el.innerHTML = '<div class="muted">'+empty+'</div>'; return; }
     var max = list[0].c || 1;
     el.innerHTML = list.map(function(it){
       var pct = Math.round((it.c / max) * 100);
-      var k = String(it.k).replace(/[<>&]/g, '');
+      var k = String((labels && labels[it.k]) || it.k).replace(/[<>&"]/g, '');
       return '<div class="rl"><div class="k" title="'+k+'">'+k+'</div><div class="c">'+fmt(it.c)+'</div>'+
              '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
     }).join('');
   }
 
-  function chips(id, obj, empty){
+  var EVT = { form_submit:'Formulaire envoyé', audit_click:'Clic « Audit »', commande:'Commande envoyée', appel:'Clic Appeler', email:'Clic Email', reseau:'Clic réseau social', itineraire:'Clic Itinéraire', cta_clic:'Clic Commander / Réserver' };
+  function chips(id, obj, empty, labels){
     var el = $(id);
     var keys = obj ? Object.keys(obj) : [];
     if(!keys.length){ el.innerHTML = '<div class="muted">'+empty+'</div>'; return; }
     keys.sort(function(a,b){ return obj[b]-obj[a]; });
     el.innerHTML = keys.map(function(k){
-      var kk = String(k).replace(/[<>&]/g,'');
-      return '<div class="chip">'+kk+' <b>'+fmt(obj[k])+'</b></div>';
+      var kk = String((labels && labels[k]) || k).replace(/[<>&]/g,'');
+      var dot = labels === EVT ? '<i class="pt '+(DEMANDES[k]?'d':'k')+'"></i>' : '';
+      return '<div class="chip">'+dot+kk+' <b>'+fmt(obj[k])+'</b></div>';
     }).join('');
   }
+
+  var DEMANDES = { commande:1, form_submit:1 };
+  var DEV = { mobile:'📱 Téléphone', desktop:'💻 Ordinateur', tablet:'Tablette' };
+  var SRC = { direct:'Direct (lien tapé, appli, favori)', interne:'Navigation dans le site', inconnue:'Origine inconnue', ig:'Instagram', instagram:'Instagram', facebook:'Facebook', fb:'Facebook', tiktok:'TikTok', google:'Google', 'google-fiche':'Fiche Google', linkedin:'LinkedIn', youtube:'YouTube', bing:'Bing', twitter:'X (Twitter)' };
+  var esc = function(x){ return String(x == null ? '' : x).replace(/[<>&"']/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var DT = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', weekday:'short', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  function journal(list){
+    var el = $('journal');
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Le journal daté apparaîtra après la mise à jour du serveur.</div>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted" style="padding:10px 0">Aucune action sur la période.</div>'; return; }
+    el.innerHTML = list.map(function(r){
+      var t = r.ts ? DT.format(new Date(r.ts)).replace(' ', ' ') : '';
+      var dem = !!DEMANDES[r.event];
+      return '<div class="jr"><span class="t">'+esc(t)+'</span><span class="e"><i class="pt '+(dem?'d':'k')+'"></i><span class="et"><span>'+esc(EVT[r.event] || r.event)+'</span>'+
+             (r.detail ? '<small>'+esc(r.detail)+'</small>' : '')+'</span></span>'+
+             '<span class="x">'+esc(r.page || '—')+'</span><span class="x">'+esc(SRC[r.source] || r.source || '—')+'</span><span class="x">'+esc(DEV[r.device] || r.device || '—')+'</span></div>';
+    }).join('');
+  }
+
+  // Sources par visiteur : nombre de visiteurs + ce qu'ils ont fait (clics, demandes)
+  function sources(list){
+    var el = $('sources');
+    if(!list.length){ el.innerHTML = '<div class="muted">Aucune visite sur la période.</div>'; return; }
+    var max = list[0].visiteurs || 1;
+    el.innerHTML = list.map(function(it){
+      var k = esc(SRC[it.k] || it.k), pct = Math.round(it.visiteurs / max * 100);
+      var det = it.clics + ' clic' + (it.clics > 1 ? 's' : '') + (it.demandes ? ' · <em>' + it.demandes + ' demande' + (it.demandes > 1 ? 's' : '') + '</em> · ' + taux(it.demandes, it.visiteurs) + ' commandent' : '');
+      return '<div class="rl" data-dd="src" data-v="'+esc(it.k)+'"><div class="k" title="'+k+'">'+k+'</div><div class="c">'+fmt(it.visiteurs)+' <small style="color:var(--mut);font-weight:400">visiteur'+(it.visiteurs>1?'s':'')+'</small></div>'+
+             '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div><div class="sub2">'+det+'</div></div>';
+    }).join('');
+  }
+
+  // ---- Détail au clic : la liste réelle des visiteurs derrière chaque chiffre ----
+  var DATA = null;
+  var ETAPES = ['Tous les visiteurs', 'Ont ouvert la page de commande ou de contact', 'Ont commencé le formulaire', 'Ont envoyé leur demande'];
+  function filtre(type, v){
+    var L = (DATA && DATA.visitesDetail) || [], i = +v, fl = ['', 'f2', 'f3', 'f4'];
+    if(type === 'tous') return { t: 'Tous les visiteurs', l: L };
+    if(type === 'f') return { t: ETAPES[i], l: i ? L.filter(function(x){ return x[fl[i]]; }) : L };
+    if(type === 'perte') return { t: i === 3 ? 'Ont commencé le formulaire sans l\'envoyer' : i === 2 ? 'Ont ouvert la page de commande sans commencer le formulaire' : 'Sont repartis sans ouvrir la page de commande',
+      l: L.filter(function(x){ return (i === 1 || x[fl[i-1]]) && !x[fl[i]]; }) };
+    if(type === 'src') return { t: 'Arrivés par : ' + (SRC[v] || v), l: L.filter(function(x){ return x.src === v; }) };
+    if(type === 'e') return { t: 'Arrivés sur la page : ' + (PAGE[v] || v), l: L.filter(function(x){ return x.e === v; }) };
+    if(type === 'cp') return { t: 'Campagne : ' + v, l: L.filter(function(x){ return x.cp === v; }) };
+    return { t: '', l: [] };
+  }
+  function duree(a, b){ var m = Math.round((Date.parse(b) - Date.parse(a)) / 6e4); return m < 1 ? 'moins d\'1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
+  function ouvrir(type, v){
+    if(!DATA || !Array.isArray(DATA.visitesDetail)){ return; }
+    var r = filtre(type, v), dem = r.l.filter(function(x){ return x.f4; }).length;
+    $('ddTitre').textContent = r.t;
+    $('ddSous').textContent = fmt(r.l.length) + ' visiteur' + (r.l.length > 1 ? 's' : '') + ' · ' + fmt(dem) + ' demande' + (dem > 1 ? 's' : '') + ' envoyée' + (dem > 1 ? 's' : '') +
+      (DATA.visitesDetail.length >= 600 ? ' · les 600 visites les plus récentes' : '');
+    $('ddListe').innerHTML = r.l.length ? r.l.map(function(x){
+      var res = x.f4 ? '<span class="res ok">✓ Demande envoyée</span>' : x.f3 ? '<span class="res ab">Formulaire commencé, pas envoyé</span>' :
+        x.f2 ? '<span class="res cm">A ouvert la page de commande</span>' : '<span class="res">A regardé ' + x.np + ' page' + (x.np > 1 ? 's' : '') + '</span>';
+      var pages = x.p.map(function(p){ return '<span>' + esc(PAGE[p] || p) + '</span>'; }).join('<i>→</i>') + (x.np > x.p.length ? '<i>…</i>' : '');
+      return '<div class="vv"><div class="l1"><span class="t">' + esc(DT.format(new Date(x.t))) + '</span><span class="src' + (x.src === 'inconnue' ? ' u' : '') + '">' + esc(x.src === 'direct' ? 'Direct' : (SRC[x.src] || x.src)) + '</span>' +
+        (x.cp ? '<span class="src">' + esc(x.cp) + '</span>' : '') + res + '</div><div class="path">' + pages + '</div>' +
+        (x.k.length ? '<div class="k">A cliqué : ' + esc(x.k.join(' · ')) + '</div>' : '') +
+        '<div class="k">' + esc(DEV[x.dev] || x.dev || '') + ' · sur le site pendant ' + duree(x.t, x.fin) + '</div></div>';
+    }).join('') : '<div class="muted" style="padding:18px 0">Personne dans cette catégorie sur la période.</div>';
+    $('dd').classList.add('on'); $('ddFond').classList.add('on'); $('dd').setAttribute('aria-hidden', 'false'); $('ddX').focus();
+  }
+  function fermer(){ $('dd').classList.remove('on'); $('ddFond').classList.remove('on'); $('dd').setAttribute('aria-hidden', 'true'); }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-dd]') : null;
+    if(t){ e.stopPropagation(); ouvrir(t.getAttribute('data-dd'), t.getAttribute('data-v')); }
+  });
+  $('ddX').addEventListener('click', fermer); $('ddFond').addEventListener('click', fermer);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fermer(); });
+
+  // Évolution par rapport à la période précédente de même durée
+  function deltas(d){
+    var a = d.avant, map = { kVis:'visiteurs', kPv:'pageviews', kClics:'clics', kDem:'demandes' };
+    Object.keys(map).forEach(function(id){
+      var el = $('d_' + id); if(!el) return;
+      if(!a){ el.innerHTML = ''; return; }
+      var now = d[map[id]] || 0, prev = a[map[id]] || 0, per = d.days + ' j d\'avant';
+      if(!prev && !now){ el.innerHTML = ''; return; }
+      if(!prev){ el.innerHTML = '<b class="up">nouveau</b> · 0 les ' + per; return; }
+      var p = Math.round((now - prev) / prev * 100);
+      el.innerHTML = '<b class="' + (p >= 0 ? 'up' : 'dn') + '">' + (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + '\u00a0%</b> vs ' + fmt(prev) + ' les ' + per;
+    });
+  }
+  function taux(a, b){ if(!b) return '0\u00a0%'; var x = a / b * 100; return (x > 0 && x < 1 ? x.toFixed(1).replace('.', ',') : Math.round(x)) + '\u00a0%'; }
+  function entonnoir(e){
+    var el = $('entonnoir');
+    if(!e){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; return; }
+    if(!e.visites){ el.innerHTML = '<div class="muted">Aucune visite sur la période.</div>'; return; }
+    var st = [['Visiteurs', e.visites], ['Ont ouvert la page de commande ou de contact', e.pageCommande], ['Ont commencé le formulaire', e.formCommence], ['Ont envoyé leur demande', e.envoye]];
+    el.innerHTML = st.map(function(s, i){
+      var w = Math.max(Math.round(s[1] / e.visites * 100), s[1] ? 2 : 0), prev = i ? st[i-1][1] : 0, perdu = i ? prev - s[1] : 0;
+      return '<div class="st' + (i === 3 ? ' last' : '') + '" data-dd="f" data-v="' + i + '"><span>' + s[0] + ' <span class="voir">Voir ›</span></span><span><b>' + fmt(s[1]) + '</b> <span class="pct">sur ' + fmt(e.visites) + ' · ' + taux(s[1], e.visites) + '</span></span>' +
+        '<div class="bar2"><i style="width:' + w + '%"></i></div>' + (i && perdu > 0 ? '<div class="perte" data-dd="perte" data-v="' + i + '">' + fmt(perdu) + (perdu > 1 ? ' se sont arrêtés' : ' s\'est arrêté') + ' à l\'étape d\'avant (' + taux(perdu, prev) + ') <span class="voir">Qui ? ›</span></div>' : '') + '</div>';
+    }).join('') + '<div class="aide2">« Formulaire commencé » est mesuré depuis mi-décembre 2026 : sur les jours précédents, seuls ceux qui ont envoyé y sont comptés.</div>';
+  }
+  function entrees(list){
+    var el = $('entrees');
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted">Aucune visite sur la période.</div>'; return; }
+    var max = list[0].visiteurs || 1;
+    el.innerHTML = list.map(function(it){
+      var k = esc((PAGE[it.k] || it.k) + (PAGE[it.k] ? '  ' + it.k : ''));
+      return '<div class="rl" data-dd="e" data-v="' + esc(it.k) + '"><div class="k">' + esc(PAGE[it.k] || it.k) + ' <small style="color:var(--mut)">' + esc(it.k) + '</small></div><div class="c">' + fmt(it.visiteurs) + '</div>' +
+        '<div class="track"><div class="fill" style="width:' + Math.round(it.visiteurs / max * 100) + '%"></div></div>' +
+        '<div class="sub2">' + (it.demandes ? '<em>' + it.demandes + ' demande' + (it.demandes > 1 ? 's' : '') + '</em> · ' + taux(it.demandes, it.visiteurs) + ' de ceux qui arrivent ici' : 'aucune demande') + '</div></div>';
+    }).join('');
+  }
+  function campagnes(list){
+    var el = $('campagnes');
+    var aide = '<div class="aide2">Pour suivre une pub ou une publication, ajoute une étiquette à la fin du lien, par exemple <b>cake-delice.fr/?utm_source=instagram&amp;utm_campaign=fetes-2026</b>. Chaque étiquette aura ici ses visiteurs et ses demandes.</div>';
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted">Aucune campagne sur la période.</div>' + aide; return; }
+    el.innerHTML = '<div class="jr h" style="grid-template-columns:minmax(0,1.6fr) 1fr 6em 6em 7em"><span>Campagne</span><span>Source</span><span>Visiteurs</span><span>Demandes</span><span>Taux</span></div>' +
+      list.map(function(c){ return '<div class="jr" data-dd="cp" data-v="' + esc(c.k) + '" style="grid-template-columns:minmax(0,1.6fr) 1fr 6em 6em 7em"><span class="e"><span>' + esc(c.k) + '</span></span><span class="x">' + esc(SRC[c.source] || c.source) +
+        '</span><span>' + fmt(c.visiteurs) + '</span><span>' + fmt(c.demandes) + '</span><span>' + taux(c.demandes, c.visiteurs) + '</span></div>'; }).join('') + aide;
+  }
+
+  // Parcours de chaque demande : d'où la personne est arrivée -> pages vues -> demande envoyée
+  var PAGE = { '/':'Accueil', '/index.html':'Accueil', '/commander':'Commander', '/commander.html':'Commander', '/creations':'Créations', '/histoire':'Histoire', '/contact':'Contact', '/offres':'Offres', '/methode':'Méthode', '/audit':'Audit' };
+  function parcours(list){
+    var el = $('parcours'), rs = $('pdResume');
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; rs.innerHTML = ''; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted">Aucune demande sur la période. Chaque commande ou formulaire apparaîtra ici avec son parcours.</div>'; rs.innerHTML = ''; return; }
+    var par = {}; list.forEach(function(p){ par[p.source] = (par[p.source] || 0) + 1; });
+    rs.innerHTML = Object.keys(par).sort(function(a,b){ return par[b]-par[a]; }).map(function(k){
+      return '<div class="chip"><i class="pt d"></i>'+esc(SRC[k] || k)+' <b>'+par[k]+'</b></div>'; }).join('');
+    el.innerHTML = list.map(function(p){
+      var t = p.ts ? DT.format(new Date(p.ts)) : '';
+      var et = (p.etapes || []).map(function(x){ return '<span>'+esc(PAGE[x] || x)+'</span>'; }).join('<i>→</i>');
+      if (p.nbPages > (p.etapes || []).length) et = '<i>…</i>' + et;
+      var ck = (p.clics || []).filter(function(c){ return c.detail; }).map(function(c){ return c.detail; });
+      var unk = p.source === 'inconnue';
+      return '<div class="pd"><span class="t">'+esc(t)+'</span><span><span class="src'+(unk?' u':'')+'">'+esc(p.source === 'direct' ? 'Direct' : (SRC[p.source] || p.source))+'</span></span>'+
+             '<span class="path">'+et+(et ? '<i>→</i>' : '')+'<b>✓ '+esc(EVT[p.event] || p.event)+'</b>'+(ck.length ? '<small>A cliqué : '+esc(ck.join(' · '))+'</small>' : '')+'</span>'+
+             '<span class="x">'+esc(DEV[p.device] || p.device || '')+'<br>'+(p.minutes ? 'en '+(p.minutes >= 60 ? Math.floor(p.minutes/60)+' h '+(p.minutes%60) : p.minutes)+' min' : 'aussitôt')+'</span></div>';
+    }).join('');
+  }
+
+  // Classement des boutons cliqués (clé « évènement|nom du bouton » renvoyée par le serveur)
+  var EVT_COURT = { cta_clic:'Commander', appel:'Appeler', email:'Email', reseau:'Réseau social', itineraire:'Itinéraire', audit_click:'Audit' };
+  function boutons(list){
+    var el = $('boutons');
+    if(!Array.isArray(list)){ el.innerHTML = '<div class="muted">Disponible après la mise à jour du serveur.</div>'; return; }
+    if(!list.length){ el.innerHTML = '<div class="muted">Les prochains clics afficheront ici le bouton exact (ex. « Carte Jardin de roses »).</div>'; return; }
+    rows('boutons', list.map(function(it){
+      var i = it.k.indexOf('|'), ev = it.k.slice(0, i), nom = it.k.slice(i + 1);
+      return { k: nom + ' · ' + (EVT_COURT[ev] || ev), c: it.c };
+    }), '');
+  }
+
+  // site
+  $('siteSel').addEventListener('change', function(){ site = this.value || 'dwtdigital.fr'; load(); });
 
   // période
   Array.prototype.forEach.call(document.querySelectorAll('.seg [data-d]'), function(b){

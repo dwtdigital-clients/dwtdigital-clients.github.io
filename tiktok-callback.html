@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Connexion TikTok · DWT Digital</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0610;color:#efe7f5;font:16px/1.5 Poppins,system-ui,sans-serif}
+  main{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+  p{margin:0;opacity:.85}
+  a{color:#7BC93A}
+</style>
+</head>
+<body>
+<main><p id="m">Connexion TikTok en cours…</p></main>
+<script>
+// TikTok revient ici après « Autoriser » : on transmet code + state au serveur DWT, qui finit la connexion
+// puis renvoie vers le dashboard. Cette page ne garde ni n'affiche rien.
+(function(){
+  var q = location.search || '';
+  if (!/[?&](code|error)=/.test(q)) { document.getElementById('m').innerHTML = 'Rien à faire ici. <a href="/">Retour au site</a>'; return; }
+  location.replace('https://dwt-admin.darellwilliampro1.workers.dev/tiktok/callback' + q);
+})();
+</script>
+</body>
+</html>

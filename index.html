@@ -181,10 +181,12 @@ img{max-width:100%;}
   box-shadow:0 8px 24px -10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gl);box-shadow:0 0 10px var(--g);}
 .logo3d-wrap{perspective:1000px;margin-bottom:32px;}
-.logo3d{position:relative;width:140px;height:140px;transform-style:preserve-3d;animation:logofloat 6s ease-in-out infinite;will-change:transform;transition:transform .2s ease-out;}
-.logo3d img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(123,31,162,.55));}
+.logo3d{position:relative;width:140px;height:140px;transform-style:preserve-3d;animation:logofloat 6s ease-in-out infinite;transition:transform .2s ease-out;}
+/* Logo net : pas de filtre sur l'image (un filtre la faisait dessiner en basse définition) ; l'ombre violette est un calque à part, sous le logo */
+.logo3d img{width:100%;height:100%;object-fit:contain;}
+.logo3d::before{content:"";position:absolute;left:14%;right:14%;bottom:-12%;height:24%;border-radius:50%;background:rgba(123,31,162,.6);filter:blur(18px);z-index:-1;pointer-events:none;}
 .logo3d::after{content:"";position:absolute;inset:-34%;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(123,31,162,.55),rgba(99,175,33,.2) 44%,transparent 70%);filter:blur(16px);animation:halo 6s ease-in-out infinite;}
-@keyframes logofloat{0%,100%{transform:translateY(0) rotateZ(0deg);}50%{transform:translateY(-14px) rotateZ(1.5deg);}}
+@keyframes logofloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
 @keyframes halo{0%,100%{opacity:.7;transform:scale(1);}50%{opacity:1;transform:scale(1.1);}}
 h1.headline{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04;max-width:16ch;margin-bottom:22px;color:#fff;text-shadow:0 3px 40px rgba(0,0,0,.45);}
 .grad{background:linear-gradient(125deg,#d49bff 0%,#fff 40%,var(--gl) 82%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
@@ -522,6 +524,11 @@ h2.sec-h{font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.
 .af-field input{background:rgba(255,255,255,.75);border:1.5px solid rgba(79,15,92,.16);border-radius:12px;padding:13px 16px;font-family:var(--body);font-size:.94rem;color:var(--ink-d);outline:none;transition:border-color .2s,background .2s;}
 .af-field input::placeholder{color:#b3a8be;}
 .af-field input:focus{border-color:rgba(123,31,162,.5);background:#fff;}
+.af-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
+.af-field{min-width:0;}.af-field input{width:100%;min-width:0;box-sizing:border-box;}
+#audit{scroll-margin-top:110px;}
+.af-field label .opt{font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mut-d);}
+@media(max-width:520px){.af-row{grid-template-columns:1fr;}}
 .af-consent{display:flex;gap:10px;align-items:flex-start;cursor:pointer;}
 .af-consent input{width:16px;height:16px;margin-top:3px;accent-color:var(--v);cursor:pointer;flex-shrink:0;}
 .af-consent span{font-size:.72rem;color:var(--mut-d);line-height:1.5;}
@@ -569,7 +576,7 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
       <a href="qui-sommes-nous.html">Qui sommes-nous</a>
       <a href="contact.html">Contact</a>
     </div>
-    <a href="contact.html" class="nav-cta">Audit de visibilité offert</a>
+    <a href="#audit" class="nav-cta">Audit de visibilité offert</a>
   </div>
 </nav>
 
@@ -792,7 +799,7 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
                 <div class="ps-head">Votre mois <span>Essential</span></div>
                 <div class="ps-mail"><b>Newsletter de juin envoyée</b><span>« Les nouveautés de l'été » — 312 ouvertures</span></div>
                 <div class="ps-cal"><i></i><i class="dot"></i><i></i><i></i><i class="dot"></i><i></i><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><i></i><i class="dot"></i><i></i><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><i></i><i class="dot"></i></div>
-                <div class="ps-chip">Radar tendances : « fraisier » en hausse près de chez vous</div>
+                <div class="ps-chip">Radar tendances : 3 idées de vidéos prêtes à filmer</div>
               </div>
 
               <!-- Écran 4 — Premium : site + pubs -->
@@ -870,7 +877,7 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
 <!-- ═══ 9. CTA FINAL — AUDIT DE VISIBILITÉ OFFERT (lead-gen) ═══ -->
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="audit-block glass-l reveal">
+    <div class="audit-block glass-l reveal" id="audit">
       <div>
         <div class="kicker">Première étape</div>
         <h2>Votre audit de visibilité locale — <span class="free">offert.</span></h2>
@@ -885,6 +892,10 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
         <div class="af-field"><label for="af-com">Votre commerce</label><input id="af-com" name="commerce" type="text" placeholder="Boulangerie du Marché" required></div>
         <div class="af-field"><label for="af-ville">Ville</label><input id="af-ville" name="ville" type="text" placeholder="Vincennes" required></div>
         <div class="af-field"><label for="af-email">Votre email</label><input id="af-email" name="email" type="email" placeholder="vous@exemple.fr" required></div>
+        <div class="af-row">
+          <div class="af-field"><label for="af-site">Site web <span class="opt">· facultatif</span></label><input id="af-site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="moncommerce.fr"></div>
+          <div class="af-field"><label for="af-insta">Instagram <span class="opt">· facultatif</span></label><input id="af-insta" name="instagram" type="text" autocomplete="off" placeholder="@moncommerce"></div>
+        </div>
         <label class="af-consent"><input type="checkbox" id="af-rgpd"><span>J'accepte que DWT Digital me contacte au sujet de mon audit. Vos données ne sont jamais revendues.</span></label>
         <button type="submit" class="btn btn-primary af-btn" id="afBtn">Recevoir mon audit de visibilité →</button>
         <p class="af-micro">Sous 24 h · <b>Gratuit</b> · Sans engagement</p>
@@ -1228,11 +1239,12 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
       var com=aForm.querySelector("[name=commerce]").value.trim();
       var ville=aForm.querySelector("[name=ville]").value.trim();
       var email=aForm.querySelector("[name=email]").value.trim();
+      var site=aForm.querySelector("[name=site]").value.trim(), insta=aForm.querySelector("[name=instagram]").value.trim();
       if(!com||!email){aErr.textContent="Indiquez au moins votre commerce et votre email.";aErr.style.display="block";return;}
       if(!document.getElementById("af-rgpd").checked){aErr.textContent="Merci de cocher la case de consentement.";aErr.style.display="block";return;}
       aErr.style.display="none";
       aBtn.disabled=true;aBtn.textContent="Envoi en cours…";
-      fetch(AHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({commerce:com,ville:ville,email:email,source:"site-home-audit"})})
+      fetch(AHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({commerce:com,ville:ville,email:email,site:site,instagram:insta,source:"site-home-audit"})})
         .then(function(r){return r.ok?r:Promise.reject(r.status);})
         .then(function(){
           Array.prototype.forEach.call(aForm.children,function(c){ if(c!==aOk) c.style.display="none"; });
@@ -1353,7 +1365,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   menu.className='dwt-mmenu'; menu.id='dwtMobileMenu'; menu.setAttribute('aria-label','Menu mobile');
   var html='';
   links.forEach(function(l){var cur=(l[0]===here)?' class="cur" aria-current="page"':'';html+='<a href="'+l[0]+'"'+cur+'>'+l[1]+'</a>';});
-  html+='<a href="contact.html" class="cta">Audit de visibilité offert</a>';
+  html+='<a href="#audit" class="cta">Audit de visibilité offert</a>';
   menu.innerHTML=html;
   document.body.appendChild(menu);
   function close(){btn.setAttribute('aria-expanded','false');menu.classList.remove('open');}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aperçu client — Radar tendances · DWT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<script src="radar-view.js"></script>
+<style>
+:root{
+  --v:#7B1FA2; --vd:#4F0F5C; --vdd:#2D0636; --g:#63AF21; --gl:#7BC93A;
+  --ink:#F6F1FA; --mut:rgba(246,241,250,.66); --acc:#d49bff; --border:rgba(255,255,255,.15);
+  --disp:'Syne',sans-serif; --body:'Poppins',sans-serif;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:#0a0014;color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.pagebg{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(1100px 760px at 82% -8%,rgba(123,31,162,.40),transparent 60%),radial-gradient(820px 620px at -8% 108%,rgba(99,175,33,.12),transparent 55%)}
+.card{position:relative;padding:22px;border-radius:20px;overflow:hidden;background:rgba(20,4,32,.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--border)}
+.card p{color:var(--mut);font-size:.9rem;margin:0}
+/* barre d'outils de l'aperçu (Darell seulement) */
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px;background:rgba(11,6,16,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.bar b{font-family:var(--disp);font-weight:800}
+.bar .tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0b0610;background:var(--gl);border-radius:999px;padding:3px 10px}
+.tabs{display:flex;gap:6px;margin-left:auto;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:var(--mut);font:600 .84rem var(--body);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--v);color:#fff}
+.note{width:100%;font-size:.78rem;color:var(--mut);margin:0}
+.vue{display:none}.vue.on{display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:30px 24px 60px}
+.hello{font-family:var(--disp);font-weight:800;font-size:1.9rem;line-height:1.1;margin:0 0 6px}
+.hello .gr{background:linear-gradient(120deg,var(--acc),var(--gl));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--mut);margin:0 0 26px}
+.phone{display:flex;justify-content:center;padding:30px 16px 60px}
+.phone iframe{width:390px;height:844px;border:10px solid #1b1224;border-radius:44px;background:#0a0014;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.mail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 16px 60px}
+.mail .sujet{max-width:640px;width:100%;background:#fff;color:#241A2E;border-radius:12px;padding:12px 16px;font-size:.9rem}
+.mail .sujet span{color:#6B6076}
+.mail iframe{width:640px;max-width:100%;height:2500px;border:0;border-radius:14px;background:#F4F1F8}
+.mail-tel{display:flex;gap:6px}
+.vide{max-width:560px;margin:80px auto;text-align:center;color:var(--mut)}
+body.tel .bar{display:none}
+body.tel .wrap{padding:18px 14px 40px}
+body.tel .hello{font-size:1.5rem}
+</style>
+</head>
+<body>
+<div class="pagebg"></div>
+<div class="bar">
+  <span class="tag">Aperçu</span><b id="titre">Radar</b>
+  <div class="tabs" role="tablist">
+    <button type="button" class="on" data-v="ordi">💻 Ordinateur</button>
+    <button type="button" data-v="tel">📱 Téléphone</button>
+    <button type="button" data-v="mail">✉️ E-mail</button>
+  </div>
+  <p class="note">Exactement la mise en forme que verra le client — avec tes corrections, même pas encore enregistrées. Rien n'est envoyé.</p>
+</div>
+
+<div class="vue on" id="v-ordi"><div class="wrap"><h1 class="hello">Bonjour <span class="gr" id="prenom"></span></h1><p class="sub" id="commerce"></p><div id="radar-body"></div></div></div>
+<div class="vue" id="v-tel"><div class="phone"><iframe id="ifr-tel" title="Aperçu téléphone"></iframe></div></div>
+<div class="vue" id="v-mail"><div class="mail">
+  <div class="mail-tel tabs" style="margin:0"><button type="button" class="on" data-w="640">Ordinateur</button><button type="button" data-w="390">Téléphone</button></div>
+  <div class="sujet"><span>Objet :</span> <b id="mail-sujet"></b></div>
+  <iframe id="ifr-mail" title="Aperçu e-mail" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+  <p id="mail-err" class="note" style="text-align:center"></p>
+</div></div>
+
+<script>
+(function(){
+  var g=function(id){ return document.getElementById(id); };
+  var A=null; try{ A=JSON.parse(localStorage.getItem('dwt_radar_apercu')||'null'); }catch(e){}
+  var tel = /[?&]vue=tel\b/.test(location.search);
+  if(tel) document.body.classList.add('tel');
+  if(!A || !A.contenu){ document.body.innerHTML='<div class="pagebg"></div><p class="vide">Aucun aperçu à afficher. Ouvre-le depuis le dashboard (onglet Radar → « Aperçu client »).</p>'; return; }
+  g('titre').textContent = 'Radar · ' + (A.commerce || 'client');
+  g('prenom').textContent = A.prenom || '';
+  g('commerce').textContent = A.commerce || '';
+  RadarView.render(g('radar-body'), [{ semaine:A.semaine, contenu:A.contenu }], 0);
+  if(tel) return;
+  // onglets
+  document.querySelectorAll('.bar .tabs button').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('.bar .tabs button').forEach(function(x){ x.classList.toggle('on', x===b); });
+      document.querySelectorAll('.vue').forEach(function(v){ v.classList.toggle('on', v.id==='v-'+b.dataset.v); });
+      if(b.dataset.v==='tel' && !g('ifr-tel').src) g('ifr-tel').src='radar-apercu.html?vue=tel';
+    };
+  });
+  // e-mail (HTML fabriqué par le Worker, le même que celui envoyé)
+  if(A.email && A.email.html){ g('ifr-mail').srcdoc = A.email.html; g('mail-sujet').textContent = A.email.sujet || ''; }
+  else g('mail-err').textContent = A.email_err ? 'Aperçu e-mail indisponible : ' + A.email_err : 'Aperçu e-mail indisponible.';
+  document.querySelectorAll('.mail-tel button').forEach(function(b){
+    b.onclick=function(){ document.querySelectorAll('.mail-tel button').forEach(function(x){ x.classList.toggle('on', x===b); }); var f=g('ifr-mail'); f.style.width=b.dataset.w+'px'; f.style.height=(b.dataset.w==='390'?3800:2500)+'px'; };
+  });
+})();
+</script>
+</body>
+</html>
