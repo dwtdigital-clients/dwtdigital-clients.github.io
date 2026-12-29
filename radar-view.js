@@ -59,6 +59,8 @@
     '.rd-p-h b{font-family:var(--disp);font-weight:800;font-size:1rem;color:var(--ink)}',
     '.rd-p-h span{font-size:.78rem;font-weight:600;color:var(--gl)}',
     '.card.rd-p p{margin:6px 0 0;font-size:.88rem;line-height:1.5}',
+    '.rd-ag{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}',
+    '.rd-ag a{font-size:.8rem;font-weight:700;color:var(--acc);text-decoration:none}',
     '.rd-src{margin-top:22px;font-size:.8rem;color:var(--mut);line-height:1.8}',
     '.rd-src a{color:var(--acc);text-decoration:none}',
     '@media(max-width:700px){.rd-i-body{grid-template-columns:110px 1fr;gap:14px;padding:14px}.rd-acc{font-size:1.08rem}.rd-plans{grid-template-columns:1fr}.rd-plans li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px}.rd-plans li::before{margin:0;flex:none}.rd-stat{font-size:1.85rem}.card.rd-t,.card.rd-chez{grid-template-columns:84px 1fr;gap:12px 14px}}',
@@ -95,6 +97,14 @@
     return url(lien) ? '<a class="rd-th" href="' + esc(lien) + '" target="_blank" rel="noopener" title="Voir la vidéo">' + inner + b + '</a>' : '<div class="rd-th">' + inner + b + '</div>';
   }
 
+  // Liens « Ajouter à mon agenda » (fêtes à prévoir) : .ics servi par le Worker, ou Google Agenda
+  function agenda(id, a) {
+    if (!/^[0-9a-f-]{36}$/i.test(String(id || '')) || !/^\d{4}-\d{2}-\d{2}$/.test(String(a && a.date || ''))) return null;
+    var d1 = a.date.replace(/-/g, ''), d2 = new Date(Date.parse(a.date + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+    return { ics: 'https://dwt-admin.darellwilliampro1.workers.dev/radar/agenda?r=' + id + '&d=' + a.date,
+      google: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(a.evenement + ' — vidéo à préparer') + '&dates=' + d1 + '/' + d2 + '&details=' + encodeURIComponent(String(a.conseil || '') + '\n\nIdée du Radar tendances — DWT Digital') };
+  }
+
   // list = [{semaine, contenu}], k = index affiché, onSelect = nom d'une fonction globale (historique), ou rien
   function render(el, list, k, onSelect) {
     injecte();
@@ -113,7 +123,9 @@
           (plus ? '<details class="rd-more"><summary>Plus de détails</summary>' + plus + '</details>' : '') + '</div></div></div>';
       }).join('') + '</div>' +
       ((c.a_prevoir || []).length ? '<div class="rd-lbl">📅 À prévoir</div><div class="rd-prev">' + c.a_prevoir.map(function (a) {
-        return '<div class="card rd-p"><div class="rd-p-h"><b>' + esc(a.evenement) + '</b><span>' + esc(a.quand) + '</span></div><p>' + esc(a.conseil) + '</p></div>';
+        var lk = agenda(x.id, a);
+        return '<div class="card rd-p"><div class="rd-p-h"><b>' + esc(a.evenement) + '</b><span>' + esc(a.quand) + '</span></div><p>' + esc(a.conseil) + '</p>' +
+          (lk ? '<div class="rd-ag"><a href="' + esc(lk.ics) + '">＋ Ajouter à mon agenda</a><a href="' + esc(lk.google) + '" target="_blank" rel="noopener">Google Agenda</a></div>' : '') + '</div>';
       }).join('') + '</div>' : '') +
       '<div class="rd-lbl">📈 Ce qui marche en ce moment</div><div class="rd-tends">' + (c.tendances || []).map(function (t) {
         var haut = t.badge ? '<div>' + stat(t.badge) + '</div>' : '<div class="rd-t-cal">' + esc(t.titre) + '</div>';
