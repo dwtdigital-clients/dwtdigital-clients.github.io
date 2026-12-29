@@ -540,5 +540,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 })();
 </script>
   <script src="/tracker.js" defer></script>
+<script>
+/* message prérempli depuis le configurateur de la page Offres */
+(function(){var p=new URLSearchParams(location.search).get("projet"),m=document.getElementById("message");if(p&&m&&!m.value)m.value=p.slice(0,900);})();
+</script>
 </body>
 </html>

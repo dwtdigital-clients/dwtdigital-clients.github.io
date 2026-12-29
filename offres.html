@@ -492,23 +492,117 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .sv-price{font-family:var(--disp);font-weight:800;font-size:1.25rem;color:#fff;}
 .sv-price small{font-family:var(--body);font-weight:400;font-size:.72rem;color:rgba(246,241,250,.55);}
 /* mockup navigateur */
-/* tarifs du site, ligne par ligne */
-.sp{scroll-margin-top:110px;margin-top:56px;padding:34px 36px 30px;border-radius:22px;}
-.sp h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.2;color:#fff;}
-.sp-row{display:grid;grid-template-columns:1fr auto;gap:4px 28px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12);}
-.sp-row b{color:#fff;font-weight:600;font-size:1rem;}
-.sp-row p{grid-column:1;color:rgba(246,241,250,.74);font-size:.88rem;max-width:66ch;}
-.sp-prix{font-family:var(--disp);font-weight:800;font-size:1.2rem;color:var(--gl);white-space:nowrap;text-align:right;}
-.sp-prix small{font-family:var(--body);font-weight:400;font-size:.74rem;color:rgba(246,241,250,.7);}
-.sp details{grid-column:1/-1;margin-top:8px;}
-.sp summary{cursor:pointer;color:#d49bff;font-size:.88rem;font-weight:600;padding:8px 0;}
-.sp summary:focus-visible{outline:2px solid #d49bff;outline-offset:3px;border-radius:4px;}
-.sp-det{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;padding:12px 0 6px;}
-.sp-det li{font-size:.86rem;color:rgba(246,241,250,.74);}
-.sp-det li b{display:block;font-size:.9rem;}
-.sp .sp-hors{margin-top:12px;font-size:.84rem;color:rgba(246,241,250,.74);}
-.sp-foot{margin-top:18px;font-size:.84rem;color:rgba(246,241,250,.7);}
-@media(max-width:640px){.sp{padding:26px 20px 22px;margin-top:38px;}.sp-det{grid-template-columns:1fr;}.sp-row{gap:4px 14px;}.sp-row p{grid-column:1/-1;}}
+/*CF0*/
+/* configurateur de site : aperçu qui fonctionne + prix en direct */
+.cf{scroll-margin-top:110px;margin-top:56px;border-radius:24px;padding:34px 36px 0;}
+.cf h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;color:#fff;}
+.cf-intro{color:rgba(246,241,250,.78);margin-top:8px;max-width:56ch;}
+.cf button{font-family:inherit;cursor:pointer;}
+.cf button:focus-visible,.cf summary:focus-visible,.cf a:focus-visible{outline:2px solid #d49bff;outline-offset:3px;}
+.cf-metiers{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 24px;}
+.cf-metiers button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:none;color:#fff;font-size:.9rem;font-weight:500;}
+.cf-metiers button:hover{border-color:#d49bff;}
+.cf-metiers button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--vdd);font-weight:600;}
+.cf-corps{display:grid;grid-template-columns:minmax(270px,.62fr) minmax(0,1fr);gap:28px;align-items:start;}
+.cf-options{display:grid;gap:8px;}
+.cf-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:70px;padding:10px 16px;border-radius:14px;border:1px solid transparent;background:rgba(255,255,255,.06);color:#fff;text-align:left;font-size:.95rem;font-weight:600;line-height:1.3;transition:background .2s,border-color .2s;}
+.cf-opt:hover{background:rgba(255,255,255,.11);}
+.cf-opt[aria-pressed=true]{background:rgba(123,31,162,.42);border-color:#d49bff;}
+.cf-opt .px{font-weight:600;color:rgba(246,241,250,.8);white-space:nowrap;font-size:.9rem;}
+.cf-opt.pris .px{color:var(--gl);}
+.cf-opt.pris .px::before{content:"✓ ";}
+.cf-scene{min-width:0;}
+
+.cf-site{--c:#5b3a1e;--f:#fff6dc;--a:#f2b632;--mf:Georgia,serif;background:#fff;color:#2a2a2e;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.75);}
+.cf-url{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#e9e7ee;font-size:.74rem;color:#55505f;}
+.cf-url i{width:9px;height:9px;border-radius:50%;background:#c3bfcd;}
+.cf-url span{margin:0 auto;padding-right:36px;}
+.cf-nav{display:flex;align-items:center;gap:4px;padding:8px 14px;border-bottom:1px solid #ecebf0;overflow-x:auto;scrollbar-width:none;}
+.cf-nav b{font-family:var(--mf);color:var(--c);font-size:1.05rem;margin:0 auto 0 -14px;padding:6px 12px 6px 14px;white-space:nowrap;position:sticky;left:-14px;background:#fff;}
+.cf-nav button{border:0;background:none;color:#4a4752;font-size:.8rem;min-height:36px;padding:0 9px;border-radius:8px;white-space:nowrap;}
+.cf-nav button:hover{background:#f3f1f6;}
+.cf-nav button.ici{background:var(--c);color:#fff;}
+.cf-nav button.neuf:not(.ici){box-shadow:inset 0 0 0 1.5px var(--c);color:var(--c);font-weight:600;}
+.cf-page{height:372px;overflow:auto;padding:22px 24px;animation:cfin .3s ease both;}
+@keyframes cfin{from{opacity:0;transform:translateY(8px)}}
+.cf-page h4{font-family:var(--mf);font-size:1.6rem;line-height:1.15;color:var(--c);margin-bottom:8px;}
+.cf-page p{font-size:.92rem;line-height:1.55;color:#4a4752;}
+.cf-page .hero{margin:-22px -24px 18px;padding:46px 24px 40px;background:var(--f);}
+.cf-page .hero h4{font-size:clamp(1.7rem,4vw,2.4rem);max-width:13ch;}
+.cf-page .go,.cf-page .ch{border-radius:10px;min-height:44px;padding:0 16px;font-size:.88rem;font-weight:600;}
+.cf-page .go{border:0;background:var(--c);color:#fff;}
+.cf-page .go[disabled]{opacity:.45;cursor:not-allowed;}
+.cf-page .ch{border:1.5px solid #cfccd8;background:#fff;color:#2a2a2e;}
+.cf-page .ch:hover:not([disabled]){border-color:var(--c);}
+.cf-page .ch[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;}
+.cf-page .ch[disabled]{background:repeating-linear-gradient(45deg,#f1eff4 0 5px,#fff 5px 10px);color:#6d6878;cursor:not-allowed;}
+.cf-page button:focus-visible{outline-color:var(--c);}
+.cf-page .rg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px;}
+.cf-page .q{font-weight:600;color:#2a2a2e;font-size:.88rem;}
+.cf-page ul{list-style:none;padding:0;}
+.cf-page li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid #ecebf0;font-size:.92rem;}
+.cf-page .img{height:120px;border-radius:12px;background:var(--f);display:grid;place-items:center;color:var(--c);margin-bottom:14px;}
+.cf-page .img svg{width:62px;height:62px;}
+.cf-page .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.cf-page .gal div{height:92px;border-radius:10px;background:var(--f);color:var(--c);display:flex;align-items:flex-end;padding:9px 10px;font-size:.78rem;font-weight:600;line-height:1.2;animation:cfin .3s ease both;}
+.cf-page .gal div:nth-child(3n+2){background:var(--a);color:#231a10;}
+.cf-page .gal div:nth-child(4n+3){background:var(--c);color:#fff;}
+.cf-page .st{display:flex;align-items:center;gap:6px;}
+.cf-page .st button{width:40px;height:40px;border-radius:10px;border:1.5px solid #cfccd8;background:#fff;color:#2a2a2e;font-size:1.1rem;}
+.cf-page .st b{min-width:22px;text-align:center;}
+.cf-page .tt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 14px;padding:12px 14px;border-radius:12px;background:var(--f);}
+.cf-page .tt b{font-size:1.35rem;color:var(--c);white-space:nowrap;}
+.cf-page .tt .dr{display:flex;align-items:center;gap:14px;}
+.cf-page ul+.q{margin-top:12px;}
+.cf-page .mail{border:1px solid #dcd9e3;border-radius:12px;overflow:hidden;margin:12px 0 14px;}
+.cf-page .mail b{display:block;padding:11px 14px;background:#f3f1f6;font-size:.88rem;}
+.cf-page .mail p{padding:12px 14px;white-space:pre-line;}
+.cf-page .bul{background:#e7f6da;border-radius:14px 14px 4px 14px;padding:12px 14px;margin:0 0 12px auto;max-width:300px;font-size:.9rem;color:#23320f;}
+
+.cf-fiche{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;padding:20px 2px 26px;}
+.cf-fiche p{color:rgba(246,241,250,.86);font-size:.95rem;max-width:52ch;}
+.cf-fiche .diff{color:#d49bff;font-size:.88rem;margin-top:4px;}
+.cf-add{min-height:50px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:var(--vdd);font-weight:600;font-size:.95rem;white-space:nowrap;}
+.cf-add:hover{background:#eadcf5;}
+.cf-add.off{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);}
+.cf-qte{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600;white-space:nowrap;}
+.cf-qte button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:1.25rem;}
+.cf-fiche .inclus{color:var(--gl);font-weight:600;white-space:nowrap;}
+.cf-fiche details{grid-column:1/-1;}
+.cf-fiche summary{cursor:pointer;color:#d49bff;font-weight:600;font-size:.9rem;padding:8px 0;}
+.cf-fiche details ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;padding:8px 0 4px;list-style:none;}
+.cf-fiche details li{font-size:.88rem;color:rgba(246,241,250,.8);}
+.cf-fiche details p{font-size:.86rem;margin-top:8px;}
+
+.cf-suite{display:none;}
+.cf-total{position:sticky;bottom:0;z-index:5;margin:0 -36px;padding:16px 36px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 28px;align-items:center;background:#1d0a2b;border-top:1px solid rgba(255,255,255,.14);border-radius:0 0 24px 24px;}
+.cf-somme{font-family:var(--disp);font-weight:800;font-size:1.75rem;color:var(--gl);white-space:nowrap;}
+.cf-somme small{display:block;font-family:var(--body);font-weight:500;font-size:.8rem;color:rgba(246,241,250,.8);}
+.cf-recap{color:rgba(246,241,250,.8);font-size:.88rem;}
+.cf-total .btn{padding:14px 26px;font-size:.95rem;}
+.cf-note{margin-top:14px;font-size:.84rem;color:rgba(246,241,250,.72);}
+@media(max-width:880px){
+  .cf{padding:26px 16px 0;}
+  .cf-corps{grid-template-columns:minmax(0,1fr);gap:16px;}
+  .cf-options{grid-template-columns:1fr 1fr;}
+  .cf-opt{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:9px 13px;font-size:.88rem;}
+  .cf-opt .px{font-size:.84rem;}
+  .cf-metiers{margin:18px 0 16px;}
+  .cf-opt{min-height:62px;}
+  .cf-page .tt{padding:10px 12px;font-size:.86rem;}
+  .cf-suite{display:block;width:100%;min-height:46px;border:0;background:none;color:#d49bff;font-weight:600;font-size:.92rem;}
+  .cf-page{height:clamp(320px,calc(100svh - 290px),436px);padding:18px 16px;}
+  .cf-page .hero{margin:-18px -16px 16px;padding:34px 16px 28px;}
+  .cf-fiche{grid-template-columns:minmax(0,1fr);}
+  .cf-fiche details ul{grid-template-columns:1fr;}
+  .cf-add{width:100%;}
+  .cf-total{margin:0 -16px;padding:12px 16px;grid-template-columns:1fr auto;}
+  .cf-recap{display:none;}
+  .cf-somme{font-size:1.45rem;}
+  .cf-total .btn{padding:13px 16px;font-size:.86rem;justify-content:center;text-align:center;}
+}
+@media(prefers-reduced-motion:reduce){.cf-page,.cf-page .gal div{animation:none;}}
+/*CF1*/
 .sv-mock{border-radius:18px;overflow:hidden;}
 .sv-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);}
 .sv-dot{width:11px;height:11px;border-radius:50%;}
@@ -761,35 +855,37 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
         <div class="sv-foot"><span class="b1">Horaires</span><span class="b1">La carte</span><span class="b2">Nous trouver</span></div>
       </div>
     </div>
-    <div class="sp glass-d reveal" id="tarifs-site">
-      <h3>Ce que coûte votre site, ligne par ligne</h3>
-      <div class="sp-row"><b>Site vitrine, jusqu'à 4 pages</b><span class="sp-prix">690&nbsp;€</span>
-        <p>Design et textes propres à votre commerce, version téléphone, formulaire de contact, référencement de base, mise en ligne et lien de votre fiche Google mis à jour.</p></div>
-      <div class="sp-row"><b>Page en plus</b><span class="sp-prix">90&nbsp;€</span>
-        <p>Une page de texte et de photos, dans le même style.</p></div>
-      <div class="sp-row"><b>Page en plus travaillée</b><span class="sp-prix">150&nbsp;€</span>
-        <p>Une galerie, une carte ou un catalogue à organiser.</p></div>
-      <div class="sp-row"><b>Demande de rendez-vous</b><span class="sp-prix">190&nbsp;€</span>
-        <p>Votre client choisit son besoin et un créneau dans vos horaires. Vous confirmez.</p></div>
-      <div class="sp-row"><b>Commande sur mesure</b><span class="sp-prix">490&nbsp;€</span>
-        <p>Le formulaire prend la commande à votre place, avec vos règles et vos prix, même quand vous êtes fermé.</p>
-        <details open><summary>Ce qui est compris</summary>
-          <ul class="sp-det">
-            <li><b>Vos produits et leurs options</b>Tailles, parfums, finitions : seules les questions utiles s'affichent.</li>
-            <li><b>Le prix calculé en direct</b>Jusqu'à 20 tarifs. Le total change à chaque choix du client.</li>
-            <li><b>Vos offres appliquées toutes seules</b>Par exemple « 3 achetés, le 4<sup>e</sup> offert ».</li>
-            <li><b>Plusieurs articles par commande</b>Jusqu'à 6, chacun avec ses propres options.</li>
-            <li><b>Un calendrier qui suit vos règles</b>Délai de préparation par produit et jours de fermeture bloqués.</li>
-            <li><b>Livraison ou retrait</b>L'adresse est demandée si besoin, le seuil de livraison offerte s'affiche.</li>
-            <li><b>Des demandes complètes</b>Oublis signalés au client, filtre anti-spam, accord RGPD et conditions de vente.</li>
-            <li><b>Tout arrive chez vous</b>Un email détaillé par commande, et une copie archivée.</li>
-          </ul>
-          <p class="sp-hors">Non compris, sur devis : paiement en ligne, gestion du stock, agenda en temps réel, rappels par SMS.</p>
-        </details></div>
-      <div class="sp-row"><b>Entretien, sans pack</b><span class="sp-prix">39&nbsp;€ <small>/mois</small></span>
-        <p>Hébergement, renouvellement du nom de domaine, sécurité et 2 petites modifications par mois. Sans engagement.</p></div>
-      <p class="sp-foot">TVA non applicable, art. 293 B du CGI : le prix affiché est le prix à payer. Achat du nom de domaine en plus, selon le nom choisi.</p>
+<!--CF0-->
+    <div class="cf glass-d reveal" id="tarifs-site">
+      <h3>Composez votre site</h3>
+      <p class="cf-intro">Choisissez votre métier, touchez une option : elle fonctionne vraiment dans l'exemple. Ajoutez-la seulement si elle vous plaît.</p>
+      <div class="cf-metiers" id="cfMetiers" role="group" aria-label="Votre métier"></div>
+      <div class="cf-corps">
+        <div class="cf-options" id="cfOptions" role="group" aria-label="Options du site">
+          <button type="button" class="cf-opt" data-o="base">Site 4 pages<span class="px">690&nbsp;€</span></button>
+          <button type="button" class="cf-opt" data-o="page">Page en plus<span class="px">90&nbsp;€</span></button>
+          <button type="button" class="cf-opt" data-o="galerie">Page travaillée<span class="px">150&nbsp;€</span></button>
+          <button type="button" class="cf-opt" data-o="rdv">Demande de rendez-vous<span class="px">190&nbsp;€</span></button>
+          <button type="button" class="cf-opt" data-o="commande">Commande sur mesure<span class="px">490&nbsp;€</span></button>
+          <button type="button" class="cf-opt" data-o="entretien">Entretien<span class="px">39&nbsp;€/mois</span></button>
+        </div>
+        <div class="cf-scene">
+          <div class="cf-site" id="cfSite">
+            <div class="cf-url"><i></i><i></i><i></i><span id="cfUrl"></span></div>
+            <div class="cf-nav" id="cfNav"></div>
+            <div class="cf-page" id="cfPage" tabindex="0" role="region" aria-label="Aperçu du site d'exemple"></div>
+          </div>
+          <div class="cf-fiche" id="cfFiche"></div>
+        </div>
+      </div>
+      <div class="cf-total">
+        <div class="cf-somme" id="cfSomme" aria-live="polite"></div>
+        <p class="cf-recap" id="cfRecap"></p>
+        <a class="btn btn-primary" id="cfDevis" href="contact.html">Demander ce devis</a>
+      </div>
     </div>
+    <p class="cf-note">Commerces et prix de l'aperçu inventés pour l'exemple. TVA non applicable, art. 293 B du CGI : le total est le prix à payer. Achat du nom de domaine en plus, selon le nom choisi.</p>
+<!--CF1-->
   </div>
 </section>
 
@@ -1716,5 +1812,139 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 })();
 </script>
   <script src="/tracker.js" defer></script>
+<script>
+//CFJ0
+/* ═══ CONFIGURATEUR DE SITE ═══ */
+(function(){
+  var $=function(i){return document.getElementById(i);}; if(!$("cfPage")) return;
+  var NB="\u00a0";
+  var OPT={
+    base:{n:"Site 4 pages",p:690,t:"Tout ce qu'il faut pour être trouvé et choisi : design et textes à votre image, version téléphone, mise en ligne, lien de votre fiche Google. Cliquez dans le menu pour visiter."},
+    page:{n:"Page en plus",p:90,max:8,t:"Une page à lire : un texte et une photo, pour raconter quelque chose que l'accueil ne peut pas dire."},
+    galerie:{n:"Page travaillée",p:150,max:8,t:"Une page à explorer : le visiteur trie et trouve ce qui l'intéresse. Essayez les filtres.",d:"La différence avec une page simple : il y a quelque chose à organiser et à manipuler."},
+    rdv:{n:"Demande de rendez-vous",p:190,max:1,t:"Votre client choisit son besoin et son créneau. Vous recevez tout par email et vous confirmez. Faites le test."},
+    commande:{n:"Commande sur mesure",p:490,max:1,t:"Le site prend la commande à votre place, avec vos prix, vos offres et vos jours de fermeture. Mettez 4 articles pour voir.",
+      l:["Vos produits et leurs options","Le prix calculé en direct, jusqu'à 20 tarifs","Vos offres appliquées toutes seules","Jusqu'à 6 articles différents par commande","Délais de préparation et fermetures bloqués","Livraison ou retrait","Oublis signalés, anti-spam, accord RGPD et CGV","Email détaillé et copie archivée"]},
+    entretien:{n:"Entretien",p:39,max:1,mois:true,t:"Vous nous écrivez, on s'en occupe. Hébergement, renouvellement du nom de domaine, sécurité et 2 petites modifications par mois. Sans engagement, et inclus si vous prenez un pack."}
+  };
+  var S='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var M={
+    boulangerie:{l:"Boulangerie",n:"Chez Nina",u:"votre-boulangerie.fr",c:"#6b3d14",f:"#fdeec4",a:"#f2b632",mf:"Georgia,serif",
+      h:"Le pain sort du four à 7 h",s:"Farines françaises, levain maison.",b:"Voir nos pains",m:"Nos pains",i:["Tradition","Pain de seigle","Brioche au beurre","Tarte du jour"],hi:"Nina a repris le fournil de son quartier. Elle pétrit chaque nuit et connaît ses clients par leur prénom.",o:"Mardi au samedi, 7 h à 19 h",
+      p:["Nos farines","Elles viennent de deux moulins. Voici comment on les choisit, et pourquoi votre pain se garde mieux."],g:["Nos gâteaux","Mariage","Anniversaire",["Pièce montée","Gâteau licorne","Nude cake","Fraisier","Wedding cake","Number cake"]],
+      r:["Goûter les gâteaux","Parler d'un mariage"],k:[["Fraisier individuel",5],["Éclair au café",4]],ic:'<path d="M8 38c0-14 10-22 24-22s24 8 24 22c0 7-6 10-24 10S8 45 8 38zM22 24l6 9M33 22l6 9M44 25l5 8"/>'},
+    restaurant:{l:"Restaurant",n:"Le Quatorze",u:"votre-restaurant.fr",c:"#17493c",f:"#dcebe2",a:"#e98b6d",mf:"Georgia,serif",
+      h:"La carte change chaque semaine",s:"Cuisine de marché, 30 couverts.",b:"Voir la carte",m:"La carte",i:["Œuf mayo, herbes fraîches","Bavette, frites maison","Risotto aux champignons","Mousse au chocolat"],hi:"Deux cuisiniers, une petite salle, et des producteurs que l'on peut vous citer un par un.",o:"Mardi au samedi, midi et soir",
+      p:["Privatiser la salle","Anniversaire, repas d'équipe : jusqu'à 30 personnes. On vous explique comment ça se passe."],g:["Nos plats en photos","Entrées","Desserts",["Œuf mayo","Tarte citron","Velouté","Paris-brest","Poireaux","Crème brûlée"]],
+      r:["Table pour 2","Table pour 4"],k:[["Burger maison",14],["Salade du marché",12]],ic:'<path d="M20 8v18M14 8v12a6 6 0 0 0 12 0V8M20 26v30M46 8c-7 4-9 14-7 24h7zM46 8v48"/>'},
+    coiffeur:{l:"Coiffeur",n:"Atelier Lou",u:"votre-salon.fr",c:"#7a2348",f:"#f8dfe7",a:"#e7b7c8",mf:"Poppins,sans-serif",
+      h:"Une coupe qui tient sans effort",s:"On prend le temps de vous écouter.",b:"Voir les prestations",m:"Prestations",i:["Coupe et brushing","Couleur végétale","Balayage","Coupe enfant"],hi:"Lou a ouvert un petit salon de trois fauteuils pour ne jamais courir d'une cliente à l'autre.",o:"Mardi au samedi, 9 h à 19 h",
+      p:["Couleur végétale","Ce que ça change pour vos cheveux, combien de temps ça tient, et à qui on le conseille."],g:["Nos réalisations","Coupes","Couleurs",["Carré court","Balayage miel","Frange","Cuivré","Dégradé","Blond froid"]],
+      r:["Coupe","Couleur"],k:[["Shampoing doux",16],["Masque réparateur",22]],ic:'<circle cx="16" cy="48" r="8"/><circle cx="48" cy="48" r="8"/><path d="M21 42 46 8M43 42 18 8"/>'},
+    garage:{l:"Garage",n:"Garage Moreau",u:"votre-garage.fr",c:"#1c3f73",f:"#dfe8f4",a:"#f0c23b",mf:"'Arial Narrow',Arial,sans-serif",
+      h:"Réparé, expliqué, rendu le soir",s:"Toutes marques. Devis avant travaux.",b:"Voir les services",m:"Services",i:["Vidange et révision","Pneus et équilibrage","Freins","Diagnostic"],hi:"Un atelier familial où l'on vous montre la pièce usée avant de la changer.",o:"Lundi au vendredi, 8 h à 18 h",
+      p:["Préparer son contrôle technique","Les points à vérifier avant d'y aller, et ce que l'on peut régler pour vous le jour même."],g:["Voitures d'occasion","Citadines","Familiales",["Citadine essence","Break diesel","Citadine hybride","SUV compact","Mini citadine","Monospace"]],
+      r:["Changer mes pneus","Faire une révision"],k:[["Balais d'essuie-glace",18],["Tapis de sol",25]],ic:'<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="8"/><path d="M32 10v14M32 40v14M10 32h14M40 32h14"/>'}
+  };
+  var m="boulangerie",vue="base",sous=0,q={base:1,page:0,galerie:0,rdv:0,commande:0,entretien:0},E;
+  function raz(){E={f:0,b:0,h:-1,rok:false,k:[1,0],j:1,cok:false,maj:false};}
+  raz();
+  function eur(n){return String(n).replace(/\B(?=(\d{3})+$)/g,NB)+NB+"€";}
+  function ch(k,v,t,on,dis){return '<button type="button" class="ch" data-f="'+k+v+'" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+!!on+'"'+(dis?" disabled":"")+'>'+t+'</button>';}
+  function go(k,t,dis){return '<button type="button" class="go" data-f="'+k+'" data-k="'+k+'" data-v="0"'+(dis?" disabled":"")+'>'+t+'</button>';}
+  function mail(o,c){return '<h4>Voici ce que vous recevez</h4><div class="mail" role="status"><b>'+o+'</b><p>'+c+'</p></div><button type="button" class="ch" data-f="raz" data-k="raz" data-v="0">Recommencer</button>';}
+  function panier(d){
+    var pus=[],t=0;d.k.forEach(function(x,i){for(var n=0;n<E.k[i];n++){pus.push(x[1]);t+=x[1];}});
+    pus.sort(function(a,b){return a-b;});var off=0;for(var n=0;n<Math.floor(pus.length/4);n++) off+=pus[n];
+    return {nb:pus.length,off:off,t:t-off};
+  }
+  var J=["Jeudi","Vendredi","Samedi","Dimanche"],H=["9 h","11 h","14 h 30","16 h"];
+  var V={
+    base:function(d){
+      if(sous===1) return '<h4>'+d.m+'</h4><ul>'+d.i.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>';
+      if(sous===2) return '<div class="img">'+S+d.ic+'</svg></div><h4>Notre histoire</h4><p>'+d.hi+'</p>';
+      if(sous===3) return '<h4>Nous trouver</h4><ul><li>Horaires<b>'+d.o+'</b></li><li>Adresse<b>12 rue de l\'Exemple</b></li><li>Téléphone<b>Appel en un clic</b></li><li>Une question ?<b>Formulaire de contact</b></li></ul>';
+      return '<div class="hero"><h4>'+d.h+'</h4><p style="margin-bottom:18px">'+d.s+'</p><button type="button" class="go" data-f="nav" data-k="nav" data-v="1">'+d.b+'</button></div><p><b>Ouvert</b> · '+d.o+'</p>';
+    },
+    page:function(d){return '<div class="img">'+S+d.ic+'</svg></div><h4>'+d.p[0]+'</h4><p>'+d.p[1]+'</p>';},
+    galerie:function(d){
+      var g=d.g;return '<h4>'+g[0]+'</h4><div class="rg">'+["Tout",g[1],g[2]].map(function(x,i){return ch("f",i,x,E.f===i);}).join("")+'</div><div class="gal">'+
+        g[3].filter(function(x,i){return !E.f||i%2===E.f-1;}).map(function(x){return '<div>'+x+'</div>';}).join("")+'</div>';
+    },
+    rdv:function(d){
+      if(E.rok) return mail("Nouvelle demande : "+d.r[E.b],"Julie souhaite venir vendredi à "+H[E.h]+".\nBesoin : "+d.r[E.b]+"\n\nÀ vous de confirmer, par téléphone ou par email.");
+      return '<h4>Prendre rendez-vous</h4><p class="q">Pour quoi ?</p><div class="rg">'+d.r.map(function(x,i){return ch("b",i,x,E.b===i);}).join("")+
+        '</div><p class="q">Vendredi, à quelle heure ?</p><div class="rg">'+H.map(function(x,i){return ch("h",i,x,E.h===i);}).join("")+'</div>'+go("rok",E.h<0?"Choisissez une heure":"Demander "+H[E.h],E.h<0);
+    },
+    commande:function(d){
+      var t=panier(d);
+      if(E.cok) return mail("Nouvelle commande : "+eur(t.t),"Julie, retrait "+J[E.j].toLowerCase()+".\n"+d.k.map(function(x,i){return E.k[i]?E.k[i]+" × "+x[0]+"\n":"";}).join("")+(t.off?"Offre appliquée : −"+eur(t.off)+"\n":"")+"Total : "+eur(t.t));
+      return '<h4>Commander</h4><ul>'+d.k.map(function(x,i){return '<li><span>'+x[0]+'<br><small>'+eur(x[1])+'</small></span><span class="st"><button type="button" data-f="m'+i+'" data-k="moins" data-v="'+i+'" aria-label="Retirer : '+x[0]+'">−</button><b>'+E.k[i]+'</b><button type="button" data-f="p'+i+'" data-k="plus" data-v="'+i+'" aria-label="Ajouter : '+x[0]+'">+</button></span></li>';}).join("")+
+        '</ul><p class="q">Quel jour ?</p><div class="rg">'+J.map(function(x,i){return ch("j",i,x+(i===0?" (trop tôt)":i===3?" (fermé)":""),E.j===i,i===0||i===3);}).join("")+
+        '</div><div class="tt"><span>'+(t.off?"Offre appliquée : 1 offert":t.nb===3?"Encore 1, et il est offert":"3 achetés, le 4e offert")+'</span><span class="dr"><b>'+eur(t.t)+'</b>'+go("cok","Commander",!t.nb)+'</span></div>';
+    },
+    entretien:function(d){
+      return '<p class="bul">Bonjour, on ferme à 17 h ce samedi. Vous pouvez le mettre sur le site ?</p>'+(E.maj?"":go("maj","Envoyer la demande"))+
+        '<div class="tt" style="margin-top:18px" role="status"><span>Sur votre site</span><b style="font-size:1.05rem">'+(E.maj?"Samedi : 17 h ✓":"Samedi : 19 h")+'</b></div>'+(E.maj?'<p>C\'est en ligne. Vous n\'avez rien eu à toucher.</p>':"");
+    }
+  };
+  function nav(d){
+    var L=[["Accueil","base",0],[d.m,"base",1],["Histoire","base",2],["Contact","base",3]];
+    [["page",d.p[0]],["galerie",d.g[0]],["rdv","Réserver"],["commande","Commander"]].forEach(function(x){if(q[x[0]]||vue===x[0]) L.push([x[1],x[0],0]);});
+    return '<b>'+d.n+'</b>'+L.map(function(x){return '<button type="button" class="'+(vue===x[1]&&sous===x[2]?"ici":"")+(x[1]!=="base"?" neuf":"")+'" data-o="'+x[1]+'" data-s="'+x[2]+'">'+x[0]+'</button>';}).join("");
+  }
+  function page(anim){
+    var p=$("cfPage"),a=document.activeElement,f=p.contains(a)&&a.getAttribute("data-f"),y=p.scrollTop;
+    p.innerHTML=V[vue](M[m]);
+    if(anim){p.style.animation="none";void p.offsetWidth;p.style.animation="";p.scrollTop=0;}else p.scrollTop=y;
+    if(f){var e=p.querySelector('[data-f="'+f+'"]:not([disabled])');(e||p).focus({preventScroll:true});}
+  }
+  function total(){
+    var t=0,mo=0,r=[];
+    Object.keys(OPT).forEach(function(k){if(!q[k])return;if(OPT[k].mois)mo+=OPT[k].p;else t+=OPT[k].p*q[k];r.push((q[k]>1?q[k]+" × ":"")+OPT[k].n);});
+    $("cfSomme").innerHTML=eur(t)+'<small>'+(mo?"puis "+eur(mo)+" par mois":"en une fois")+'</small>';
+    $("cfRecap").textContent=r.join(" + ");
+    $("cfDevis").href="contact.html?projet="+encodeURIComponent("Bonjour, j'aimerais un devis pour : "+r.join(", ")+". Total estimé sur votre site : "+eur(t)+(mo?" puis "+eur(mo)+" par mois":"")+". Mon métier : "+M[m].l.toLowerCase()+".");
+  }
+  function suiv(){var k=Object.keys(OPT);return k[(k.indexOf(vue)+1)%k.length];}
+  /* téléphone : l'aperçu est sous les options, on l'amène à l'écran pour que le changement se voie */
+  function montrer(){if(matchMedia("(max-width:880px)").matches) scrollTo({top:$("cfSite").getBoundingClientRect().top+pageYOffset-92,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}
+  function fiche(){
+    var o=OPT[vue],n=q[vue],px=eur(o.p)+(o.mois?" par mois":""),act;
+    if(vue==="base") act='<span class="inclus">✓ Votre point de départ</span>';
+    else if(!n) act='<button type="button" class="cf-add" data-a="1">Ajouter pour '+px+'</button>';
+    else if(o.max>1) act='<div class="cf-qte"><button type="button" data-a="-1" aria-label="Retirer une page">−</button><span>'+n+(n>1?" pages":" page")+'</span><button type="button" data-a="1" aria-label="Ajouter une page"'+(n>=o.max?" disabled":"")+'>+</button></div>';
+    else act='<button type="button" class="cf-add off" data-a="-1">Retirer</button>';
+    $("cfFiche").innerHTML='<div><p>'+o.t+'</p>'+(o.d?'<p class="diff">'+o.d+'</p>':"")+'</div>'+act+
+      (o.l?'<details><summary>Voir les 8 points compris</summary><ul>'+o.l.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul><p>Non compris, sur devis : paiement en ligne, stock, agenda en temps réel, SMS.</p></details>':"")+
+      '<button type="button" class="cf-suite" data-suite="'+suiv()+'">Voir la suite : '+OPT[suiv()].n+'</button>';
+  }
+  function options(){
+    [].forEach.call($("cfOptions").children,function(b){var k=b.getAttribute("data-o");b.setAttribute("aria-pressed",k===vue);b.classList.toggle("pris",!!q[k]);});
+  }
+  function tout(anim){
+    var d=M[m],s=$("cfSite").style;s.setProperty("--c",d.c);s.setProperty("--f",d.f);s.setProperty("--a",d.a);s.setProperty("--mf",d.mf);
+    $("cfUrl").textContent=d.u;$("cfNav").innerHTML=nav(d);
+    var ici=$("cfNav").querySelector(".ici");if(ici) $("cfNav").scrollLeft=ici.offsetLeft-$("cfNav").offsetLeft-90;
+    page(anim);fiche();options();total();
+  }
+  function voir(o,s){vue=o;sous=s||0;tout(true);}
+  $("cfMetiers").innerHTML=Object.keys(M).map(function(k){return '<button type="button" data-m="'+k+'" aria-pressed="'+(k===m)+'">'+M[k].l+'</button>';}).join("");
+  $("cfMetiers").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;m=b.getAttribute("data-m");raz();[].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b);});tout(true);});
+  $("cfOptions").addEventListener("click",function(e){var b=e.target.closest("button");if(b){voir(b.getAttribute("data-o"));montrer();}});
+  $("cfNav").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=b.getAttribute("data-o"),s=+b.getAttribute("data-s");voir(o,s);var n=$("cfNav").querySelector(".ici");if(n)n.focus({preventScroll:true});});
+  $("cfFiche").addEventListener("click",function(e){var u=e.target.closest("[data-suite]");if(u){voir(u.getAttribute("data-suite"));montrer();$("cfFiche").querySelector("[data-suite]").focus({preventScroll:true});return;}var b=e.target.closest("[data-a]");if(!b)return;q[vue]=Math.max(0,Math.min(OPT[vue].max,q[vue]+(+b.getAttribute("data-a"))));$("cfNav").innerHTML=nav(M[m]);fiche();options();total();
+    var n=$("cfFiche").querySelector('[data-a="'+b.getAttribute("data-a")+'"]:not([disabled])')||$("cfFiche").querySelector("[data-a]");if(n)n.focus({preventScroll:true});});
+  $("cfPage").addEventListener("click",function(e){
+    var b=e.target.closest("[data-k]");if(!b||b.disabled)return;var k=b.getAttribute("data-k"),v=+b.getAttribute("data-v");
+    if(k==="nav"){voir("base",v);return;}
+    if(k==="raz")raz();else if(k==="plus")E.k[v]=Math.min(9,E.k[v]+1);else if(k==="moins")E.k[v]=Math.max(0,E.k[v]-1);
+    else if(k==="rok"||k==="cok"||k==="maj")E[k]=true;else E[k]=v;
+    page(false);if(k==="rok"||k==="cok"||k==="raz")$("cfPage").scrollTop=0;
+  });
+  tout(false);
+})();
+//CFJ1
+</script>
 </body>
 </html>
