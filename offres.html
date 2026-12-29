@@ -494,15 +494,18 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 /* mockup navigateur */
 /*CF0*/
 /* configurateur de site : aperçu qui fonctionne + prix en direct */
+.cf,.cfm{--c:#1d3bd1;--f:#e8edff;--a:#ffd24a;--courbe:cubic-bezier(.32,.72,0,1);}
 .cf{scroll-margin-top:110px;margin-top:56px;border-radius:24px;padding:34px 36px 0;}
+.cf-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-bottom:26px;}
 .cf h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;color:#fff;}
-.cf-intro{color:rgba(246,241,250,.78);margin-top:8px;max-width:56ch;}
-.cf button{font-family:inherit;cursor:pointer;}
-.cf button:focus-visible,.cf summary:focus-visible,.cf a:focus-visible{outline:2px solid #d49bff;outline-offset:3px;}
-.cf-metiers{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 24px;}
-.cf-metiers button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:none;color:#fff;font-size:.9rem;font-weight:500;}
-.cf-metiers button:hover{border-color:#d49bff;}
-.cf-metiers button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--vdd);font-weight:600;}
+.cf-intro{color:rgba(246,241,250,.78);margin-top:8px;max-width:46ch;}
+.cf-nom{flex:0 1 270px;display:grid;gap:6px;font-size:.84rem;color:rgba(246,241,250,.78);}
+.cf-nom input{width:100%;height:48px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff;font:500 1rem var(--body);}
+.cf-nom input::placeholder{color:rgba(246,241,250,.6);}
+.cf button,.cfm button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.cf :is(button,summary,a,input):focus-visible,.cfm :is(button,a):focus-visible{outline:2px solid #d49bff;outline-offset:3px;}
+.cf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.cf-cartes{display:none;}
 .cf-corps{display:grid;grid-template-columns:minmax(270px,.62fr) minmax(0,1fr);gap:28px;align-items:start;}
 .cf-options{display:grid;gap:8px;}
 .cf-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:70px;padding:10px 16px;border-radius:14px;border:1px solid transparent;background:rgba(255,255,255,.06);color:#fff;text-align:left;font-size:.95rem;font-weight:600;line-height:1.3;transition:background .2s,border-color .2s;}
@@ -512,96 +515,181 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .cf-opt.pris .px{color:var(--gl);}
 .cf-opt.pris .px::before{content:"✓ ";}
 .cf-scene{min-width:0;}
-
-.cf-site{--c:#5b3a1e;--f:#fff6dc;--a:#f2b632;--mf:Georgia,serif;background:#fff;color:#2a2a2e;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.75);}
-.cf-url{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#e9e7ee;font-size:.74rem;color:#55505f;}
-.cf-url i{width:9px;height:9px;border-radius:50%;background:#c3bfcd;}
+.cf-site{background:#fff;color:#23232b;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.75);}
+.cf-url{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#e6e7ee;font-size:.74rem;color:#4f5160;}
+.cf-url i{width:9px;height:9px;border-radius:50%;background:#bfc1cd;}
 .cf-url span{margin:0 auto;padding-right:36px;}
-.cf-nav{display:flex;align-items:center;gap:4px;padding:8px 14px;border-bottom:1px solid #ecebf0;overflow-x:auto;scrollbar-width:none;}
-.cf-nav b{font-family:var(--mf);color:var(--c);font-size:1.05rem;margin:0 auto 0 -14px;padding:6px 12px 6px 14px;white-space:nowrap;position:sticky;left:-14px;background:#fff;}
-.cf-nav button{border:0;background:none;color:#4a4752;font-size:.8rem;min-height:36px;padding:0 9px;border-radius:8px;white-space:nowrap;}
-.cf-nav button:hover{background:#f3f1f6;}
+.cf-marque{display:block;padding:14px 24px 0;color:var(--c);font-size:1.1rem;font-weight:700;}
+.cf-nav{display:flex;flex-wrap:wrap;gap:2px;padding:4px 15px 8px;border-bottom:1px solid #e9eaf1;}
+.cf-nav button{border:0;background:none;color:#4a4c5a;font-size:.8rem;min-height:34px;padding:0 9px;border-radius:8px;white-space:nowrap;}
+.cf-nav button:hover{background:#f1f2f8;}
+.cf-nav button.neuf{color:var(--c);font-weight:600;}
 .cf-nav button.ici{background:var(--c);color:#fff;}
-.cf-nav button.neuf:not(.ici){box-shadow:inset 0 0 0 1.5px var(--c);color:var(--c);font-weight:600;}
-.cf-page{height:372px;overflow:auto;padding:22px 24px;animation:cfin .3s ease both;}
-@keyframes cfin{from{opacity:0;transform:translateY(8px)}}
-.cf-page h4{font-family:var(--mf);font-size:1.6rem;line-height:1.15;color:var(--c);margin-bottom:8px;}
-.cf-page p{font-size:.92rem;line-height:1.55;color:#4a4752;}
-.cf-page .hero{margin:-22px -24px 18px;padding:46px 24px 40px;background:var(--f);}
-.cf-page .hero h4{font-size:clamp(1.7rem,4vw,2.4rem);max-width:13ch;}
-.cf-page .go,.cf-page .ch{border-radius:10px;min-height:44px;padding:0 16px;font-size:.88rem;font-weight:600;}
+.cf-site .cf-page{height:372px;animation:cfin .35s var(--courbe) both;}
+@keyframes cfin{from{opacity:0;transform:translateX(18px)}}
+
+/* le site d'exemple */
+.cf-page{overflow:hidden auto;padding:22px 24px;background:#fff;color:#23232b;overscroll-behavior-y:contain;scrollbar-width:thin;}
+.cf-page:focus{outline:none;}
+.cf-page h4{font-family:var(--body);font-weight:700;font-size:1.5rem;line-height:1.15;letter-spacing:-.02em;color:#14151c;margin-bottom:10px;}
+.cf-page p{font-size:.95rem;line-height:1.5;color:#4a4c5a;}
+.cf-page .hero{margin:-22px -24px 16px;padding:34px 24px 0;background:var(--f);text-align:center;}
+.cf-page .hero h4{font-size:2rem;}
+.cf-page .hero p{margin-bottom:16px;}
+.cf-page .bout{display:block;width:min(100%,300px);margin:20px auto 0;}
+.cf-page .ouv b{color:#1c7a34;}
+.cf-page .go,.cf-page .ch{border-radius:12px;min-height:46px;padding:0 16px;font-size:.92rem;font-weight:600;transition:transform .16s,background .16s;}
+.cf-page button:active{transform:scale(.97);}
 .cf-page .go{border:0;background:var(--c);color:#fff;}
-.cf-page .go[disabled]{opacity:.45;cursor:not-allowed;}
-.cf-page .ch{border:1.5px solid #cfccd8;background:#fff;color:#2a2a2e;}
-.cf-page .ch:hover:not([disabled]){border-color:var(--c);}
-.cf-page .ch[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;}
-.cf-page .ch[disabled]{background:repeating-linear-gradient(45deg,#f1eff4 0 5px,#fff 5px 10px);color:#6d6878;cursor:not-allowed;}
+.cf-page .go[disabled]{background:#e3e5ee;color:#626474;cursor:not-allowed;}
+.cf-page .ch{border:0;background:#eff0f6;color:#23232b;}
+.cf-page .ch[aria-pressed=true]{background:var(--c);color:#fff;}
+.cf-page .ch[disabled]{background:none;color:#6c6e7d;text-decoration:line-through;cursor:not-allowed;font-weight:500;}
 .cf-page button:focus-visible{outline-color:var(--c);}
 .cf-page .rg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px;}
-.cf-page .q{font-weight:600;color:#2a2a2e;font-size:.88rem;}
+.cf-page .q{font-weight:600;color:#23232b;font-size:.9rem;}
 .cf-page ul{list-style:none;padding:0;}
-.cf-page li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid #ecebf0;font-size:.92rem;}
-.cf-page .img{height:120px;border-radius:12px;background:var(--f);display:grid;place-items:center;color:var(--c);margin-bottom:14px;}
-.cf-page .img svg{width:62px;height:62px;}
+.cf-page li{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding:6px 0;border-bottom:1px solid #e9eaf1;font-size:.95rem;}
+.cf-page li small{display:block;color:#626474;font-size:.84rem;}
+.cf-page ul+.q{margin-top:14px;}
+.cf-page .img{margin:-22px -24px 18px;padding:0 24px;background:var(--f);overflow:hidden;}
+.cf-page .img .bout{width:min(100%,250px);margin-top:18px;}
 .cf-page .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-.cf-page .gal div{height:92px;border-radius:10px;background:var(--f);color:var(--c);display:flex;align-items:flex-end;padding:9px 10px;font-size:.78rem;font-weight:600;line-height:1.2;animation:cfin .3s ease both;}
-.cf-page .gal div:nth-child(3n+2){background:var(--a);color:#231a10;}
-.cf-page .gal div:nth-child(4n+3){background:var(--c);color:#fff;}
-.cf-page .st{display:flex;align-items:center;gap:6px;}
-.cf-page .st button{width:40px;height:40px;border-radius:10px;border:1.5px solid #cfccd8;background:#fff;color:#2a2a2e;font-size:1.1rem;}
-.cf-page .st b{min-width:22px;text-align:center;}
-.cf-page .tt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 14px;padding:12px 14px;border-radius:12px;background:var(--f);}
-.cf-page .tt b{font-size:1.35rem;color:var(--c);white-space:nowrap;}
-.cf-page .tt .dr{display:flex;align-items:center;gap:14px;}
-.cf-page ul+.q{margin-top:12px;}
-.cf-page .mail{border:1px solid #dcd9e3;border-radius:12px;overflow:hidden;margin:12px 0 14px;}
-.cf-page .mail b{display:block;padding:11px 14px;background:#f3f1f6;font-size:.88rem;}
+.cf-page .gal div{position:relative;height:98px;border-radius:14px;display:flex;align-items:flex-end;padding:9px 11px;font-size:.82rem;font-weight:600;overflow:hidden;animation:cfpop .3s var(--courbe) both;}
+@keyframes cfpop{from{opacity:0;transform:scale(.92)}}
+.cf-page .gal svg{position:absolute;right:-8px;top:-10px;width:78px;height:78px;}
+.cf-page .g0{background:var(--f);color:#14151c;}.cf-page .g0 svg{fill:var(--c);}
+.cf-page .g1{background:var(--a);color:#14151c;}.cf-page .g1 svg{fill:#fff;}
+.cf-page .g2{background:var(--c);color:#fff;}.cf-page .g2 svg{fill:var(--a);}
+.cf-page .st{display:flex;align-items:center;gap:4px;}
+.cf-page .st button{width:44px;height:44px;border-radius:50%;border:0;background:#eff0f6;color:#23232b;font-size:1.2rem;transition:transform .16s;}
+.cf-page .st b{min-width:26px;text-align:center;}
+.cf-page .tt{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:var(--f);transition:background .3s;}
+.cf-page .tt span{font-size:.84rem;color:#3d3f4d;line-height:1.35;}
+.cf-page .tt b{display:block;font-size:1.3rem;color:#14151c;line-height:1.2;}
+.cf-page .tt.ok{background:var(--a);}
+.cf-page .tt.ok span{color:#14151c;}
+.cf-page .tt.fixe{position:static;margin-top:16px;padding:14px 16px;}
+.cf-page .mail{border:1px solid #dcdee8;border-radius:14px;overflow:hidden;margin:12px 0 14px;}
+.cf-page .mail b{display:block;padding:12px 14px;background:#f1f2f8;font-size:.9rem;}
 .cf-page .mail p{padding:12px 14px;white-space:pre-line;}
-.cf-page .bul{background:#e7f6da;border-radius:14px 14px 4px 14px;padding:12px 14px;margin:0 0 12px auto;max-width:300px;font-size:.9rem;color:#23320f;}
+.cf-page .bul{background:#dcf5d0;border-radius:18px 18px 4px 18px;padding:12px 15px;margin:4px 0 12px auto;max-width:290px;color:#1d2f12;}
+.cf-page .bul.nous{margin:0 0 12px;width:max-content;background:#eff0f6;border-radius:18px 18px 18px 4px;color:#23232b;}
 
-.cf-fiche{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;padding:20px 2px 26px;}
-.cf-fiche p{color:rgba(246,241,250,.86);font-size:.95rem;max-width:52ch;}
-.cf-fiche .diff{color:#d49bff;font-size:.88rem;margin-top:4px;}
-.cf-add{min-height:50px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:var(--vdd);font-weight:600;font-size:.95rem;white-space:nowrap;}
-.cf-add:hover{background:#eadcf5;}
-.cf-add.off{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);}
-.cf-qte{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600;white-space:nowrap;}
-.cf-qte button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:1.25rem;}
-.cf-fiche .inclus{color:var(--gl);font-weight:600;white-space:nowrap;}
+/* ajouter, quantité, détail */
+.cf-add{min-height:46px;min-width:112px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:var(--vdd);font-weight:600;font-size:.95rem;white-space:nowrap;transition:transform .16s,background .2s,color .2s;}
+.cf-add:active{transform:scale(.96);}
+.cf-add.off{background:rgba(123,201,58,.16);color:#a5e36c;}
+.cf-qte{display:flex;align-items:center;justify-content:space-between;min-width:128px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;}
+.cf-qte button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--vdd);font-size:1.2rem;}
+.cf-qte button[disabled]{opacity:.4;}
+.inclus{color:#a5e36c;font-weight:600;font-size:.92rem;white-space:nowrap;}
+.cf-fiche{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;min-height:128px;align-content:start;padding:20px 2px 22px;}
+.cf-fiche>p{color:rgba(246,241,250,.88);max-width:50ch;}
 .cf-fiche details{grid-column:1/-1;}
-.cf-fiche summary{cursor:pointer;color:#d49bff;font-weight:600;font-size:.9rem;padding:8px 0;}
+.cf-fiche summary{cursor:pointer;color:#d49bff;font-weight:600;font-size:.9rem;padding:6px 0;}
 .cf-fiche details ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;padding:8px 0 4px;list-style:none;}
-.cf-fiche details li{font-size:.88rem;color:rgba(246,241,250,.8);}
-.cf-fiche details p{font-size:.86rem;margin-top:8px;}
-
-.cf-suite{display:none;}
+.cf-fiche details li,.cf-fiche details p{font-size:.88rem;color:rgba(246,241,250,.82);}
+.cf-fiche details p{margin-top:8px;}
 .cf-total{position:sticky;bottom:0;z-index:5;margin:0 -36px;padding:16px 36px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 28px;align-items:center;background:#1d0a2b;border-top:1px solid rgba(255,255,255,.14);border-radius:0 0 24px 24px;}
-.cf-somme{font-family:var(--disp);font-weight:800;font-size:1.75rem;color:var(--gl);white-space:nowrap;}
-.cf-somme small{display:block;font-family:var(--body);font-weight:500;font-size:.8rem;color:rgba(246,241,250,.8);}
+.cf-somme b{display:block;font-family:var(--body);font-weight:700;font-size:1.6rem;line-height:1.15;letter-spacing:-.02em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.cf-somme small{display:block;font-size:.8rem;color:rgba(246,241,250,.8);}
 .cf-recap{color:rgba(246,241,250,.8);font-size:.88rem;}
 .cf-total .btn{padding:14px 26px;font-size:.95rem;}
 .cf-note{margin-top:14px;font-size:.84rem;color:rgba(246,241,250,.72);}
+.cfm:not([open]){display:none;}
+
+/* ── téléphone ── */
 @media(max-width:880px){
-  .cf{padding:26px 16px 0;}
-  .cf-corps{grid-template-columns:minmax(0,1fr);gap:16px;}
-  .cf-options{grid-template-columns:1fr 1fr;}
-  .cf-opt{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:9px 13px;font-size:.88rem;}
-  .cf-opt .px{font-size:.84rem;}
-  .cf-metiers{margin:18px 0 16px;}
-  .cf-opt{min-height:62px;}
-  .cf-page .tt{padding:10px 12px;font-size:.86rem;}
-  .cf-suite{display:block;width:100%;min-height:46px;border:0;background:none;color:#d49bff;font-weight:600;font-size:.92rem;}
-  .cf-page{height:clamp(320px,calc(100svh - 290px),436px);padding:18px 16px;}
-  .cf-page .hero{margin:-18px -16px 16px;padding:34px 16px 28px;}
-  .cf-fiche{grid-template-columns:minmax(0,1fr);}
-  .cf-fiche details ul{grid-template-columns:1fr;}
-  .cf-add{width:100%;}
-  .cf-total{margin:0 -16px;padding:12px 16px;grid-template-columns:1fr auto;}
-  .cf-recap{display:none;}
-  .cf-somme{font-size:1.45rem;}
-  .cf-total .btn{padding:13px 16px;font-size:.86rem;justify-content:center;text-align:center;}
+  .cf.glass-d{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:0;}
+  .cf-tete{display:block;margin-bottom:20px;}
+  .cf-nom{margin-top:18px;}
+  .cf-corps,.cf-recap{display:none;}
+  /* cartes à faire glisser, d'un bord à l'autre de l'écran */
+  .cf-cartes{display:flex;gap:14px;margin:0 -28px;padding:4px 28px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;}
+  .cf-cartes::-webkit-scrollbar,.cfm-onglets::-webkit-scrollbar,.cfm-piste::-webkit-scrollbar{display:none;}
+  .cf-carte{position:relative;flex:0 0 234px;min-width:0;scroll-snap-align:center;transition:transform .25s var(--courbe);}
+  .cf-carte:active{transform:scale(.97);}
+  .cf-carte .mini{height:300px;border-radius:22px;overflow:hidden;background:#fff;}
+  .cf-carte .cf-page{width:390px;height:500px;overflow:hidden;transform:scale(.6);transform-origin:0 0;}
+  .cf-carte .leg{display:grid;grid-template-columns:1fr auto;gap:1px 10px;padding:12px 4px 0;color:#fff;line-height:1.35;}
+  .cf-carte .leg b{grid-column:1/-1;font-weight:600;font-size:1rem;}
+  .cf-carte .px{color:rgba(246,241,250,.8);font-size:.95rem;}
+  .cf-carte .etat{color:#a5e36c;font-weight:600;font-size:.88rem;}
+  .cf-carte.pris .etat::before{content:"✓ ";}
+  .cf-carte .ouvrir{position:absolute;inset:0;border:0;background:none;border-radius:22px;}
+  .cf-total{position:static;margin:18px 0 0;padding:16px 0 0;background:none;border-radius:0;grid-template-columns:1fr auto;}
+  .cf-total .btn{padding:14px 20px;font-size:.92rem;}
+
+  /* plein écran */
+  html.cfm-la,html.cfm-la body{overflow:hidden;}
+  .cfm{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#1d0a2b;color:#fff;font-family:var(--body);overflow:hidden;}
+  .cfm[open]{display:flex;flex-direction:column;}
+  .cfm::backdrop{background:none;}
+  .cfm-haut{flex:none;display:flex;align-items:center;padding-top:env(safe-area-inset-top);}
+  .cfm-onglets{position:relative;flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:5px 24px 5px 10px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);}
+  .cfm-onglets button{flex:none;height:44px;padding:0 13px;border:0;border-radius:999px;background:none;color:rgba(246,241,250,.72);font-size:.92rem;font-weight:500;transition:background .25s,color .25s;}
+  .cfm-onglets button[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff;font-weight:600;}
+  .cfm-onglets .pris::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 2px 6px;border-radius:50%;background:var(--gl);}
+  .cfm-x{flex:none;width:48px;height:48px;margin-right:4px;display:grid;place-items:center;border:0;background:none;color:#fff;}
+  .cfm-site{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;}
+  .cfm-entete{flex:none;display:flex;justify-content:space-between;align-items:center;height:50px;padding:0 6px 0 20px;background:#fff;color:var(--c);border-radius:20px 20px 0 0;border-bottom:1px solid #e9eaf1;}
+  .cfm-entete b{font-size:1.08rem;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .cfm-entete button{position:relative;flex:none;width:48px;height:48px;border:0;background:none;}
+  .cfm-entete i{position:absolute;left:13px;width:22px;height:2.5px;border-radius:2px;background:#14151c;transition:transform .35s var(--courbe);}
+  .cfm-entete i:first-child{top:19px}.cfm-entete i:last-child{top:27px}
+  .cfm.menu .cfm-entete i:first-child{transform:translateY(4px) rotate(45deg)}
+  .cfm.menu .cfm-entete i:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .cfm-menu{position:absolute;inset:50px 0 0;z-index:4;display:flex;flex-direction:column;overflow-y:auto;padding:8px 20px 20px;background:#fff;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .42s var(--courbe),visibility 0s .42s;}
+  .cfm.menu .cfm-menu{visibility:visible;clip-path:inset(0);transition:clip-path .42s var(--courbe);}
+  .cfm-menu button{flex:none;min-height:52px;border:0;border-bottom:1px solid #e9eaf1;background:none;color:#14151c;font-size:1.18rem;font-weight:600;letter-spacing:-.01em;text-align:left;padding:0;}
+  .cfm-menu .ici{color:var(--c);}
+  .cfm-menu .neuf::after{content:"en option";float:right;padding:3px 10px;border-radius:999px;background:var(--f);color:var(--c);font-size:.76rem;font-weight:600;letter-spacing:0;}
+  .cfm-piste{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;background:#1d0a2b;}
+  .diapo{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+  .diapo .cf-page{flex:1;min-height:0;padding:16px 20px 12px;}
+  .diapo .cf-page h4{margin-bottom:6px;}
+  .diapo .hero,.diapo .img{margin:-16px -20px 16px;}
+  .diapo .cf-page li{min-height:48px;padding:2px 0;}
+  .diapo .ch{min-height:44px;}
+  .diapo .rg{margin:5px 0 12px;}
+  .diapo ul+.q{margin-top:10px;}
+  .diapo .tt{padding:7px 8px 7px 16px;}
+  .diapo .hero{padding-top:28px;}
+  .diapo .gal{grid-template-columns:1fr 1fr;}
+  .diapo .gal div{height:104px;}
+  .diapo .rg.deux{display:grid;grid-template-columns:1fr 1fr;}
+  .diapo .rg.deux .ch{padding:0 8px;}
+  .fiche{position:relative;z-index:2;flex:none;}
+  .fi{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:14px 20px 12px;background:#2c1140;}
+  .ti b{display:block;font-size:1.04rem;font-weight:600;line-height:1.25;}
+  .ti .px{font-size:.95rem;color:rgba(246,241,250,.82);}
+  .fi p{grid-column:1/-1;font-size:.88rem;line-height:1.4;color:rgba(246,241,250,.82);}
+  .fi .plus{border:0;background:none;color:#dcb0ff;font-size:.88rem;font-weight:600;padding:10px 6px;margin:-10px -2px;text-decoration:underline;text-underline-offset:3px;}
+  .voile{position:absolute;inset:0;z-index:1;border:0;background:#0b0212;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;}
+  .det{position:absolute;left:0;right:0;bottom:calc(100% - 1px);padding:26px 20px 14px;background:#2c1140;border-radius:22px 22px 0 0;transform:translateY(102%);visibility:hidden;touch-action:none;transition:transform .5s var(--courbe),visibility 0s .5s;}
+  .det.long{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;}
+  .det::before{content:"";position:absolute;top:9px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.32);}
+  .det h5{font-family:var(--body);font-size:1.04rem;font-weight:600;margin-bottom:8px;}
+  .det ul{list-style:none;padding:0;}
+  .det li{position:relative;padding:5px 0 5px 24px;font-size:.92rem;line-height:1.4;color:rgba(246,241,250,.9);}
+  .det li::before{content:"✓";position:absolute;left:0;color:#a5e36c;font-weight:600;}
+  .det p{margin-top:8px;font-size:.86rem;color:rgba(246,241,250,.75);}
+  .ouvert .det{transform:none;visibility:visible;transition:transform .5s var(--courbe);}
+  .ouvert .voile{opacity:.55;visibility:visible;transition:opacity .4s;}
+  .cfm-bas{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#1d0a2b;}
+  .cfm-bas .cf-somme b{font-size:1.4rem;}
+  .cfm-bas .btn{padding:13px 20px;font-size:.92rem;white-space:nowrap;}
 }
-@media(prefers-reduced-motion:reduce){.cf-page,.cf-page .gal div{animation:none;}}
+/* effet niche : les cartes des bords se retirent un peu, piloté par le doigt (navigateurs récents) */
+@media(max-width:880px) and (prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .cf-carte .mini{animation:cfbord linear both;animation-timeline:view(inline);}
+    @keyframes cfbord{0%,100%{transform:scale(.88)}35%,65%{transform:none}}
+  }
+}
+@media(max-width:350px){.cfm-bas{padding-left:14px;padding-right:14px}.cfm-bas .btn,.cf-total .btn{padding:12px 14px;font-size:.84rem;}}
+@media(prefers-reduced-motion:reduce){.cf *,.cfm *{animation:none!important;transition:none!important;}}
 /*CF1*/
 .sv-mock{border-radius:18px;overflow:hidden;}
 .sv-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);}
@@ -857,34 +945,53 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
     </div>
 <!--CF0-->
     <div class="cf glass-d reveal" id="tarifs-site">
-      <h3>Composez votre site</h3>
-      <p class="cf-intro">Choisissez votre métier, touchez une option : elle fonctionne vraiment dans l'exemple. Ajoutez-la seulement si elle vous plaît.</p>
-      <div class="cf-metiers" id="cfMetiers" role="group" aria-label="Votre métier"></div>
-      <div class="cf-corps">
-        <div class="cf-options" id="cfOptions" role="group" aria-label="Options du site">
-          <button type="button" class="cf-opt" data-o="base">Site 4 pages<span class="px">690&nbsp;€</span></button>
-          <button type="button" class="cf-opt" data-o="page">Page en plus<span class="px">90&nbsp;€</span></button>
-          <button type="button" class="cf-opt" data-o="galerie">Page travaillée<span class="px">150&nbsp;€</span></button>
-          <button type="button" class="cf-opt" data-o="rdv">Demande de rendez-vous<span class="px">190&nbsp;€</span></button>
-          <button type="button" class="cf-opt" data-o="commande">Commande sur mesure<span class="px">490&nbsp;€</span></button>
-          <button type="button" class="cf-opt" data-o="entretien">Entretien<span class="px">39&nbsp;€/mois</span></button>
+      <div class="cf-tete">
+        <div>
+          <h3>Composez votre site</h3>
+          <p class="cf-intro">Touchez une option pour l'essayer. Ajoutez-la seulement si elle vous plaît.</p>
         </div>
+        <label class="cf-nom"><span>Le nom de votre commerce</span><input type="text" id="cfNom" maxlength="26" placeholder="Votre commerce" autocomplete="organization" enterkeyhint="done"></label>
+      </div>
+
+      <!-- téléphone : cartes à faire glisser, chacune s'ouvre en plein écran -->
+      <div class="cf-cartes" id="cfCartes" role="group" aria-label="Options du site"></div>
+
+      <!-- ordinateur -->
+      <div class="cf-corps">
+        <div class="cf-options" id="cfOptions" role="group" aria-label="Options du site"></div>
         <div class="cf-scene">
-          <div class="cf-site" id="cfSite">
-            <div class="cf-url"><i></i><i></i><i></i><span id="cfUrl"></span></div>
+          <div class="cf-site">
+            <div class="cf-url"><i></i><i></i><i></i><span>votre-commerce.fr</span></div>
             <div class="cf-nav" id="cfNav"></div>
-            <div class="cf-page" id="cfPage" tabindex="0" role="region" aria-label="Aperçu du site d'exemple"></div>
+            <div class="cf-page" id="cfPage" data-scene="base" tabindex="0" role="region" aria-label="Aperçu du site d'exemple"></div>
           </div>
           <div class="cf-fiche" id="cfFiche"></div>
         </div>
       </div>
       <div class="cf-total">
-        <div class="cf-somme" id="cfSomme" aria-live="polite"></div>
+        <div class="cf-somme"><b data-somme></b><small data-mois></small></div>
         <p class="cf-recap" id="cfRecap"></p>
-        <a class="btn btn-primary" id="cfDevis" href="contact.html">Demander ce devis</a>
+        <a class="btn btn-primary" data-devis href="contact.html">Demander ce devis</a>
       </div>
+      <p class="cf-sr" id="cfDit" aria-live="polite"></p>
     </div>
-    <p class="cf-note">Commerces et prix de l'aperçu inventés pour l'exemple. TVA non applicable, art. 293 B du CGI : le total est le prix à payer. Achat du nom de domaine en plus, selon le nom choisi.</p>
+    <p class="cf-note">Site et prix de l'aperçu inventés pour l'exemple. TVA non applicable, art. 293 B du CGI : le total est le prix à payer. Achat du nom de domaine en plus, selon le nom choisi.</p>
+
+    <dialog class="cfm" id="cfm" aria-label="Essayer les options du site">
+      <div class="cfm-haut">
+        <div class="cfm-onglets" id="cfmOnglets" role="group" aria-label="Options"></div>
+        <button type="button" class="cfm-x" id="cfmX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="cfm-site">
+        <div class="cfm-entete"><b data-nom></b><button type="button" id="cfmBurger" aria-expanded="false" aria-controls="cfmMenu" aria-label="Menu du site d'exemple"><i></i><i></i></button></div>
+        <div class="cfm-piste" id="cfmPiste"></div>
+        <nav class="cfm-menu" id="cfmMenu" aria-label="Pages du site d'exemple" inert></nav>
+      </div>
+      <div class="cfm-bas">
+        <div class="cf-somme"><b data-somme></b><small data-mois></small></div>
+        <a class="btn btn-primary" data-devis href="contact.html">Demander ce devis</a>
+      </div>
+    </dialog>
 <!--CF1-->
   </div>
 </section>
@@ -1814,135 +1921,211 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <script src="/tracker.js" defer></script>
 <script>
 //CFJ0
-/* ═══ CONFIGURATEUR DE SITE ═══ */
+/* ═══ CONFIGURATEUR DE SITE ═══
+   Ordinateur : options à gauche, site à droite.
+   Téléphone : cartes à faire glisser, puis plein écran. Le glissement est celui du navigateur (scroll-snap), pas une animation JS. */
 (function(){
   var $=function(i){return document.getElementById(i);}; if(!$("cfPage")) return;
-  var NB="\u00a0";
+  var NB="\u00a0",CALME=matchMedia("(prefers-reduced-motion:reduce)"),COURBE="cubic-bezier(.32,.72,0,1)";
+  var tous=function(s,f,r){[].forEach.call((r||document).querySelectorAll(s),f);};
   var OPT={
-    base:{n:"Site 4 pages",p:690,t:"Tout ce qu'il faut pour être trouvé et choisi : design et textes à votre image, version téléphone, mise en ligne, lien de votre fiche Google. Cliquez dans le menu pour visiter."},
-    page:{n:"Page en plus",p:90,max:8,t:"Une page à lire : un texte et une photo, pour raconter quelque chose que l'accueil ne peut pas dire."},
-    galerie:{n:"Page travaillée",p:150,max:8,t:"Une page à explorer : le visiteur trie et trouve ce qui l'intéresse. Essayez les filtres.",d:"La différence avec une page simple : il y a quelque chose à organiser et à manipuler."},
-    rdv:{n:"Demande de rendez-vous",p:190,max:1,t:"Votre client choisit son besoin et son créneau. Vous recevez tout par email et vous confirmez. Faites le test."},
-    commande:{n:"Commande sur mesure",p:490,max:1,t:"Le site prend la commande à votre place, avec vos prix, vos offres et vos jours de fermeture. Mettez 4 articles pour voir.",
-      l:["Vos produits et leurs options","Le prix calculé en direct, jusqu'à 20 tarifs","Vos offres appliquées toutes seules","Jusqu'à 6 articles différents par commande","Délais de préparation et fermetures bloqués","Livraison ou retrait","Oublis signalés, anti-spam, accord RGPD et CGV","Email détaillé et copie archivée"]},
-    entretien:{n:"Entretien",p:39,max:1,mois:true,t:"Vous nous écrivez, on s'en occupe. Hébergement, renouvellement du nom de domaine, sécurité et 2 petites modifications par mois. Sans engagement, et inclus si vous prenez un pack."}
+    base:{n:"Site 4 pages",c:"Site",p:690,t:"Tout pour être trouvé. Visitez le menu.",
+      l:["Design à vos couleurs","Textes rédigés pour vous","Version téléphone","Formulaire de contact","Référencement de base sur Google","Mise en ligne","Lien ajouté à votre fiche Google"]},
+    page:{n:"Page en plus",c:"Page",p:90,max:8,t:"Une page à lire : un texte, une image.",
+      l:["Un texte et une image","Ajoutée au menu de votre site","Adaptée au téléphone"]},
+    galerie:{n:"Page travaillée",c:"Page travaillée",p:150,max:8,t:"Une page à explorer. Essayez les filtres.",
+      l:["Une galerie, une carte ou un catalogue","Votre contenu classé, facile à parcourir","Ajoutée au menu, adaptée au téléphone"]},
+    rdv:{n:"Demande de rendez-vous",c:"Rendez-vous",p:190,max:1,t:"Votre client choisit, vous confirmez.",
+      l:["Le client choisit son besoin et son créneau","Vous recevez la demande par email","C'est vous qui confirmez"],h:"Agenda en temps réel et SMS : sur devis."},
+    commande:{n:"Commande sur mesure",c:"Commande",p:490,max:1,t:"Le site calcule tout seul. Mettez 4 articles.",
+      l:["Vos produits et leurs options","Le prix calculé en direct, jusqu'à 20 tarifs","Vos offres appliquées toutes seules","Jusqu'à 6 articles différents par commande","Délais de préparation et fermetures bloqués","Livraison ou retrait","Oublis signalés, anti-spam, accord RGPD et CGV","Email détaillé et copie archivée"],h:"Paiement en ligne et stock : sur devis."},
+    entretien:{n:"Entretien",c:"Entretien",p:39,max:1,mois:true,t:"Vous nous écrivez, on s'en occupe.",
+      l:["Hébergement","Renouvellement du nom de domaine","Sécurité","2 petites modifications par mois","Sans engagement","Inclus si vous prenez un pack"]}
   };
-  var S='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var M={
-    boulangerie:{l:"Boulangerie",n:"Chez Nina",u:"votre-boulangerie.fr",c:"#6b3d14",f:"#fdeec4",a:"#f2b632",mf:"Georgia,serif",
-      h:"Le pain sort du four à 7 h",s:"Farines françaises, levain maison.",b:"Voir nos pains",m:"Nos pains",i:["Tradition","Pain de seigle","Brioche au beurre","Tarte du jour"],hi:"Nina a repris le fournil de son quartier. Elle pétrit chaque nuit et connaît ses clients par leur prénom.",o:"Mardi au samedi, 7 h à 19 h",
-      p:["Nos farines","Elles viennent de deux moulins. Voici comment on les choisit, et pourquoi votre pain se garde mieux."],g:["Nos gâteaux","Mariage","Anniversaire",["Pièce montée","Gâteau licorne","Nude cake","Fraisier","Wedding cake","Number cake"]],
-      r:["Goûter les gâteaux","Parler d'un mariage"],k:[["Fraisier individuel",5],["Éclair au café",4]],ic:'<path d="M8 38c0-14 10-22 24-22s24 8 24 22c0 7-6 10-24 10S8 45 8 38zM22 24l6 9M33 22l6 9M44 25l5 8"/>'},
-    restaurant:{l:"Restaurant",n:"Le Quatorze",u:"votre-restaurant.fr",c:"#17493c",f:"#dcebe2",a:"#e98b6d",mf:"Georgia,serif",
-      h:"La carte change chaque semaine",s:"Cuisine de marché, 30 couverts.",b:"Voir la carte",m:"La carte",i:["Œuf mayo, herbes fraîches","Bavette, frites maison","Risotto aux champignons","Mousse au chocolat"],hi:"Deux cuisiniers, une petite salle, et des producteurs que l'on peut vous citer un par un.",o:"Mardi au samedi, midi et soir",
-      p:["Privatiser la salle","Anniversaire, repas d'équipe : jusqu'à 30 personnes. On vous explique comment ça se passe."],g:["Nos plats en photos","Entrées","Desserts",["Œuf mayo","Tarte citron","Velouté","Paris-brest","Poireaux","Crème brûlée"]],
-      r:["Table pour 2","Table pour 4"],k:[["Burger maison",14],["Salade du marché",12]],ic:'<path d="M20 8v18M14 8v12a6 6 0 0 0 12 0V8M20 26v30M46 8c-7 4-9 14-7 24h7zM46 8v48"/>'},
-    coiffeur:{l:"Coiffeur",n:"Atelier Lou",u:"votre-salon.fr",c:"#7a2348",f:"#f8dfe7",a:"#e7b7c8",mf:"Poppins,sans-serif",
-      h:"Une coupe qui tient sans effort",s:"On prend le temps de vous écouter.",b:"Voir les prestations",m:"Prestations",i:["Coupe et brushing","Couleur végétale","Balayage","Coupe enfant"],hi:"Lou a ouvert un petit salon de trois fauteuils pour ne jamais courir d'une cliente à l'autre.",o:"Mardi au samedi, 9 h à 19 h",
-      p:["Couleur végétale","Ce que ça change pour vos cheveux, combien de temps ça tient, et à qui on le conseille."],g:["Nos réalisations","Coupes","Couleurs",["Carré court","Balayage miel","Frange","Cuivré","Dégradé","Blond froid"]],
-      r:["Coupe","Couleur"],k:[["Shampoing doux",16],["Masque réparateur",22]],ic:'<circle cx="16" cy="48" r="8"/><circle cx="48" cy="48" r="8"/><path d="M21 42 46 8M43 42 18 8"/>'},
-    garage:{l:"Garage",n:"Garage Moreau",u:"votre-garage.fr",c:"#1c3f73",f:"#dfe8f4",a:"#f0c23b",mf:"'Arial Narrow',Arial,sans-serif",
-      h:"Réparé, expliqué, rendu le soir",s:"Toutes marques. Devis avant travaux.",b:"Voir les services",m:"Services",i:["Vidange et révision","Pneus et équilibrage","Freins","Diagnostic"],hi:"Un atelier familial où l'on vous montre la pièce usée avant de la changer.",o:"Lundi au vendredi, 8 h à 18 h",
-      p:["Préparer son contrôle technique","Les points à vérifier avant d'y aller, et ce que l'on peut régler pour vous le jour même."],g:["Voitures d'occasion","Citadines","Familiales",["Citadine essence","Break diesel","Citadine hybride","SUV compact","Mini citadine","Monospace"]],
-      r:["Changer mes pneus","Faire une révision"],k:[["Balais d'essuie-glace",18],["Tapis de sol",25]],ic:'<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="8"/><path d="M32 10v14M32 40v14M10 32h14M40 32h14"/>'}
-  };
-  var m="boulangerie",vue="base",sous=0,q={base:1,page:0,galerie:0,rdv:0,commande:0,entretien:0},E;
+  var K=Object.keys(OPT);
+  /* le site type : volontairement sans métier, pour que chacun s'y reconnaisse */
+  var OFFRES=["La formule découverte","La formule complète","Le sur-mesure","La carte cadeau"],
+      GAL=["Avant","Après","Détail","En cours","Terminé","Coup de cœur"],
+      BESOIN=["Un premier échange","Une prestation"],H=["9 h","11 h","14 h 30","16 h"],
+      ART=[["Coffret découverte",20],["Carte cadeau",15]],J=["Jeudi","Vendredi","Samedi","Dimanche"];
+  var BOUTIQUE='<svg class="bout" viewBox="0 0 320 170" aria-hidden="true"><rect x="28" y="52" width="264" height="118" fill="#fff"/><rect x="48" y="84" width="128" height="62" rx="4" fill="#cfdaff"/><path d="M60 146v-22a14 14 0 0 1 28 0v22zM100 146v-34h22v34zM136 146a14 14 0 0 1 28 0z" fill="#1d3bd1"/><rect x="200" y="84" width="66" height="86" rx="4" fill="#1d3bd1"/><circle cx="254" cy="130" r="4" fill="#ffd24a"/><path d="M20 24h280l12 36H8z" fill="#ffd24a"/><path d="M66 24h47l-3 36H58zM160 24h47l7 36h-54zM254 24h46l12 36h-50z" fill="#fff"/><path d="M8 60h52a26 14 0 0 1-52 0zM110 60h50a25 14 0 0 1-50 0zM214 60h48a24 14 0 0 1-48 0z" fill="#ffd24a"/><path d="M60 60h50a25 14 0 0 1-50 0zM160 60h54a27 14 0 0 1-54 0zM262 60h50a25 14 0 0 1-50 0z" fill="#fff"/></svg>';
+  var FORMES=['<circle cx="50" cy="50" r="30"/>','<path d="M20 80V50a30 30 0 0 1 60 0v30z"/>','<path d="M50 16 84 80H16z"/>','<rect x="22" y="22" width="56" height="56" rx="10"/>','<path d="M16 66a34 34 0 0 1 68 0z"/>','<path d="M50 82C10 56 20 24 40 24c6 0 10 6 10 10 0-4 4-10 10-10 20 0 30 32-10 58z"/>'];
+  var vue="base",sous=0,nom="",q={base:1,page:0,galerie:0,rdv:0,commande:0,entretien:0},E;
   function raz(){E={f:0,b:0,h:-1,rok:false,k:[1,0],j:1,cok:false,maj:false};}
   raz();
   function eur(n){return String(n).replace(/\B(?=(\d{3})+$)/g,NB)+NB+"€";}
+  function sur(t){var d=document.createElement("i");d.textContent=t;return d.innerHTML;}
   function ch(k,v,t,on,dis){return '<button type="button" class="ch" data-f="'+k+v+'" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+!!on+'"'+(dis?" disabled":"")+'>'+t+'</button>';}
   function go(k,t,dis){return '<button type="button" class="go" data-f="'+k+'" data-k="'+k+'" data-v="0"'+(dis?" disabled":"")+'>'+t+'</button>';}
   function mail(o,c){return '<h4>Voici ce que vous recevez</h4><div class="mail" role="status"><b>'+o+'</b><p>'+c+'</p></div><button type="button" class="ch" data-f="raz" data-k="raz" data-v="0">Recommencer</button>';}
-  function panier(d){
-    var pus=[],t=0;d.k.forEach(function(x,i){for(var n=0;n<E.k[i];n++){pus.push(x[1]);t+=x[1];}});
+  function panier(){
+    var pus=[],t=0;ART.forEach(function(x,i){for(var n=0;n<E.k[i];n++){pus.push(x[1]);t+=x[1];}});
     pus.sort(function(a,b){return a-b;});var off=0;for(var n=0;n<Math.floor(pus.length/4);n++) off+=pus[n];
     return {nb:pus.length,off:off,t:t-off};
   }
-  var J=["Jeudi","Vendredi","Samedi","Dimanche"],H=["9 h","11 h","14 h 30","16 h"];
   var V={
-    base:function(d){
-      if(sous===1) return '<h4>'+d.m+'</h4><ul>'+d.i.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>';
-      if(sous===2) return '<div class="img">'+S+d.ic+'</svg></div><h4>Notre histoire</h4><p>'+d.hi+'</p>';
-      if(sous===3) return '<h4>Nous trouver</h4><ul><li>Horaires<b>'+d.o+'</b></li><li>Adresse<b>12 rue de l\'Exemple</b></li><li>Téléphone<b>Appel en un clic</b></li><li>Une question ?<b>Formulaire de contact</b></li></ul>';
-      return '<div class="hero"><h4>'+d.h+'</h4><p style="margin-bottom:18px">'+d.s+'</p><button type="button" class="go" data-f="nav" data-k="nav" data-v="1">'+d.b+'</button></div><p><b>Ouvert</b> · '+d.o+'</p>';
+    base:function(){
+      if(sous===1) return '<h4>Nos offres</h4><ul>'+OFFRES.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>';
+      if(sous===2) return '<div class="img">'+BOUTIQUE+'</div><h4>Notre histoire</h4><p>Qui vous êtes, pourquoi vous faites ce métier, et ce qui fait revenir vos clients.</p>';
+      if(sous===3) return '<h4>Nous trouver</h4><ul><li>Horaires<b>9 h à 19 h</b></li><li>Adresse<b>12 rue de l\'Exemple</b></li><li>Téléphone<b>Appel en un clic</b></li><li>Une question ?<b>Formulaire</b></li></ul>';
+      return '<div class="hero"><h4>Bienvenue chez vous</h4><p>Ce que vous faites de mieux, dit en une phrase.</p><button type="button" class="go" data-f="nav" data-k="nav" data-v="1">Voir nos offres</button>'+BOUTIQUE+'</div><p class="ouv"><b>Ouvert</b> aujourd\'hui, 9 h à 19 h</p>';
     },
-    page:function(d){return '<div class="img">'+S+d.ic+'</svg></div><h4>'+d.p[0]+'</h4><p>'+d.p[1]+'</p>';},
-    galerie:function(d){
-      var g=d.g;return '<h4>'+g[0]+'</h4><div class="rg">'+["Tout",g[1],g[2]].map(function(x,i){return ch("f",i,x,E.f===i);}).join("")+'</div><div class="gal">'+
-        g[3].filter(function(x,i){return !E.f||i%2===E.f-1;}).map(function(x){return '<div>'+x+'</div>';}).join("")+'</div>';
+    page:function(){return '<div class="img">'+BOUTIQUE+'</div><h4>Nos engagements</h4><p>Une page pour dire ce que l\'accueil n\'a pas la place de raconter : votre savoir-faire, vos fournisseurs, votre façon de travailler.</p>';},
+    galerie:function(){
+      return '<h4>Nos réalisations</h4><div class="rg">'+["Tout","Récentes","Favorites"].map(function(x,i){return ch("f",i,x,E.f===i);}).join("")+'</div><div class="gal">'+
+        GAL.map(function(x,i){return !E.f||i%2===E.f-1?'<div class="g'+i%3+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+FORMES[i]+'</svg>'+x+'</div>':"";}).join("")+'</div>';
     },
-    rdv:function(d){
-      if(E.rok) return mail("Nouvelle demande : "+d.r[E.b],"Julie souhaite venir vendredi à "+H[E.h]+".\nBesoin : "+d.r[E.b]+"\n\nÀ vous de confirmer, par téléphone ou par email.");
-      return '<h4>Prendre rendez-vous</h4><p class="q">Pour quoi ?</p><div class="rg">'+d.r.map(function(x,i){return ch("b",i,x,E.b===i);}).join("")+
-        '</div><p class="q">Vendredi, à quelle heure ?</p><div class="rg">'+H.map(function(x,i){return ch("h",i,x,E.h===i);}).join("")+'</div>'+go("rok",E.h<0?"Choisissez une heure":"Demander "+H[E.h],E.h<0);
+    rdv:function(){
+      if(E.rok) return mail("Nouvelle demande de rendez-vous","Julie souhaite venir vendredi à "+H[E.h]+".\nBesoin : "+BESOIN[E.b].toLowerCase()+"\n\nÀ vous de confirmer, par téléphone ou par email.");
+      return '<h4>Prendre rendez-vous</h4><p class="q">Pour quoi ?</p><div class="rg">'+BESOIN.map(function(x,i){return ch("b",i,x,E.b===i);}).join("")+
+        '</div><p class="q">Vendredi, à quelle heure ?</p><div class="rg deux">'+H.map(function(x,i){return ch("h",i,x,E.h===i);}).join("")+'</div>'+go("rok",E.h<0?"Choisissez une heure":"Demander "+H[E.h],E.h<0);
     },
-    commande:function(d){
-      var t=panier(d);
-      if(E.cok) return mail("Nouvelle commande : "+eur(t.t),"Julie, retrait "+J[E.j].toLowerCase()+".\n"+d.k.map(function(x,i){return E.k[i]?E.k[i]+" × "+x[0]+"\n":"";}).join("")+(t.off?"Offre appliquée : −"+eur(t.off)+"\n":"")+"Total : "+eur(t.t));
-      return '<h4>Commander</h4><ul>'+d.k.map(function(x,i){return '<li><span>'+x[0]+'<br><small>'+eur(x[1])+'</small></span><span class="st"><button type="button" data-f="m'+i+'" data-k="moins" data-v="'+i+'" aria-label="Retirer : '+x[0]+'">−</button><b>'+E.k[i]+'</b><button type="button" data-f="p'+i+'" data-k="plus" data-v="'+i+'" aria-label="Ajouter : '+x[0]+'">+</button></span></li>';}).join("")+
-        '</ul><p class="q">Quel jour ?</p><div class="rg">'+J.map(function(x,i){return ch("j",i,x+(i===0?" (trop tôt)":i===3?" (fermé)":""),E.j===i,i===0||i===3);}).join("")+
-        '</div><div class="tt"><span>'+(t.off?"Offre appliquée : 1 offert":t.nb===3?"Encore 1, et il est offert":"3 achetés, le 4e offert")+'</span><span class="dr"><b>'+eur(t.t)+'</b>'+go("cok","Commander",!t.nb)+'</span></div>';
+    commande:function(){
+      var t=panier();
+      if(E.cok) return mail("Nouvelle commande : "+eur(t.t),"Julie, retrait "+J[E.j].toLowerCase()+".\n"+ART.map(function(x,i){return E.k[i]?E.k[i]+" × "+x[0]+"\n":"";}).join("")+(t.off?"Offre appliquée : −"+eur(t.off)+"\n":"")+"Total : "+eur(t.t));
+      return '<h4>Commander</h4><ul>'+ART.map(function(x,i){return '<li><span>'+x[0]+'<small>'+eur(x[1])+'</small></span><span class="st"><button type="button" data-f="m'+i+'" data-k="moins" data-v="'+i+'" aria-label="Retirer : '+x[0]+'">−</button><b>'+E.k[i]+'</b><button type="button" data-f="p'+i+'" data-k="plus" data-v="'+i+'" aria-label="Ajouter : '+x[0]+'">+</button></span></li>';}).join("")+
+        '</ul><p class="q">Quel jour ?</p><div class="rg deux">'+J.map(function(x,i){return ch("j",i,x+(i===0?" (trop tôt)":i===3?" (fermé)":""),E.j===i,i===0||i===3);}).join("")+
+        '</div><div class="tt'+(t.off?" ok":"")+'"><span><b>'+eur(t.t)+'</b>'+(t.off?"1 article offert":t.nb===3?"Encore 1, il est offert":"3 achetés, le 4e offert")+'</span>'+go("cok","Commander",!t.nb)+'</div>';
     },
-    entretien:function(d){
-      return '<p class="bul">Bonjour, on ferme à 17 h ce samedi. Vous pouvez le mettre sur le site ?</p>'+(E.maj?"":go("maj","Envoyer la demande"))+
-        '<div class="tt" style="margin-top:18px" role="status"><span>Sur votre site</span><b style="font-size:1.05rem">'+(E.maj?"Samedi : 17 h ✓":"Samedi : 19 h")+'</b></div>'+(E.maj?'<p>C\'est en ligne. Vous n\'avez rien eu à toucher.</p>':"");
+    entretien:function(){
+      return '<h4>Une demande, c\'est fait</h4><p class="bul">Bonjour, on ferme à 17 h ce samedi. Vous pouvez le mettre sur le site ?</p>'+(E.maj?'<p class="bul nous">C\'est en ligne !</p>':go("maj","Envoyer le message"))+
+        '<div class="tt fixe'+(E.maj?" ok":"")+'" role="status"><span>Sur votre site<b>Samedi : '+(E.maj?"17 h":"19 h")+'</b></span></div>';
     }
   };
-  function nav(d){
-    var L=[["Accueil","base",0],[d.m,"base",1],["Histoire","base",2],["Contact","base",3]];
-    [["page",d.p[0]],["galerie",d.g[0]],["rdv","Réserver"],["commande","Commander"]].forEach(function(x){if(q[x[0]]||vue===x[0]) L.push([x[1],x[0],0]);});
-    return '<b>'+d.n+'</b>'+L.map(function(x){return '<button type="button" class="'+(vue===x[1]&&sous===x[2]?"ici":"")+(x[1]!=="base"?" neuf":"")+'" data-o="'+x[1]+'" data-s="'+x[2]+'">'+x[0]+'</button>';}).join("");
+  function rendre(k){
+    tous('[data-scene="'+k+'"]',function(p){
+      var a=document.activeElement,f=p.contains(a)&&a.getAttribute("data-f"),y=p.scrollTop;
+      p.innerHTML=V[k]();p.scrollTop=y;
+      if(f&&!p.closest("[inert]")){var e=p.querySelector('[data-f="'+f+'"]:not([disabled])');(e||p).focus({preventScroll:true});}
+    });
   }
-  function page(anim){
-    var p=$("cfPage"),a=document.activeElement,f=p.contains(a)&&a.getAttribute("data-f"),y=p.scrollTop;
-    p.innerHTML=V[vue](M[m]);
-    if(anim){p.style.animation="none";void p.offsetWidth;p.style.animation="";p.scrollTop=0;}else p.scrollTop=y;
-    if(f){var e=p.querySelector('[data-f="'+f+'"]:not([disabled])');(e||p).focus({preventScroll:true});}
+  function haut(k){tous('[data-scene="'+k+'"]',function(p){p.scrollTop=0;});}
+  function pages(){
+    var L=[["Accueil","base",0],["Nos offres","base",1],["Notre histoire","base",2],["Contact","base",3]];
+    [["page","Nos engagements"],["galerie","Nos réalisations"],["rdv","Prendre rendez-vous"],["commande","Commander"]].forEach(function(x){if(q[x[0]]||vue===x[0]) L.push([x[1],x[0],0]);});
+    return L.map(function(x){return '<button type="button" class="'+(vue===x[1]&&sous===x[2]?"ici":"")+(x[1]!=="base"?" neuf":"")+'" data-o="'+x[1]+'" data-s="'+x[2]+'">'+x[0]+'</button>';}).join("");
   }
+
+  /* prix : le total défile jusqu'à sa nouvelle valeur au lieu de sauter */
+  var affiche=690,anim=0;
   function total(){
     var t=0,mo=0,r=[];
-    Object.keys(OPT).forEach(function(k){if(!q[k])return;if(OPT[k].mois)mo+=OPT[k].p;else t+=OPT[k].p*q[k];r.push((q[k]>1?q[k]+" × ":"")+OPT[k].n);});
-    $("cfSomme").innerHTML=eur(t)+'<small>'+(mo?"puis "+eur(mo)+" par mois":"en une fois")+'</small>';
-    $("cfRecap").textContent=r.join(" + ");
-    $("cfDevis").href="contact.html?projet="+encodeURIComponent("Bonjour, j'aimerais un devis pour : "+r.join(", ")+". Total estimé sur votre site : "+eur(t)+(mo?" puis "+eur(mo)+" par mois":"")+". Mon métier : "+M[m].l.toLowerCase()+".");
+    K.forEach(function(k){if(!q[k])return;if(OPT[k].mois)mo+=OPT[k].p;else t+=OPT[k].p*q[k];r.push((q[k]>1?q[k]+" × ":"")+OPT[k].n);});
+    var ecrire=function(n){tous("[data-somme]",function(e){e.textContent=eur(n);});};
+    cancelAnimationFrame(anim);
+    if(CALME.matches||affiche===t){affiche=t;ecrire(t);}
+    else{var d=affiche,t0=performance.now();(function pas(m){var x=Math.max(0,Math.min(1,(m-t0)/420));affiche=Math.round(d+(t-d)*(1-Math.pow(1-x,3)));ecrire(affiche);if(x<1)anim=requestAnimationFrame(pas);})(t0);}
+    tous("[data-mois]",function(e){e.textContent=mo?"+ "+eur(mo)+" par mois":"en une fois";});
+    $("cfRecap").textContent=r.join(" + ");$("cfDit").textContent="Total "+eur(t)+(mo?" puis "+eur(mo)+" par mois":"");
+    var h="contact.html?projet="+encodeURIComponent("Bonjour, j'aimerais un devis pour : "+r.join(", ")+". Total estimé sur votre site : "+eur(t)+(mo?" puis "+eur(mo)+" par mois":"")+"."+(nom?" Mon commerce : "+nom+".":""));
+    tous("[data-devis]",function(e){e.href=h;});
   }
-  function suiv(){var k=Object.keys(OPT);return k[(k.indexOf(vue)+1)%k.length];}
-  /* téléphone : l'aperçu est sous les options, on l'amène à l'écran pour que le changement se voie */
-  function montrer(){if(matchMedia("(max-width:880px)").matches) scrollTo({top:$("cfSite").getBoundingClientRect().top+pageYOffset-92,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}
+  function prix(k){return eur(OPT[k].p)+(OPT[k].mois?"/mois":"");}
+  function action(k){
+    var o=OPT[k],n=q[k];
+    if(k==="base") return '<span class="inclus">✓ Inclus</span>';
+    if(!n) return '<button type="button" class="cf-add" data-a="1">Ajouter</button>';
+    if(o.max>1) return '<span class="cf-qte"><button type="button" data-a="-1" aria-label="Retirer une page">−</button><b>'+n+'</b><button type="button" data-a="1" aria-label="Ajouter une page"'+(n>=o.max?" disabled":"")+'>+</button></span>';
+    return '<button type="button" class="cf-add off" data-a="-1" aria-label="Retirer : '+o.n+'">✓ Ajouté</button>';
+  }
+  function compris(k){var o=OPT[k];return '<ul>'+o.l.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+(o.h?'<p>'+o.h+'</p>':"");}
+  function ajout(k,d){
+    q[k]=Math.max(0,Math.min(OPT[k].max,q[k]+d));total();choix();
+    var foc=function(z){if(!z.contains(document.activeElement))return function(){};return function(){var n=z.querySelector('[data-a="'+d+'"]:not([disabled])')||z.querySelector("[data-a]");if(n)n.focus({preventScroll:true});};};
+    var z=vue===k&&$("cfFiche").querySelector(".act");if(z){var f1=foc(z);z.innerHTML=action(k);f1();}
+    var m=$("cfmPiste").querySelector('[data-diapo="'+k+'"] .act');var f2=foc(m);m.innerHTML=action(k);f2();
+    $("cfNav").innerHTML=pages();$("cfmMenu").innerHTML=pages();
+  }
+  function choix(){
+    tous("#cfOptions [data-o],#cfmOnglets [data-o]",function(b){var k=b.getAttribute("data-o");b.setAttribute("aria-pressed",k===vue);b.classList.toggle("pris",!!q[k]);});
+    tous("#cfCartes [data-carte]",function(c){var k=c.getAttribute("data-carte");c.classList.toggle("pris",!!q[k]);c.querySelector(".etat").textContent=q[k]?(q[k]>1?q[k]+" ajoutées":k==="base"?"Inclus":"Ajouté"):"";});
+  }
+
+  /* ── construction ── */
+  $("cfOptions").innerHTML=K.map(function(k){return '<button type="button" class="cf-opt" data-o="'+k+'">'+OPT[k].n+'<span class="px">'+prix(k)+'</span></button>';}).join("");
+  $("cfCartes").innerHTML=K.map(function(k){return '<div class="cf-carte" data-carte="'+k+'"><div class="mini" inert aria-hidden="true"><div class="cf-page" data-scene="'+k+'"></div></div><div class="leg"><b>'+OPT[k].n+'</b><span class="px">'+prix(k)+'</span><span class="etat"></span></div><button type="button" class="ouvrir" data-ouvrir="'+k+'" aria-label="Essayer : '+OPT[k].n+', '+prix(k)+'"></button></div>';}).join("");
+  $("cfmOnglets").innerHTML=K.map(function(k){return '<button type="button" data-o="'+k+'">'+OPT[k].c+'</button>';}).join("");
+  $("cfmPiste").innerHTML=K.map(function(k){return '<section class="diapo" data-diapo="'+k+'" aria-label="'+OPT[k].n+'"><div class="cf-page" data-scene="'+k+'" tabindex="-1"></div><button type="button" class="voile" data-det tabindex="-1" aria-label="Fermer le détail"></button><div class="fiche"><div class="det" inert><h5>Ce qui est compris</h5>'+compris(k)+'</div><div class="fi"><div class="ti"><b>'+OPT[k].n+'</b><span class="px">'+prix(k)+'</span></div><div class="act">'+action(k)+'</div><p>'+OPT[k].t+' <button type="button" class="plus" data-det aria-expanded="false">Détails</button></p></div></div></section>';}).join("");
+  document.body.appendChild($("cfm"));
+
+  /* ── ordinateur ── */
   function fiche(){
-    var o=OPT[vue],n=q[vue],px=eur(o.p)+(o.mois?" par mois":""),act;
-    if(vue==="base") act='<span class="inclus">✓ Votre point de départ</span>';
-    else if(!n) act='<button type="button" class="cf-add" data-a="1">Ajouter pour '+px+'</button>';
-    else if(o.max>1) act='<div class="cf-qte"><button type="button" data-a="-1" aria-label="Retirer une page">−</button><span>'+n+(n>1?" pages":" page")+'</span><button type="button" data-a="1" aria-label="Ajouter une page"'+(n>=o.max?" disabled":"")+'>+</button></div>';
-    else act='<button type="button" class="cf-add off" data-a="-1">Retirer</button>';
-    $("cfFiche").innerHTML='<div><p>'+o.t+'</p>'+(o.d?'<p class="diff">'+o.d+'</p>':"")+'</div>'+act+
-      (o.l?'<details><summary>Voir les 8 points compris</summary><ul>'+o.l.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul><p>Non compris, sur devis : paiement en ligne, stock, agenda en temps réel, SMS.</p></details>':"")+
-      '<button type="button" class="cf-suite" data-suite="'+suiv()+'">Voir la suite : '+OPT[suiv()].n+'</button>';
+    $("cfFiche").innerHTML='<p>'+OPT[vue].t+'</p><div class="act">'+action(vue)+'</div><details><summary>Voir ce qui est compris</summary>'+compris(vue)+'</details>';
   }
-  function options(){
-    [].forEach.call($("cfOptions").children,function(b){var k=b.getAttribute("data-o");b.setAttribute("aria-pressed",k===vue);b.classList.toggle("pris",!!q[k]);});
+  function voir(k,s){
+    vue=k;sous=s||0;var p=$("cfPage");p.setAttribute("data-scene",k);rendre(k);
+    p.style.animation="none";void p.offsetWidth;p.style.animation="";haut(k);
+    $("cfNav").innerHTML=pages();$("cfmMenu").innerHTML=pages();fiche();choix();
   }
-  function tout(anim){
-    var d=M[m],s=$("cfSite").style;s.setProperty("--c",d.c);s.setProperty("--f",d.f);s.setProperty("--a",d.a);s.setProperty("--mf",d.mf);
-    $("cfUrl").textContent=d.u;$("cfNav").innerHTML=nav(d);
-    var ici=$("cfNav").querySelector(".ici");if(ici) $("cfNav").scrollLeft=ici.offsetLeft-$("cfNav").offsetLeft-90;
-    page(anim);fiche();options();total();
+
+  /* ── téléphone : plein écran ── */
+  var D=$("cfm"),piste=$("cfmPiste"),ferme=false,pose=0;
+  function carte(k){return $("cfCartes").querySelector('[data-carte="'+k+'"] .mini').getBoundingClientRect();}
+  function decoupe(r){return "inset("+Math.max(0,r.top)+"px "+Math.max(0,innerWidth-r.right)+"px "+Math.max(0,innerHeight-r.bottom)+"px "+Math.max(0,r.left)+"px round 22px)";}
+  function menu(o){D.classList.toggle("menu",o);$("cfmBurger").setAttribute("aria-expanded",o);$("cfmMenu").inert=!o;piste.inert=o;}
+  function detail(d,o){if(!d)return;var t=d.querySelector(".det");if(o){t.style.maxHeight=d.querySelector(".fiche").offsetTop-6+"px";t.classList.toggle("long",t.scrollHeight>t.clientHeight+1);t.scrollTop=0;}d.classList.toggle("ouvert",o);d.querySelector(".det").inert=!o;d.querySelector(".plus").setAttribute("aria-expanded",o);}
+  function fermeDet(){tous(".diapo.ouvert",function(d){detail(d,false);},piste);}
+  function actives(){tous(".diapo",function(d){d.inert=d.getAttribute("data-diapo")!==vue;},piste);}
+  function onglet(doux){var o=$("cfmOnglets"),b=o.querySelector('[data-o="'+vue+'"]');o.scrollTo({left:b.offsetLeft-(o.clientWidth-b.offsetWidth)/2,behavior:doux&&!CALME.matches?"smooth":"auto"});}
+  function aller(k,doux){tous(".diapo",function(d){d.inert=false;},piste);piste.scrollTo({left:K.indexOf(k)*piste.clientWidth,behavior:doux&&!CALME.matches?"smooth":"instant"});}
+  function ouvrir(k){
+    var r=carte(k);ferme=false;voir(k,0);D.showModal();document.documentElement.classList.add("cfm-la");menu(false);aller(k,false);actives();onglet(false);
+    try{history.pushState({cfm:1},"");}catch(e){}
+    if(!CALME.matches) D.animate([{clipPath:decoupe(r)},{clipPath:"inset(0px 0px 0px 0px round 0px)"}],{duration:500,easing:COURBE});
   }
-  function voir(o,s){vue=o;sous=s||0;tout(true);}
-  $("cfMetiers").innerHTML=Object.keys(M).map(function(k){return '<button type="button" data-m="'+k+'" aria-pressed="'+(k===m)+'">'+M[k].l+'</button>';}).join("");
-  $("cfMetiers").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;m=b.getAttribute("data-m");raz();[].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b);});tout(true);});
-  $("cfOptions").addEventListener("click",function(e){var b=e.target.closest("button");if(b){voir(b.getAttribute("data-o"));montrer();}});
-  $("cfNav").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=b.getAttribute("data-o"),s=+b.getAttribute("data-s");voir(o,s);var n=$("cfNav").querySelector(".ici");if(n)n.focus({preventScroll:true});});
-  $("cfFiche").addEventListener("click",function(e){var u=e.target.closest("[data-suite]");if(u){voir(u.getAttribute("data-suite"));montrer();$("cfFiche").querySelector("[data-suite]").focus({preventScroll:true});return;}var b=e.target.closest("[data-a]");if(!b)return;q[vue]=Math.max(0,Math.min(OPT[vue].max,q[vue]+(+b.getAttribute("data-a"))));$("cfNav").innerHTML=nav(M[m]);fiche();options();total();
-    var n=$("cfFiche").querySelector('[data-a="'+b.getAttribute("data-a")+'"]:not([disabled])')||$("cfFiche").querySelector("[data-a]");if(n)n.focus({preventScroll:true});});
-  $("cfPage").addEventListener("click",function(e){
-    var b=e.target.closest("[data-k]");if(!b||b.disabled)return;var k=b.getAttribute("data-k"),v=+b.getAttribute("data-v");
-    if(k==="nav"){voir("base",v);return;}
-    if(k==="raz")raz();else if(k==="plus")E.k[v]=Math.min(9,E.k[v]+1);else if(k==="moins")E.k[v]=Math.max(0,E.k[v]-1);
-    else if(k==="rok"||k==="cok"||k==="maj")E[k]=true;else E[k]=v;
-    page(false);if(k==="rok"||k==="cok"||k==="raz")$("cfPage").scrollTop=0;
+  function fermer(){
+    if(!D.open||ferme)return;ferme=true;fermeDet();
+    var c=$("cfCartes"),e=c.querySelector('[data-carte="'+vue+'"]');c.scrollTo({left:e.offsetLeft-(c.clientWidth-e.offsetWidth)/2,behavior:"instant"});
+    var fin=function(){D.close();document.documentElement.classList.remove("cfm-la");ferme=false;e.querySelector(".ouvrir").focus({preventScroll:true});};
+    if(CALME.matches){fin();return;}
+    var a=D.animate([{clipPath:"inset(0px 0px 0px 0px round 0px)"},{clipPath:decoupe(carte(vue))}],{duration:380,easing:COURBE,fill:"forwards"});
+    a.onfinish=function(){fin();a.cancel();};
+  }
+  function retour(){if(history.state&&history.state.cfm)history.back();else fermer();}
+  addEventListener("popstate",fermer);
+  D.addEventListener("cancel",function(e){e.preventDefault();retour();});
+  $("cfmX").addEventListener("click",retour);
+  piste.addEventListener("scroll",function(){
+    var i=Math.round(piste.scrollLeft/piste.clientWidth),k=K[i];
+    if(k&&k!==vue&&D.open&&!ferme){vue=k;fermeDet();choix();onglet(true);$("cfmMenu").innerHTML=pages();}
+    clearTimeout(pose);pose=setTimeout(function(){if(D.open)actives();},140);
+  },{passive:true});
+  $("cfmOnglets").addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(b){menu(false);aller(b.getAttribute("data-o"),true);}});
+  $("cfmBurger").addEventListener("click",function(){fermeDet();menu(!D.classList.contains("menu"));});
+  $("cfmMenu").addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(!b)return;var k=b.getAttribute("data-o");if(k==="base"){sous=+b.getAttribute("data-s");rendre("base");haut("base");}menu(false);$("cfmBurger").focus({preventScroll:true});aller(k,k!==vue);if(k===vue){actives();$("cfmMenu").innerHTML=pages();}});
+  piste.addEventListener("click",function(e){
+    var d=e.target.closest(".diapo"),a=e.target.closest("[data-a]");
+    if(a)ajout(d.getAttribute("data-diapo"),+a.getAttribute("data-a"));
+    else if(e.target.closest("[data-det]"))detail(d,!d.classList.contains("ouvert"));
   });
-  tout(false);
+  /* tirer le détail vers le bas pour le fermer, il suit le doigt */
+  piste.addEventListener("pointerdown",function(e){
+    var t=e.target.closest(".det");if(!t||t.classList.contains("long"))return;var y0=e.clientY,dy=0,d=t.closest(".diapo");
+    var bouge=function(x){dy=Math.max(0,x.clientY-y0);t.style.transition="none";t.style.transform="translateY("+dy+"px)";};
+    var lache=function(){removeEventListener("pointermove",bouge);removeEventListener("pointerup",lache);removeEventListener("pointercancel",lache);t.style.transition="";t.style.transform="";if(dy>50)detail(d,false);};
+    addEventListener("pointermove",bouge);addEventListener("pointerup",lache);addEventListener("pointercancel",lache);
+  });
+
+  /* ── commun ── */
+  $("cfCartes").addEventListener("click",function(e){var b=e.target.closest("[data-ouvrir]");if(b)ouvrir(b.getAttribute("data-ouvrir"));});
+  $("cfOptions").addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(b)voir(b.getAttribute("data-o"));});
+  $("cfNav").addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(!b)return;voir(b.getAttribute("data-o"),+b.getAttribute("data-s"));var n=$("cfNav").querySelector(".ici");if(n)n.focus({preventScroll:true});});
+  $("cfFiche").addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(b)ajout(vue,+b.getAttribute("data-a"));});
+  function jouer(e){
+    var b=e.target.closest("[data-k]");if(!b||b.disabled)return;var k=b.getAttribute("data-k"),v=+b.getAttribute("data-v"),s=b.closest("[data-scene]").getAttribute("data-scene");
+    if(k==="nav"){sous=v;$("cfNav").innerHTML=pages();$("cfmMenu").innerHTML=pages();}
+    else if(k==="raz")raz();else if(k==="plus")E.k[v]=Math.min(9,E.k[v]+1);else if(k==="moins")E.k[v]=Math.max(0,E.k[v]-1);
+    else if(k==="rok"||k==="cok"||k==="maj")E[k]=true;else E[k]=v;
+    if(k==="raz")K.forEach(rendre);else rendre(s);
+    if(k==="nav"||k==="rok"||k==="cok"||k==="raz")haut(s);
+  }
+  $("cfPage").addEventListener("click",jouer);piste.addEventListener("click",jouer);
+  function nommer(){nom=$("cfNom").value.trim();tous("[data-nom]",function(e){e.textContent=nom||"Votre commerce";});total();}
+  $("cfNav").insertAdjacentHTML("beforebegin",'<b class="cf-marque" data-nom></b>');
+  $("cfNom").addEventListener("input",nommer);
+  $("cfNom").addEventListener("keydown",function(e){if(e.key==="Enter")this.blur();});
+  matchMedia("(min-width:881px)").addEventListener("change",function(e){if(e.matches&&D.open)retour();});
+  K.forEach(rendre);voir("base",0);nommer();
 })();
 //CFJ1
 </script>
