@@ -53,6 +53,12 @@
     '.rd-t .rd-th .play,.rd-chez .rd-th .play{display:none}',
     '.card.rd-chez{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}',
     '.card.rd-chez p{margin:8px 0 0;font-size:.92rem;line-height:1.55;color:var(--ink)}',
+    '.rd-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}',
+    '.card.rd-p{padding:14px 16px}',
+    '.rd-p-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}',
+    '.rd-p-h b{font-family:var(--disp);font-weight:800;font-size:1rem;color:var(--ink)}',
+    '.rd-p-h span{font-size:.78rem;font-weight:600;color:var(--gl)}',
+    '.card.rd-p p{margin:6px 0 0;font-size:.88rem;line-height:1.5}',
     '.rd-src{margin-top:22px;font-size:.8rem;color:var(--mut);line-height:1.8}',
     '.rd-src a{color:var(--acc);text-decoration:none}',
     '@media(max-width:700px){.rd-i-body{grid-template-columns:110px 1fr;gap:14px;padding:14px}.rd-acc{font-size:1.08rem}.rd-plans{grid-template-columns:1fr}.rd-plans li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px}.rd-plans li::before{margin:0;flex:none}.rd-stat{font-size:1.85rem}.card.rd-t,.card.rd-chez{grid-template-columns:84px 1fr;gap:12px 14px}}',
@@ -106,6 +112,9 @@
           '<div class="rd-chips">' + chip('⏱', d.duree) + chip('📅', d.quand) + chip('🎵', d.son) + '</div>' +
           (plus ? '<details class="rd-more"><summary>Plus de détails</summary>' + plus + '</details>' : '') + '</div></div></div>';
       }).join('') + '</div>' +
+      ((c.a_prevoir || []).length ? '<div class="rd-lbl">📅 À prévoir</div><div class="rd-prev">' + c.a_prevoir.map(function (a) {
+        return '<div class="card rd-p"><div class="rd-p-h"><b>' + esc(a.evenement) + '</b><span>' + esc(a.quand) + '</span></div><p>' + esc(a.conseil) + '</p></div>';
+      }).join('') + '</div>' : '') +
       '<div class="rd-lbl">📈 Ce qui marche en ce moment</div><div class="rd-tends">' + (c.tendances || []).map(function (t) {
         var haut = t.badge ? '<div>' + stat(t.badge) + '</div>' : '<div class="rd-t-cal">' + esc(t.titre) + '</div>';
         return '<div class="card rd-t">' + thumb(t.image, t.video_url, '', url(t.video_url) ? '🎬' : '🗓️') + haut + '<div class="rd-t-txt">' + (t.badge ? '<h4>' + esc(t.titre) + '</h4>' : '') + '<p>' + esc(t.constat) + '</p>' + (t.pour_vous ? '<p class="pr">→ ' + esc(t.pour_vous) + '</p>' : '') +
