@@ -53,6 +53,7 @@
     '.rd-t .rd-th .play,.rd-chez .rd-th .play{display:none}',
     '.card.rd-chez{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}',
     '.card.rd-chez p{margin:8px 0 0;font-size:.92rem;line-height:1.55;color:var(--ink)}',
+    '.rd-moins{display:grid;gap:10px}.card.rd-m{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}.card.rd-m b{display:block;font-size:.92rem;line-height:1.45;color:var(--ink)}.card.rd-m small{display:block;margin-top:4px;font-size:.8rem;color:var(--mute,#9a93a5)}.rd-m .rd-th .play{display:none}',
     '.rd-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}',
     '.card.rd-p{padding:14px 16px}',
     '.rd-p-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}',
@@ -133,6 +134,9 @@
           (t.preuve ? '<details class="rd-more"><summary>Les chiffres</summary><p>' + esc(t.preuve) + '</p></details>' : '') + '</div></div>';
       }).join('') + '</div>' +
       (c.chez_vous ? '<div class="rd-lbl">⭐ Chez vous</div><div class="card rd-chez">' + thumb(c.chez_vous_image, c.chez_vous_video_url, '', '⭐') + '<div>' + stat(c.chez_vous_badge) + '<p>' + esc(c.chez_vous) + '</p></div></div>' : '') +
+      ((c.moins_pris || []).length ? '<div class="rd-lbl">📉 Ce qui a moins pris</div><div class="rd-moins">' + c.moins_pris.map(function (m) {
+        return '<div class="card rd-m">' + thumb(m.image, m.video_url, '', '📉') + '<div><b>' + esc(m.texte) + '</b>' + (m.legende ? '<small>« ' + esc(m.legende) + ' »</small>' : '') + '</div></div>';
+      }).join('') + '</div>' : '') +
       ((c.sources || []).length ? '<details class="rd-more rd-src"><summary>Sources</summary><p>' + (c.sources || []).filter(function (s) { return url(s.url); }).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.titre || s.url) + '</a>'; }).join(' · ') + '</p></details>' : '');
     el.innerHTML = h;
   }
