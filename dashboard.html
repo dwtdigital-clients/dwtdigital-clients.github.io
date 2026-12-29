@@ -187,6 +187,49 @@ button{font-family:var(--body);cursor:pointer}
 .mp-ok{width:auto;margin-top:0;padding:9px 16px;font-size:.82rem}
 .mp-ok:disabled{opacity:.45;cursor:not-allowed}
 
+/* ===== ONGLET PROSPECTS ===== */
+.prosp-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.prosp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.prosp-card{position:relative;padding:18px 18px 14px;border-radius:18px;overflow:hidden;background:rgba(20,4,32,.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--border);cursor:pointer;transition:transform .18s,border-color .18s}
+.prosp-card:hover{transform:translateY(-2px);border-color:rgba(212,155,255,.45)}
+.prosp-card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.prosp-card-id{flex:1;min-width:0}
+.prosp-card-id b{display:block;font-size:.98rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prosp-card-id span{font-size:.8rem;color:var(--mut)}
+.prosp-score-badge{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:1.1rem}
+.prosp-statut{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.prosp-st-nouveau{background:rgba(123,31,162,.22);color:var(--acc);border:1px solid rgba(212,155,255,.3)}
+.prosp-st-contacte{background:rgba(63,169,255,.16);color:#3fa9ff;border:1px solid rgba(63,169,255,.32)}
+.prosp-st-chaud{background:rgba(232,163,61,.18);color:#e8a33d;border:1px solid rgba(232,163,61,.35)}
+.prosp-st-froid{background:rgba(255,255,255,.06);color:var(--mut);border:1px solid var(--border)}
+.prosp-st-client{background:rgba(99,175,33,.16);color:var(--gl);border:1px solid rgba(99,175,33,.32)}
+.prosp-concurrent-preview{font-size:.82rem;color:#ffcf86;margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(232,163,61,.08);border:1px solid rgba(232,163,61,.2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.prosp-accroche-preview{font-size:.8rem;color:var(--mut);font-style:italic;margin-bottom:10px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.prosp-card-foot{display:flex;gap:5px;flex-wrap:wrap}
+.prosp-modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(6,3,12,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.prosp-modal.on{display:flex}
+.prosp-modal-box{width:min(680px,100%);max-height:92vh;overflow-y:auto;border-radius:20px;background:#140420;border:1px solid var(--border);box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.prosp-modal-head{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
+.prosp-modal-head b{font-family:var(--disp);font-weight:700;font-size:1.1rem}
+.prosp-modal-body{padding:18px 22px 22px}
+.prosp-detail-section{margin-bottom:18px}
+.prosp-detail-section h4{font-family:var(--disp);font-weight:700;font-size:.92rem;margin:0 0 8px;color:var(--acc)}
+.prosp-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prosp-info-grid>div{font-size:.88rem}
+.prosp-info-label{display:block;font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.prosp-concurrent-box{font-size:.9rem;padding:12px 14px;border-radius:12px;background:rgba(232,163,61,.08);border-left:3px solid #e8a33d;color:#ffcf86}
+.prosp-perte-box{font-size:.9rem;padding:12px 14px;border-radius:12px;background:rgba(255,82,82,.06);border-left:3px solid #ff5252;color:#ff8a80}
+.prosp-accroche-box{font-size:.9rem;padding:12px 14px;border-radius:12px;background:rgba(99,175,33,.06);border-left:3px solid var(--g);color:var(--gl);font-style:italic}
+.prosp-statut-btn{font-size:.74rem;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--mut);cursor:pointer;margin-right:4px;margin-bottom:4px;font-family:var(--body);transition:all .16s}
+.prosp-statut-btn:hover{color:var(--ink);border-color:rgba(212,155,255,.4)}
+.prosp-statut-btn.active{cursor:default}
+.prosp-statut-btn.prosp-st-nouveau.active{background:rgba(123,31,162,.22);color:var(--acc);border-color:rgba(212,155,255,.3)}
+.prosp-statut-btn.prosp-st-contacte.active{background:rgba(63,169,255,.16);color:#3fa9ff;border-color:rgba(63,169,255,.32)}
+.prosp-statut-btn.prosp-st-chaud.active{background:rgba(232,163,61,.18);color:#e8a33d;border-color:rgba(232,163,61,.35)}
+.prosp-statut-btn.prosp-st-froid.active{background:rgba(255,255,255,.06);color:var(--mut);border-color:var(--border)}
+.prosp-statut-btn.prosp-st-client.active{background:rgba(99,175,33,.16);color:var(--gl);border-color:rgba(99,175,33,.32)}
+@media(max-width:900px){.prosp-grid{grid-template-columns:1fr}.prosp-info-grid{grid-template-columns:1fr}.prosp-modal{padding:0}.prosp-modal-box{max-height:100vh;border-radius:0}}
+
 /* ===== ONGLET MESSAGERIE ===== */
 .msgwrap{display:grid;grid-template-columns:308px 1fr;gap:18px;align-items:start}
 .msgwrap>*{min-width:0}
@@ -405,6 +448,7 @@ button{font-family:var(--body);cursor:pointer}
     <a class="snav-item" data-tab="demandes" onclick="switchTab('demandes',this)"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Demandes</span><span class="snav-badge" id="nav-demandes-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="messagerie" onclick="switchTab('messagerie',this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-11.7 7.7L3 21l1.8-6.3A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Messagerie</span><span class="snav-badge" id="nav-messagerie-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="devis" onclick="switchTab('devis',this)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg><span>Devis</span></a>
+    <a class="snav-item" data-tab="prospects" onclick="switchTab('prospects',this)"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span>Prospects</span><span class="snav-badge" id="nav-prospects-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="audits" onclick="switchTab('audits',this)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Audits</span><span class="snav-badge" id="nav-audits-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="publications" onclick="switchTab('publications',this)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 3v3M16 3v3"/></svg><span>Publications</span><span class="snav-badge" id="nav-pubs-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="nouveau" onclick="switchTab('nouveau',this)"><svg viewBox="0 0 24 24"><circle cx="11" cy="8" r="3.4"/><path d="M4.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 7v6M22 10h-6"/></svg><span>Nouveau client</span></a>
@@ -521,6 +565,17 @@ button{font-family:var(--body);cursor:pointer}
       </div>
     </section>
 
+    <!-- ONGLET PROSPECTS -->
+    <section class="tab-panel" data-panel="prospects">
+      <div class="sec-head">
+        <h2>Pipeline Prospects</h2>
+        <button class="btn-primary" style="width:auto;padding:10px 18px;font-size:.85rem" onclick="prospAddModal()">+ Ajouter un prospect</button>
+      </div>
+      <div class="prosp-filters" id="prosp-filters"></div>
+      <div class="prosp-kpis" id="prosp-kpis"></div>
+      <div class="prosp-grid" id="prosp-grid"><p class="empty">Chargement…</p></div>
+    </section>
+
     <!-- ONGLET AUDITS -->
     <section class="tab-panel" data-panel="audits">
       <div class="sec-head"><h2>Audits reçus</h2><p class="card-sub">Les demandes d'audit du site. Copie l'audit et envoie-le au prospect (Zoho).</p></div>
@@ -600,6 +655,32 @@ button{font-family:var(--body);cursor:pointer}
   </main>
 </div>
 
+<!-- Modal detail prospect -->
+<div class="prosp-modal" id="prosp-detail" onclick="if(event.target===this)prospCloseDetail()">
+  <div class="prosp-modal-box" id="prosp-detail-box"></div>
+</div>
+
+<!-- Modal ajouter prospect -->
+<div class="prosp-modal" id="prosp-add" onclick="if(event.target===this)prospCloseAdd()">
+  <div class="prosp-modal-box">
+    <div class="prosp-modal-head"><b>Ajouter un prospect</b><button class="lv-x" onclick="prospCloseAdd()">&times;</button></div>
+    <div class="prosp-modal-body">
+      <div class="nc-row"><div class="field"><label for="pa-nom">Nom / Commerce *</label><input id="pa-nom" placeholder="EM Cash & Carry"></div><div class="field"><label for="pa-secteur">Secteur</label><input id="pa-secteur" placeholder="Grossiste alimentaire"></div></div>
+      <div class="nc-row"><div class="field"><label for="pa-adresse">Adresse</label><input id="pa-adresse" placeholder="56 Route de Chartres, 78190 Trappes"></div><div class="field"><label for="pa-ville">Ville *</label><input id="pa-ville" placeholder="Trappes"></div></div>
+      <div class="nc-row"><div class="field"><label for="pa-tel">Téléphone</label><input id="pa-tel" placeholder="01 23 45 67 89"></div><div class="field"><label for="pa-email">Email</label><input id="pa-email" type="email" placeholder="contact@example.fr"></div></div>
+      <div class="nc-row"><div class="field"><label for="pa-site">Site web</label><input id="pa-site" placeholder="https://example.fr"></div><div class="field"><label for="pa-dirigeant">Dirigeant</label><input id="pa-dirigeant" placeholder="Walid Bensebaa"></div></div>
+      <div class="nc-row"><div class="field"><label for="pa-instagram">Instagram</label><input id="pa-instagram" placeholder="@compte"></div><div class="field"><label for="pa-facebook">Facebook</label><input id="pa-facebook" placeholder="URL page"></div></div>
+      <div class="field"><label for="pa-score">Score de besoin (1-10)</label><input id="pa-score" type="number" min="1" max="10" value="5"></div>
+      <div class="field"><label for="pa-concurrent">Comparaison concurrence</label><textarea id="pa-concurrent" rows="3" placeholder="Ex: Son concurrent X est en page 1 Google avec 150 avis..."></textarea></div>
+      <div class="field"><label for="pa-perte">Ce qu'il perd</label><textarea id="pa-perte" rows="3" placeholder="Ex: Son site met 5s à charger, 53% des visiteurs partent..."></textarea></div>
+      <div class="field"><label for="pa-accroche">Accroche terrain</label><textarea id="pa-accroche" rows="4" placeholder="Le pitch personnalisé pour ce prospect..."></textarea></div>
+      <div class="field"><label for="pa-notes">Notes personnelles</label><textarea id="pa-notes" rows="2" placeholder="Notes libres..."></textarea></div>
+      <button class="btn-primary" type="button" onclick="prospCreate()" id="pa-btn">Ajouter le prospect</button>
+      <div id="pa-msg" style="margin-top:10px;font-size:.86rem"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ===== Panneau Publier le site ===== -->
 <div class="pubm" id="pubm" aria-hidden="true">
   <div class="pubm-panel" role="dialog" aria-modal="true" aria-label="Publier le site du client">
@@ -650,7 +731,7 @@ button{font-family:var(--body);cursor:pointer}
   var MODE = 'demo';          // 'demo' | 'live'
   var JWT = null;             // token Supabase de l'admin (mode live)
   var ADMIN_EMAIL = '';
-  var DATA = { clients: [], modifications: [], notifications: [], devis: [] };
+  var DATA = { clients: [], modifications: [], notifications: [], devis: [], prospects: [] };
   var DEMO_PUBS = null; // état des publications en mode démo (aperçu sans compte)
 
   function g(id){ return document.getElementById(id); }
@@ -684,6 +765,11 @@ button{font-family:var(--body);cursor:pointer}
       devis: [
         { id:'dv-1', numero:'DWT-2026-001', prospect_nom:'Julie Martin', prospect_commerce:'Fleurs & Co', prospect_email:'julie@fleursco.fr', prospect_tel:'06 12 34 56 78', pack:'Social Pro', lignes:[{label:'Pack Social Pro', type:'mensuel', qty:1, prix_unitaire:497}], total_mensuel:497, total_oneshot:0, statut:'envoye', created_at:'2026-06-22T11:00:00Z', valid_until:'2026-07-22' },
         { id:'dv-2', numero:'DWT-2026-002', prospect_nom:'Ahmed', prospect_commerce:'Resto du Coin', prospect_email:'', prospect_tel:'06 98 76 54 32', pack:'Premium', lignes:[{label:'Pack Premium', type:'mensuel', qty:1, prix_unitaire:950},{label:'Création de logo', type:'one-shot', qty:1, prix_unitaire:250}], total_mensuel:950, total_oneshot:250, statut:'brouillon', created_at:'2026-06-24T09:30:00Z', valid_until:'2026-07-24' }
+      ],
+      prospects: [
+        { id:'prosp-1', nom:'EM Cash & Carry', secteur:'Grossiste alimentaire', adresse:'56 Route de Chartres', ville:'Trappes', tel:'', email:'', site:'https://new-em.fr', dirigeant:'Walid Bensebaa', instagram:'@new.em_officiel', facebook:'', score:7, statut:'nouveau', concurrent:'Metro et Fresh Distrib apparaissent en page 1 Google pour "grossiste alimentaire Yvelines". EM Cash & Carry est absent des résultats.', perte:'Le site met +5s à charger sur mobile. 53% des visiteurs quittent un site qui met plus de 3s (source Google). 75% ne vont jamais en page 2 de Google (source Backlinko).', accroche:'Vos concurrents Metro et Fresh Distrib sont en première page Google quand un restaurateur cherche un grossiste dans les Yvelines. Votre site existe mais il est très lent — plus de la moitié des visiteurs partent avant de voir vos produits. Un site rapide et bien référencé pourrait vous rendre visible auprès de tous les pros du 78.', notes:'', created_at:'2026-12-29T10:00:00Z' },
+        { id:'prosp-2', nom:'Cabinet Sourire', secteur:'Dentiste', adresse:'12 Rue de la Paix', ville:'Chaville', tel:'01 47 50 00 00', email:'', site:'', dirigeant:'Dr Martin', instagram:'', facebook:'', score:9, statut:'nouveau', concurrent:'Clinique des Carmes (Chaville) : 87 avis Google, note 4.6/5, site moderne avec prise de RDV en ligne. Cabinet Sourire : 12 avis, note 3.8/5, aucun site web.', perte:'Sans site web, les patients qui cherchent "dentiste Chaville" sur Google ne vous trouvent pas. 77% des patients cherchent leur médecin en ligne avant de prendre RDV (source IFOP 2024).', accroche:'La Clinique des Carmes a 87 avis Google et un site avec prise de rendez-vous en ligne. Vous avez 12 avis et pas de site. Les patients qui cherchent un dentiste à Chaville sur Google ne vous voient pas — ils vont chez votre concurrent. Un site simple avec un bouton de RDV pourrait changer ça.', notes:'', created_at:'2026-12-29T10:00:00Z' },
+        { id:'prosp-3', nom:'Boulangerie du Marché', secteur:'Boulangerie', adresse:'3 Place du Marché', ville:'Sèvres', tel:'01 45 34 00 00', email:'', site:'https://boulangerie-marche-sevres.fr', dirigeant:'', instagram:'', facebook:'Boulangerie du Marché Sèvres', score:6, statut:'contacte', concurrent:'La Mie Câline (Sèvres) : page Instagram active avec 2.3k abonnés, posts 3x/semaine, stories quotidiennes. Boulangerie du Marché : page Facebook inactive depuis 8 mois.', perte:'Votre page Facebook n\'a pas publié depuis 8 mois. Les clients fidèles oublient, les nouveaux ne vous découvrent pas. Dans la boulangerie-pâtisserie, les posts de produits frais génèrent en moyenne 3 à 5% d\'engagement (source Hootsuite 2024).', accroche:'La Mie Câline poste 3 fois par semaine sur Instagram et a 2300 abonnés. Votre page Facebook n\'a rien publié depuis 8 mois. Vos croissants sont peut-être meilleurs, mais en ligne, c\'est eux que les gens voient. Quelques posts par semaine avec vos produits frais pourraient ramener des clients dans votre boutique.', notes:'Rencontré au marché de Sèvres. Semblait intéressé.', created_at:'2026-12-28T14:00:00Z' }
       ]
     };
   }
@@ -739,6 +825,22 @@ button{font-family:var(--body);cursor:pointer}
       if (path === '/admin/create-publication'){ if(!DEMO_PUBS) DEMO_PUBS=[]; var np={ id:'p'+Date.now(), client_id:body.client_id, reseau:body.reseau||'instagram', legende:body.legende||'', image_url:body.image||'', date_proposee:body.date_proposee||null, statut:'a_valider', reponse_client:null, commentaire_client:null, date_client:null, created_at:new Date().toISOString() }; DEMO_PUBS.unshift(np); return { ok:true, data:np }; }
       if (path === '/admin/update-publication'){ if(DEMO_PUBS){ for(var pi=0;pi<DEMO_PUBS.length;pi++){ if(DEMO_PUBS[pi].id===body.id){ for(var kk in body){ if(kk!=='id') DEMO_PUBS[pi][kk]=body[kk]; } } } } return { ok:true, data:{ updated:true } }; }
       if (path === '/admin/delete-publication'){ if(DEMO_PUBS){ DEMO_PUBS=DEMO_PUBS.filter(function(x){ return x.id!==body.id; }); } return { ok:true, data:{ deleted:true } }; }
+      if (path === '/admin/prospects') return { ok:true, data: DATA.prospects };
+      if (path === '/admin/create-prospect') {
+        var np = Object.assign({}, body, { id: 'prosp-' + Date.now(), created_at: new Date().toISOString() });
+        DATA.prospects.push(np);
+        return { ok:true, data: np };
+      }
+      if (path === '/admin/update-prospect') {
+        for (var pi=0; pi<DATA.prospects.length; pi++) {
+          if (DATA.prospects[pi].id === body.id) { Object.assign(DATA.prospects[pi], body); return { ok:true, data: DATA.prospects[pi] }; }
+        }
+        return { ok:false, error:'Prospect introuvable' };
+      }
+      if (path === '/admin/delete-prospect') {
+        DATA.prospects = DATA.prospects.filter(function(p){ return p.id !== body.id; });
+        return { ok:true, data:{ deleted:true } };
+      }
       if (path === '/create-devis'){
         var dn = DATA.devis.length + 1;
         var dnum = 'DWT-2026-' + String(dn).padStart(3,'0');
@@ -775,6 +877,7 @@ button{font-family:var(--body);cursor:pointer}
     // ouvrir Audits = recharger (voir les nouveaux + statuts à jour)
     if (id==='audits' && typeof loadAudits==='function'){ loadAudits(); }
     if (id==='publications' && typeof loadPublications==='function'){ loadPublications(); }
+    if (id==='prospects' && typeof renderProspects==='function'){ renderProspects(); }
   };
 
   // ===== CONNEXION =====
@@ -897,10 +1000,12 @@ button{font-family:var(--body);cursor:pointer}
     await loadNotifications();
     await loadClients();
     await loadDevis();
+    await loadProspects();
     await loadAudits();
     renderDemandes();
     renderMessagerie();
     renderDevis();
+    renderProspects();
     dvInitForm();
   }
 
@@ -2197,6 +2302,224 @@ button{font-family:var(--body);cursor:pointer}
     msg.style.color='var(--gl)'; msg.textContent='Devis '+res.data.numero+' enregistré'+(MODE==='demo'?' (démo)':'')+'. Ouvre-le via « Voir » → page partageable / PDF.';
     ['dv-nom','dv-commerce','dv-email','dv-tel','dv-notes'].forEach(function(id){ var e=g(id); if(e) e.value=''; });
     dvInitForm();
+  };
+
+  // ===== ONGLET PROSPECTS =====
+  var PROSP_FILTER = 'tous';
+
+  async function loadProspects(){
+    var r = await api('/admin/prospects', {});
+    DATA.prospects = r.ok ? (r.data || []) : [];
+  }
+
+  function prospScoreColor(s){
+    if (s >= 8) return { bg:'rgba(255,82,82,.2)', border:'#ff5252', color:'#ff8a80' };
+    if (s >= 5) return { bg:'rgba(232,163,61,.2)', border:'#e8a33d', color:'#ffcf86' };
+    return { bg:'rgba(99,175,33,.2)', border:'#63AF21', color:'#7BC93A' };
+  }
+
+  function prospStatutLabel(s){
+    var map = { nouveau:'Nouveau', contacte:'Contacté', chaud:'Chaud', froid:'Froid', client:'Client' };
+    return map[s] || s;
+  }
+  function prospStatutClass(s){
+    var map = { nouveau:'prosp-st-nouveau', contacte:'prosp-st-contacte', chaud:'prosp-st-chaud', froid:'prosp-st-froid', client:'prosp-st-client' };
+    return map[s] || '';
+  }
+
+  function prospFilterGroup(s){
+    if (s==='nouveau') return 'actifs';
+    if (s==='contacte') return 'actifs';
+    if (s==='chaud') return 'chauds';
+    if (s==='froid') return 'froids';
+    if (s==='client') return 'convertis';
+    return 'actifs';
+  }
+
+  window.prospSetFilter = function(f){ PROSP_FILTER=f; renderProspects(); };
+
+  function renderProspects(){
+    var all = (DATA.prospects || []).slice().sort(function(a,b){ return (b.score||0)-(a.score||0); });
+
+    var counts = { tous:all.length, actifs:0, chauds:0, froids:0, convertis:0 };
+    all.forEach(function(p){ var gr=prospFilterGroup(p.statut); if(counts[gr]!==undefined) counts[gr]++; });
+
+    var filtersHtml = '';
+    ['tous','actifs','chauds','froids','convertis'].forEach(function(f){
+      var labels = { tous:'Tous', actifs:'Actifs', chauds:'Chauds', froids:'Froids', convertis:'Clients' };
+      filtersHtml += '<button class="fbtn'+(PROSP_FILTER===f?' on':'')+'" onclick="prospSetFilter(\''+f+'\')">'+labels[f]+'<span class="c">'+counts[f]+'</span></button>';
+    });
+    g('prosp-filters').innerHTML = filtersHtml;
+
+    g('prosp-kpis').innerHTML =
+      '<div class="kpis" style="margin-bottom:16px">'+
+      '<div class="kpi"><div class="kv">'+all.length+'</div><div class="kl">Prospects total</div></div>'+
+      '<div class="kpi"><div class="kv">'+counts.actifs+'</div><div class="kl">À contacter</div></div>'+
+      '<div class="kpi"><div class="kv">'+counts.chauds+'</div><div class="kl">Chauds</div></div>'+
+      '<div class="kpi"><div class="kv" style="color:var(--gl)">'+counts.convertis+'</div><div class="kl">Convertis en clients</div></div>'+
+      '</div>';
+
+    var filtered = PROSP_FILTER==='tous' ? all : all.filter(function(p){ return prospFilterGroup(p.statut)===PROSP_FILTER; });
+
+    if (!filtered.length){
+      g('prosp-grid').innerHTML = '<p class="empty">Aucun prospect '+(PROSP_FILTER!=='tous'?'dans cette catégorie':'')+'.</p>';
+      return;
+    }
+
+    var html = '';
+    filtered.forEach(function(p){
+      var sc = prospScoreColor(p.score||0);
+      html += '<div class="prosp-card" style="border-left:4px solid '+sc.border+'" onclick="prospShowDetail(\''+p.id+'\')">';
+      html += '<div class="prosp-card-top">';
+      html += '<div class="prosp-score-badge" style="background:'+sc.bg+';color:'+sc.color+'">'+(p.score||'?')+'</div>';
+      html += '<div class="prosp-card-id"><b>'+esc(p.nom)+'</b><span>'+esc(p.secteur||'')+(p.ville?' · '+esc(p.ville):'')+'</span></div>';
+      html += '<span class="prosp-statut '+prospStatutClass(p.statut)+'">'+prospStatutLabel(p.statut)+'</span>';
+      html += '</div>';
+      if (p.concurrent){
+        var preview = p.concurrent.length > 120 ? p.concurrent.substring(0,120)+'…' : p.concurrent;
+        html += '<div class="prosp-concurrent-preview">'+esc(preview)+'</div>';
+      }
+      if (p.accroche){
+        var accPreview = p.accroche.length > 100 ? p.accroche.substring(0,100)+'…' : p.accroche;
+        html += '<div class="prosp-accroche-preview">'+esc(accPreview)+'</div>';
+      }
+      html += '<div class="prosp-card-foot">';
+      if (p.site) html += '<span class="tag">Site</span>';
+      if (p.instagram) html += '<span class="tag">Insta</span>';
+      if (p.facebook) html += '<span class="tag">FB</span>';
+      if (!p.site && !p.instagram && !p.facebook) html += '<span class="tag" style="color:#ff8a80;border-color:rgba(255,82,82,.4)">Aucune présence</span>';
+      html += '</div>';
+      html += '</div>';
+    });
+    g('prosp-grid').innerHTML = html;
+
+    var badge = g('nav-prospects-n');
+    if (badge) {
+      var newCount = all.filter(function(p){ return p.statut==='nouveau'; }).length;
+      badge.textContent = newCount;
+      badge.style.display = newCount > 0 ? '' : 'none';
+    }
+  }
+
+  window.prospShowDetail = function(id){
+    var p = DATA.prospects.find(function(x){ return x.id===id; });
+    if (!p) return;
+    var sc = prospScoreColor(p.score||0);
+
+    var html = '<div class="prosp-modal-head">';
+    html += '<div><b>'+esc(p.nom)+'</b><br><span style="font-size:.85rem;color:var(--mut)">'+esc(p.secteur||'')+(p.ville?' · '+esc(p.ville):'')+'</span></div>';
+    html += '<button class="lv-x" onclick="prospCloseDetail()">&times;</button>';
+    html += '</div>';
+    html += '<div class="prosp-modal-body">';
+
+    html += '<div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">';
+    html += '<div class="prosp-score-badge" style="background:'+sc.bg+';color:'+sc.color+';font-size:1.2rem;width:48px;height:48px">'+(p.score||'?')+'</div>';
+    html += '<div><b style="font-size:1.1rem">Score de besoin : '+(p.score||'?')+'/10</b><br>';
+    html += '<div style="margin-top:4px">';
+    ['nouveau','contacte','chaud','froid','client'].forEach(function(st){
+      var active = p.statut===st;
+      html += '<button class="prosp-statut-btn '+(active?prospStatutClass(st)+' active':'')+'" onclick="prospUpdateStatus(\''+p.id+'\',\''+st+'\')" '+(active?'disabled':'')+'>'+prospStatutLabel(st)+'</button>';
+    });
+    html += '</div></div></div>';
+
+    html += '<div class="prosp-detail-section"><h4>Informations</h4><div class="prosp-info-grid">';
+    if (p.dirigeant) html += '<div><span class="prosp-info-label">Dirigeant</span>'+esc(p.dirigeant)+'</div>';
+    if (p.adresse) html += '<div><span class="prosp-info-label">Adresse</span>'+esc(p.adresse)+(p.ville?', '+esc(p.ville):'')+'</div>';
+    if (p.tel) html += '<div><span class="prosp-info-label">Téléphone</span><a href="tel:'+esc(p.tel)+'" style="color:var(--acc)">'+esc(p.tel)+'</a></div>';
+    if (p.email) html += '<div><span class="prosp-info-label">Email</span><a href="mailto:'+esc(p.email)+'" style="color:var(--acc)">'+esc(p.email)+'</a></div>';
+    if (p.site) html += '<div><span class="prosp-info-label">Site web</span><a href="'+esc(p.site)+'" target="_blank" style="color:var(--acc)">'+esc(p.site)+'</a></div>';
+    if (p.instagram) html += '<div><span class="prosp-info-label">Instagram</span>'+esc(p.instagram)+'</div>';
+    if (p.facebook) html += '<div><span class="prosp-info-label">Facebook</span>'+esc(p.facebook)+'</div>';
+    html += '</div></div>';
+
+    if (p.concurrent){
+      html += '<div class="prosp-detail-section"><h4>Comparaison concurrence</h4>';
+      html += '<div class="prosp-concurrent-box">'+esc(p.concurrent).replace(/\n/g,'<br>')+'</div></div>';
+    }
+
+    if (p.perte){
+      html += '<div class="prosp-detail-section"><h4>Ce qu\'il perd</h4>';
+      html += '<div class="prosp-perte-box">'+esc(p.perte).replace(/\n/g,'<br>')+'</div></div>';
+    }
+
+    if (p.accroche){
+      html += '<div class="prosp-detail-section"><h4>Accroche terrain</h4>';
+      html += '<div class="prosp-accroche-box">'+esc(p.accroche).replace(/\n/g,'<br>')+'</div></div>';
+    }
+
+    html += '<div class="prosp-detail-section"><h4>Notes</h4>';
+    html += '<textarea id="prosp-notes-edit" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--ink);font-family:var(--body);font-size:.9rem;resize:vertical">'+(p.notes?esc(p.notes):'')+'</textarea>';
+    html += '<button class="btn-primary" style="width:auto;padding:8px 16px;font-size:.82rem;margin-top:8px" onclick="prospSaveNotes(\''+p.id+'\')">Sauvegarder les notes</button>';
+    html += '</div>';
+
+    html += '<div style="display:flex;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">';
+    html += '<button class="btn-primary" style="width:auto;padding:10px 18px;font-size:.85rem;background:linear-gradient(120deg,var(--v),var(--g))" onclick="prospConvertToClient(\''+p.id+'\')">Convertir en client</button>';
+    html += '<button style="padding:10px 18px;font-size:.85rem;border-radius:999px;border:1px solid rgba(255,82,82,.4);background:rgba(255,82,82,.1);color:#ff8a80;cursor:pointer;font-family:var(--body)" onclick="prospArchive(\''+p.id+'\')">Archiver</button>';
+    html += '</div>';
+
+    html += '</div>';
+    g('prosp-detail-box').innerHTML = html;
+    g('prosp-detail').classList.add('on');
+  };
+
+  window.prospCloseDetail = function(){ g('prosp-detail').classList.remove('on'); };
+  window.prospCloseAdd = function(){ g('prosp-add').classList.remove('on'); };
+  window.prospAddModal = function(){ g('prosp-add').classList.add('on'); };
+
+  window.prospCreate = async function(){
+    var nom = g('pa-nom').value.trim();
+    var ville = g('pa-ville').value.trim();
+    if (!nom || !ville){ g('pa-msg').innerHTML='<span style="color:#ff8b8b">Nom et ville requis.</span>'; return; }
+    var btn = g('pa-btn'); btn.disabled=true; btn.textContent='Ajout…';
+    var body = {
+      nom:nom, secteur:g('pa-secteur').value.trim(), adresse:g('pa-adresse').value.trim(), ville:ville,
+      tel:g('pa-tel').value.trim(), email:g('pa-email').value.trim(), site:g('pa-site').value.trim(),
+      dirigeant:g('pa-dirigeant').value.trim(), instagram:g('pa-instagram').value.trim(), facebook:g('pa-facebook').value.trim(),
+      score:parseInt(g('pa-score').value)||5, statut:'nouveau',
+      concurrent:g('pa-concurrent').value.trim(), perte:g('pa-perte').value.trim(),
+      accroche:g('pa-accroche').value.trim(), notes:g('pa-notes').value.trim()
+    };
+    var r = await api('/admin/create-prospect', body);
+    btn.disabled=false; btn.textContent='Ajouter le prospect';
+    if (r.ok){
+      g('pa-msg').innerHTML='<span style="color:var(--gl)">Prospect ajouté !</span>';
+      ['pa-nom','pa-secteur','pa-adresse','pa-ville','pa-tel','pa-email','pa-site','pa-dirigeant','pa-instagram','pa-facebook','pa-concurrent','pa-perte','pa-accroche','pa-notes'].forEach(function(id){ g(id).value=''; });
+      g('pa-score').value='5';
+      renderProspects();
+      setTimeout(function(){ prospCloseAdd(); g('pa-msg').innerHTML=''; }, 1200);
+    } else {
+      g('pa-msg').innerHTML='<span style="color:#ff8b8b">Erreur : '+esc(r.error)+'</span>';
+    }
+  };
+
+  window.prospUpdateStatus = async function(id, newStatus){
+    var r = await api('/admin/update-prospect', { id:id, statut:newStatus });
+    if (r.ok){ renderProspects(); prospShowDetail(id); }
+  };
+
+  window.prospSaveNotes = async function(id){
+    var notes = g('prosp-notes-edit').value;
+    var r = await api('/admin/update-prospect', { id:id, notes:notes });
+    if (r.ok){ renderProspects(); }
+  };
+
+  window.prospArchive = async function(id){
+    if (!confirm('Archiver ce prospect ? Il sera supprimé de la liste active.')) return;
+    var r = await api('/admin/delete-prospect', { id:id });
+    if (r.ok){ prospCloseDetail(); renderProspects(); }
+  };
+
+  window.prospConvertToClient = function(id){
+    var p = DATA.prospects.find(function(x){ return x.id===id; });
+    if (!p) return;
+    prospUpdateStatus(id, 'client');
+    prospCloseDetail();
+    switchTab('nouveau', document.querySelector('[data-tab="nouveau"]'));
+    if (g('nc-commerce')) g('nc-commerce').value = p.nom || '';
+    if (g('nc-secteur')) g('nc-secteur').value = p.secteur || '';
+    if (g('nc-ville')) g('nc-ville').value = p.ville || '';
+    if (typeof ncPreview === 'function') ncPreview();
+    if (typeof ncCommerce === 'function') ncCommerce();
   };
 
   // ===== BOOT =====
