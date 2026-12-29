@@ -31,7 +31,7 @@ img{max-width:100%}
 .nav:has(.nav-pill.on-light)::before{background:linear-gradient(180deg,#FBF9FE 0%,rgba(251,249,254,.86) 42%,rgba(251,249,254,0) 100%);}
 .nav-pill{display:flex;align-items:center;gap:18px;width:100%;max-width:1180px;padding:12px 16px;border-radius:999px;background:rgba(20,4,32,.55);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--border);box-shadow:0 18px 44px -22px rgba(0,0,0,.7)}
 .nav-logo{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:800;font-size:.95rem;margin-right:8px}
-.nav-logo img{height:27px;width:auto;}
+.nav-logo img{height:30px;width:30px;border-radius:7px;}
 .nav-logo span{background:linear-gradient(120deg,#d49bff,var(--gl));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .nav-tabs{display:flex;gap:20px;align-items:center}
 .nav-tabs a{font-size:.92rem;color:var(--mut);transition:color .2s}
@@ -73,12 +73,15 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:40px 0 60px;margin-top
 .legal-card ol{margin:6px 0 10px;padding-left:22px}
 mark.todo{background:#ffe27a;color:#2b2100;border-radius:4px;padding:0 4px}
 @media(max-width:680px){.sommaire ol{columns:1}}
-</style></head>
+</style><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
 <body>
 <div class="pagebg" aria-hidden="true"></div>
 
 <nav class="nav"><div class="nav-pill">
-  <a class="nav-logo" href="index.html"><img src="assets/logo-cutout.png" alt="DWT" width="137" height="135" onerror="this.style.display='none'"><span>DWT</span></a>
+  <a class="nav-logo" href="index.html"><img src="/assets/app-icon.png" alt="DWT Digital" width="30" height="30" onerror="this.style.display='none'"><span>DWT</span></a>
   <div class="nav-tabs">
     <a href="index.html">Accueil</a>
     <a href="offres.html">Offres</a>
