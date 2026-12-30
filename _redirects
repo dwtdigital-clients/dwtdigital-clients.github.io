@@ -1,0 +1,6 @@
+# Réglages Cloudflare Pages (GitHub Pages ignore ce fichier)
+# Sécurité : ces dossiers ne doivent jamais être lisibles en ligne
+/data/* / 302
+/notifications/* / 302
+/README.md / 302
+/.github/* / 302

@@ -326,7 +326,7 @@ footer{background:var(--charcoal);border-top:1px solid rgba(196,168,98,.15);padd
       <p>24 rue du Commerce<br>75015 Paris — Metro Commerce</p>
       <p>Mardi au Samedi : 8h-13h / 15h30-19h30<br>Dimanche : 8h-12h30</p>
       <a href="tel:0142305678" class="footer-tel">01 42 30 56 78</a>
-      <p class="dwt">Site par <a href="https://dwtdigital-clients.github.io" target="_blank">DWT Digital</a></p>
+      <p class="dwt">Site par <a href="https://dwtdigital.fr" target="_blank">DWT Digital</a></p>
     </div>
   </div>
   <div class="footer-bottom">
@@ -361,7 +361,7 @@ function toggleMenu(){
 
 // Active nav link
 const links=document.querySelectorAll('.nav-links a');
-const current=location.pathname.split('/').pop()||'index.html';
+const current=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')+'.html';
 links.forEach(a=>{if(a.getAttribute('href')===current)a.classList.add('active');});
 
 function submitOrder() {

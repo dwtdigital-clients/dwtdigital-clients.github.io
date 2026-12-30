@@ -915,7 +915,7 @@ button{font-family:var(--body);cursor:pointer}
       var nom=(a.classList.contains("marque") || /(^|\/)index\.html$/.test(u.pathname)) ? "Accueil" : (a.textContent||"").replace(/\s+/g," ").trim();
       if(nom) opts.push({ v:u.href, l:nom, k:u.pathname });
     });
-    var cur=d.location.pathname; if(/\/$/.test(cur)) cur+="index.html";
+    var cur=d.location.pathname; if(/\/$/.test(cur)) cur+="index.html"; else if(!/\.html$/.test(cur)) cur+=".html";
     sel.innerHTML=opts.map(function(o){ return '<option value="'+esc(o.v)+'"'+(o.k===cur?' selected':'')+'>'+esc(o.l)+'</option>'; }).join("");
     if(lab) lab.style.display = opts.length>1 ? "" : "none";
   }
@@ -979,7 +979,7 @@ button{font-family:var(--body);cursor:pointer}
     var c=ptCible(d, el); if(!c) return;
     if(PT.sel) PT.sel.classList.remove("dwt-pt-choix");
     c.classList.remove("dwt-pt-survol"); c.classList.add("dwt-pt-choix"); PT.sel=c;
-    var page=""; try{ page=d.location.pathname.replace(/^\//,""); }catch(e){}
+    var page=""; try{ page=d.location.pathname.replace(/^\//,""); if(!page || /\/$/.test(page)) page+="index.html"; else if(!/\.html$/.test(page)) page+=".html"; }catch(e){}
     PT.choix={ lieu:ptChemin(d, c), page:page };
     if(c.tagName==="IMG"){ var s=g("modif-sujet"); if(s) s.value="Photos & visuels"; }
     var et=d.getElementById("dwt-pt-etiq");

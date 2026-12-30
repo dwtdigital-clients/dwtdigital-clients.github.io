@@ -1,0 +1,28 @@
+# Réglages Cloudflare Pages pour dwtdigital.fr (GitHub Pages ignore ce fichier)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# Pages privées : jamais dans Google
+/dashboard
+  X-Robots-Tag: noindex, nofollow
+/stats
+  X-Robots-Tag: noindex, nofollow
+/espace
+  X-Robots-Tag: noindex, nofollow
+/devis
+  X-Robots-Tag: noindex, nofollow
+/facture
+  X-Robots-Tag: noindex, nofollow
+
+# L'adresse technique en pages.dev ne doit pas apparaître dans Google
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
