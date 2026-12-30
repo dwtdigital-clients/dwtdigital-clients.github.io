@@ -774,7 +774,11 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .cx-jauge .reste{bottom:87.5%;transform:translateY(50%);color:#ffd24a;font-weight:600;}
 .cx-jauge .paye{bottom:37.5%;transform:translateY(50%);}
 .cx-jauge :is(.reste,.paye)::before{display:none;}
-.cx:not(.trois) :is(.trois3,.reste){opacity:0;}
+.cx:not(.trois) .trois3{opacity:0;}
+.cx:not(.trois) .reste{color:#fff;}
+.cx-jauge u{text-decoration:none;}
+.cx-jauge .paye{right:0;white-space:normal;}
+.cx-mt small{font-size:.55em;font-weight:600;}
 .cx-jauge.vide :is(i,span){transition:none!important;}
 .cx-jauge.vide .coupe{opacity:0!important;}
 .cx-tube .coupe{transition:opacity .3s .5s;}
@@ -807,7 +811,8 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
   .cx-fin{display:block;}
   .cx-fin .btn{display:flex;justify-content:center;margin-bottom:8px;}
 }
-@media(max-width:350px){.cx-mt{font-size:1.3rem;}.cx-qui{font-size:.76rem;}.cx-l{margin:0 11px;}.cx-l.tete b{font-size:.92rem;}.cx-ss{min-height:5.6em;}.cx-tube{width:52px;}.cx-jauge span{left:62px;font-size:.72rem;}}
+@media(max-width:430px){.cx-jauge .reste{font-size:.68rem;letter-spacing:-.01em;}}
+@media(max-width:350px){.cx-jauge u{display:none;}.cx-mt{font-size:1.3rem;}.cx-qui{font-size:.76rem;}.cx-l{margin:0 11px;}.cx-l.tete b{font-size:.92rem;}.cx-ss{min-height:5.6em;}.cx-tube{width:52px;}.cx-jauge span{left:62px;font-size:.72rem;}}
 @media(prefers-reduced-motion:reduce){.cx *{transition:none!important;}}
 /*CX1*/
 .sv-mock{border-radius:18px;overflow:hidden;}
@@ -1128,12 +1133,13 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
         <a class="btn btn-primary" href="#tarifs-site">Composer mon site</a>
         <details>
           <summary>D'où viennent ces chiffres</summary>
-          <p>Prix relevés en 2026, hors nom de domaine. Les jauges de prix sont toutes à la même échelle, de 0 à 4&nbsp;500&nbsp;€. Prix du milieu : la moitié des professionnels sont moins chers, l'autre moitié plus chers. Partie rayée : elle s'arrête au prix que dépasse 1&nbsp;professionnel sur&nbsp;4.</p>
+          <p>Prix relevés en 2026, hors nom de domaine. Les jauges de prix sont toutes à la même échelle, de 0 à 4&nbsp;500&nbsp;€. Devis habituel : le prix médian, la moitié des professionnels sont moins chers et l'autre moitié plus chers. Entre parenthèses, la fourchette où se trouve la moitié d'entre eux. Les plus chers : 1&nbsp;professionnel sur&nbsp;4 affiche 1&nbsp;800&nbsp;€ ou plus pour la création. La location est montrée en années, car elle dépasse cette échelle.</p>
           <ul>
             <li>DWT : site 4&nbsp;pages à 690&nbsp;€ + 1&nbsp;page à 90&nbsp;€. Sur 3&nbsp;ans, on ajoute 36&nbsp;mois d'entretien à 39&nbsp;€. TVA non applicable, art. 293&nbsp;B du CGI.</li>
-            <li>Freelance et agence : <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-web/combien-payer-pour-un-site-web-ou-un-site-e" target="_blank" rel="noopener">France Num</a>, le portail de l'État pour les petites entreprises. Il reprend les tarifs affichés par 255&nbsp;agences et indépendants, relevés par l'agence Les Créavores (<a href="https://www.data.gouv.fr/datasets/observatoire-de-lachat-de-sites-internet-en-france-2026" target="_blank" rel="noopener">données ouvertes</a>, octobre 2026). Site vitrine : 1&nbsp;200&nbsp;€ en médiane, la moitié entre 690 et 1&nbsp;800&nbsp;€. Entretien : 49&nbsp;€ par mois en médiane, la moitié entre 30 et 69&nbsp;€. Cette étude ne sépare pas les freelances des agences, et le nombre de pages varie. Le total sur 3&nbsp;ans est notre addition : la création + 36&nbsp;mois d'entretien.</li>
+            <li>Freelance et agence : <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-web/combien-payer-pour-un-site-web-ou-un-site-e" target="_blank" rel="noopener">France Num</a>, le portail de l'État pour les petites entreprises. Il reprend les tarifs affichés par 255&nbsp;agences et indépendants, relevés par l'agence Les Créavores (<a href="https://www.data.gouv.fr/datasets/observatoire-de-lachat-de-sites-internet-en-france-2026" target="_blank" rel="noopener">données ouvertes</a>, octobre 2026). Site vitrine : 1&nbsp;200&nbsp;€ en médiane, la moitié entre 690 et 1&nbsp;800&nbsp;€. Entretien : 49&nbsp;€ par mois en médiane, la moitié entre 30 et 69&nbsp;€. Cette étude ne sépare pas les freelances des agences, et le nombre de pages varie. Les totaux et la fourchette sur 3&nbsp;ans sont notre addition : la création + 36&nbsp;mois d'entretien.</li>
             <li>Soi-même : <a href="https://fr.wix.com/blog/combien-coute-un-site-wix" target="_blank" rel="noopener">prix publiés par Wix</a> en octobre 2026, forfaits à 16,80&nbsp;€ et 30&nbsp;€ par mois, payés à l'année.</li>
-            <li>Location, droits sur le site et arrêt du contrat : <a href="https://www.loire.gouv.fr/sites/default/files/contenu/telechargement/14620/108903/file/guide-vendeur-ecommerce-2024.pdf" target="_blank" rel="noopener">guide de la DGCCRF</a> (répression des fraudes), mars 2024, pages 6 à 9. Il donne 48&nbsp;mois en moyenne, soit 4&nbsp;ans. Nous n'avons pas trouvé de prix fiable pour ces loyers, la jauge montre donc des années.</li>
+            <li>Location, droits sur le site et arrêt du contrat : <a href="https://www.loire.gouv.fr/sites/default/files/contenu/telechargement/14620/108903/file/guide-vendeur-ecommerce-2024.pdf" target="_blank" rel="noopener">guide de la DGCCRF</a> (répression des fraudes), mars 2024, pages 6 à 9. Il donne 48&nbsp;mois en moyenne, soit 4&nbsp;ans.</li>
+            <li>Loyers : aucune statistique officielle n'existe à notre connaissance. Nous avons relevé le loyer écrit dans 13&nbsp;décisions de cours d'appel rendues de 2022 à 2026 sur des sites en location : 300&nbsp;€ hors taxes par mois en médiane, la moitié entre 190 et 350&nbsp;€. Ce sont des contrats qui ont fini au tribunal, pas tout le marché. Des formules au mois s'affichent aussi en ligne, à 59&nbsp;€ en médiane (Les Créavores, 30&nbsp;prestataires). Décisions : <a href="https://app.livv.eu/decisions/LawLex202600003744JBJ" target="_blank" rel="noopener">Rennes,&nbsp;7&nbsp;avril&nbsp;2026</a> (n°&nbsp;25/03226), <a href="https://www.justiweb.fr/decisions/6aead0327a10202137119878" target="_blank" rel="noopener">Lyon,&nbsp;29&nbsp;octobre&nbsp;2026</a> (n°&nbsp;23/02983), <a href="https://app.livv.eu/decisions/LawLex202600003429JBJ" target="_blank" rel="noopener">Lyon,&nbsp;26&nbsp;mars&nbsp;2026</a> (n°&nbsp;23/07987), <a href="https://app.livv.eu/decisions/LawLex202600000995JBJ" target="_blank" rel="noopener">Caen,&nbsp;22&nbsp;janvier&nbsp;2026</a> (n°&nbsp;24/00412), <a href="https://app.livv.eu/decisions/LawLex202500005560JBJ" target="_blank" rel="noopener">Lyon,&nbsp;19&nbsp;juin&nbsp;2025</a> (n°&nbsp;23/06630), <a href="https://app.livv.eu/decisions/LawLex202500005234JBJ" target="_blank" rel="noopener">Paris,&nbsp;13&nbsp;juin&nbsp;2025</a> (n°&nbsp;22/18817), <a href="https://app.livv.eu/decisions/LawLex202500005393JBJ" target="_blank" rel="noopener">Bordeaux,&nbsp;3&nbsp;juin&nbsp;2025</a> (n°&nbsp;23/02448), <a href="https://app.livv.eu/decisions/LawLex202500002123JBJ" target="_blank" rel="noopener">Paris,&nbsp;20&nbsp;mars&nbsp;2025</a> (n°&nbsp;23/17686), <a href="https://app.livv.eu/decisions/LawLex202400008202JBJ" target="_blank" rel="noopener">Douai,&nbsp;17&nbsp;octobre&nbsp;2024</a> (n°&nbsp;23/01154), <a href="https://app.livv.eu/decisions/LawLex202400000479JBJ" target="_blank" rel="noopener">Lyon,&nbsp;18&nbsp;janvier&nbsp;2024</a> (n°&nbsp;19/06453), <a href="https://juricaf.org/arret/FRANCE-COURDAPPELDELYON-20230525-1908674" target="_blank" rel="noopener">Lyon,&nbsp;25&nbsp;mai&nbsp;2023</a> (n°&nbsp;19/08674), <a href="https://juricaf.org/arret/FRANCE-COURDAPPELDEMONTPELLIER-20230105-1900096" target="_blank" rel="noopener">Montpellier,&nbsp;5&nbsp;janvier&nbsp;2023</a> (n°&nbsp;19/00096), <a href="https://juricaf.org/arret/FRANCE-COURDAPPELDELYON-20221006-2101057" target="_blank" rel="noopener">Lyon,&nbsp;6&nbsp;octobre&nbsp;2022</a> (n°&nbsp;21/01057).</li>
           </ul>
         </details>
       </div>
@@ -2371,10 +2377,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   var Q=["Qui fait le site"+NB+"?","À qui est-il"+NB+"?","Et si vous arrêtez"+NB+"?","À choisir plutôt si…"];
   /* t = ce que représente chaque morceau plein de la jauge, p = ce que représente la partie rayée */
   /* c = à la création, a = sur 3 ans : [prix montré, haut de la fourchette] ; s = la phrase sous chaque prix */
-  var LES="freelances et agences confondus",E=NB+"€";
+  var E=NB+"€";
   var NOUS={n:"DWT",v:"Prix affiché, site à vous.",c:[780,780],a:[2184,2184],t:[[[780,"prix fixe"]],[[780,"création"],[1404,"entretien"]]],p:["",""],s:["pour 5 pages, puis 39"+E+"/mois si vous voulez l'entretien","pour 5 pages, entretien compris"],
     r:["Nous, des textes à la mise en ligne. Vous validez.","À vous, une fois payé. Le nom de domaine est à votre nom.","L'entretien est sans engagement. Le site reste à vous.","Vous voulez un site clé en main. Notre limite : on est une petite structure."]};
-  var PRO={c:[1200,1800],a:[2964,4284],t:[[[1200,"prix du milieu"]],[[1200,"création"],[1764,"entretien"]]],p:["devis plus cher\u00a0: 1"+NB+"800"+E+" et"+NB+"plus","devis plus cher\u00a0: 4"+NB+"284"+E+" et"+NB+"plus"],s:["pour la création, "+LES,"prix du milieu, "+LES]};
+  var PRO={c:[1200,1800],a:[2964,4284],t:[[[1200,"devis habituel"]],[[1200,"création"],[1764,"entretien"]]],p:["les plus chers"+NB+": dès "+"1"+NB+"800"+E,"les plus chers"+NB+": dès "+"4"+NB+"284"+E],s:["devis habituel, freelance ou agence (de"+NB+"690 à"+NB+"1"+NB+"800"+E+")","devis habituel, freelance ou agence (de"+NB+"1"+NB+"770 à"+NB+"4"+NB+"284"+E+")"]};
   var EUX=[
     {o:"Soi-même",n:"Le faire soi-même",v:"Moins cher que nous.",c:[0,0],a:[605,1080],t:[[[0,"rien au départ"]],[[605,"1er forfait"]]],p:["","2e forfait, 1"+NB+"080"+E],s:["puis 17 à 30"+E+"/mois, et vos heures de travail","au minimum, et vos heures de travail"],
       r:["Vous : les textes, les photos, les réglages, les mises à jour.","Vos textes sont à vous, mais le site vit dans l'outil.","La formule gratuite ne permet pas d'avoir votre propre adresse.","Le budget est très serré et vous avez du temps."]},
@@ -2382,16 +2388,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       r:["Une personne, que vous avez en direct.","À vous si le contrat le dit. Sinon, il garde ses droits.","Demandez vos accès par écrit : hébergement, nom de domaine.","Vous en connaissez un bon, qui vous suivra dans la durée."]},
     {o:"Agence",n:"Une agence",v:"Toute une équipe pour vous.",c:PRO.c,a:PRO.a,t:PRO.t,p:PRO.p,s:PRO.s,
       r:["Une équipe, avec plusieurs métiers.","À vous si le contrat le dit. Sinon, elle garde ses droits.","Tout dépend du contrat d'entretien. Demandez vos accès.","Le projet est gros : grande boutique, outils à relier entre eux."]},
-    {o:"Location",n:"Un site en location",v:"Un engagement long.",m:1,s:["d'engagement en moyenne, un loyer par mois","à payer après vos 3"+NB+"ans : le contrat dure 4"+NB+"ans en moyenne"],
+    {o:"Location",n:"Un site en location",v:"Un loyer, un contrat long.",m:1,s:["loyer habituel HT (de"+NB+"190 à"+NB+"350"+E+"), pendant 4"+NB+"ans","de loyers HT, et il reste 1"+NB+"an à payer"],
       r:["Un prestataire. Ne signez pas dès la première visite.","Vous payez un loyer. Vérifiez ce que vous gardez à la fin.","On peut vous réclamer tous les loyers restants.","Vous préférez un loyer, et 4 ans ne vous gênent pas."]}
   ];
   function nb(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,NB);}
-  var AN=["4 ans","Encore 1 an"];
+  var AN=["300"+E+"<small>/mois</small>","10"+NB+"800"+E];
   function ecrit(n){return nb(n)+E;}
   function bloc(x,nous){
     var g='<div class="cx-l tete"><b>'+x.n+'</b><span>'+x.v+'</span></div><div class="cx-l prix"><b class="cx-mt">'+(x.m?AN[0]:ecrit(x.c[0]))+'</b><p class="cx-ss">'+x.s[0]+'</p><div class="cx-jauge'+(x.m?" ans":"")+'" aria-hidden="true">';
     /* location : même jauge, mais elle compte des années au lieu d'euros */
-    g+='<div class="cx-tube"><i class="ray"></i><i class="plein"></i>'+(x.m?'<em></em><em></em><em></em>':'<em class="coupe"></em>')+'</div>'+(x.m?'<span class="max">4 ans</span><span class="trois3">3 ans</span><span class="reste">à payer</span><span class="paye"></span>':'<span class="lib"></span><span class="lib"></span><span class="lib"></span>')+(x.m?'<span class="zero">début</span>':"");
+    g+='<div class="cx-tube"><i class="ray"></i><i class="plein"></i>'+(x.m?'<em></em><em></em><em></em>':'<em class="coupe"></em>')+'</div>'+(x.m?'<span class="max">4 ans</span><span class="trois3">3 ans</span><span class="reste"></span><span class="paye"></span>':'<span class="lib"></span><span class="lib"></span><span class="lib"></span>')+(x.m?'<span class="zero">début</span>':"");
     return g+'</div></div>'+x.r.map(function(t,i){return '<div class="cx-l"><span class="cx-q">'+Q[i]+'</span>'+t+'</div>';}).join("");
   }
   var piste=$("cxPiste"),qui=$("cxQui"),ici=-1,duree=0,anims=[];
@@ -2419,7 +2425,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       L[2].textContent=b.x.p[duree];L[2].style.bottom=pc(v[0]);
       var e=b.e.querySelector(".coupe");e.style.opacity=T[1]?1:0;if(T[1])e.style.bottom=pc(T[0][0]);
     }
-    if(b.x.m)b.e.querySelector(".paye").textContent=duree?"déjà payé":"engagé";
+    if(b.x.m){b.e.querySelector(".paye").textContent=duree?"déjà payé"+NB+": 10"+NB+"800"+E:"3"+NB+"600"+E+" par"+NB+"an";b.e.querySelector(".reste").innerHTML=duree?"<u>reste </u>3"+NB+"600"+E:"<u>total </u>14"+NB+"400"+E;}
   }
   function jauges(){if(pret)blocs.forEach(function(b,n){if(!n||n===ici+1)remplir(b,true);});}
   function vider(){if(pret)blocs.forEach(function(b,n){if(n&&n!==ici+1)remplir(b,false);});}
@@ -2428,12 +2434,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     [].forEach.call(Z.querySelectorAll("[data-d]"),function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-d")===d);});
     jauges();vider();anims.forEach(cancelAnimationFrame);anims=[];
     blocs.forEach(function(b,n){
-      b.e.querySelector(".cx-ss").textContent=b.x.s[d];if(b.x.m){b.e.querySelector(".cx-mt").textContent=AN[d];return;}
+      b.e.querySelector(".cx-ss").textContent=b.x.s[d];if(b.x.m){b.e.querySelector(".cx-mt").innerHTML=AN[d];return;}
       var m=b.e.querySelector(".cx-mt"),A=de?b.x.a:b.x.c,B=d?b.x.a:b.x.c;
       if(CALME.matches){m.textContent=ecrit(B[0]);return;}
       var t0=performance.now();(function f(t){var k=Math.max(0,Math.min(1,(t-t0)/650));k=1-Math.pow(1-k,3);m.textContent=ecrit(A[0]+(B[0]-A[0])*k);if(k<1)anims[n]=requestAnimationFrame(f);})(t0);
     });
-    $("cxDit").textContent=(d?"Sur 3 ans : ":"À la création : ")+"DWT "+ecrit((d?NOUS.a:NOUS.c)[0])+", "+EUX[ici].n.toLowerCase()+" "+(EUX[ici].m?"4 ans d'engagement en moyenne":ecrit((d?EUX[ici].a:EUX[ici].c)[0]));
+    $("cxDit").textContent=(d?"Sur 3 ans : ":"À la création : ")+"DWT "+ecrit((d?NOUS.a:NOUS.c)[0])+", "+EUX[ici].n.toLowerCase()+" "+(EUX[ici].m?(d?"10 800 € de loyers, et encore 1 an à payer":"300 € par mois pendant 4 ans en moyenne"):ecrit((d?EUX[ici].a:EUX[ici].c)[0]));
   }
   function aller(i,doux){piste.scrollTo({left:i*pas(),behavior:doux&&!CALME.matches?"smooth":"instant"});}
   piste.addEventListener("scroll",function(){suivre();clearTimeout(pose);pose=setTimeout(vider,160);},{passive:true});
