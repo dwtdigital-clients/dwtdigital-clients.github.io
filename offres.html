@@ -97,7 +97,7 @@ img{max-width:100%;}
   box-shadow:0 8px 32px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);transition:background .45s,border-color .45s;}
 .nav-pill.on-light{background:rgba(255,255,255,.62);border-color:rgba(79,15,92,.16);box-shadow:0 8px 32px -14px rgba(79,15,92,.35),inset 0 1px 0 rgba(255,255,255,.9);}
 .nav-logo{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:800;font-size:.95rem;margin-right:6px;}
-.nav-logo img{height:27px;width:auto;}
+.nav-logo img{height:30px;width:30px;border-radius:7px;}
 .nav-logo span{background:linear-gradient(120deg,#d49bff,var(--gl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 .nav-pill.on-light .nav-logo span{background:linear-gradient(120deg,var(--v),var(--g));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 .nav-tabs{display:flex;align-items:center;gap:2px;margin:0 auto;}
@@ -927,6 +927,9 @@ footer{background:#FBF9FE;border-top:1px solid var(--border-d);padding:34px 0;co
 footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(246,241,250,.55);}
 .foot-links a:hover{color:#d49bff;}
 </style>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 <body>
 
@@ -939,7 +942,7 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
 <!-- ═══ NAV ═══ -->
 <nav class="nav">
   <div class="nav-pill" id="navPill">
-    <a class="nav-logo" href="index.html"><img src="assets/logo-cutout.png" alt="DWT" width="137" height="135" onerror="this.style.display='none'"><span>DWT</span></a>
+    <a class="nav-logo" href="index.html"><img src="/assets/app-icon.png" alt="DWT Digital" width="30" height="30" onerror="this.style.display='none'"><span>DWT</span></a>
     <div class="nav-tabs">
       <a href="index.html">Accueil</a>
       <a href="#top" class="cur" aria-current="page">Offres</a>
