@@ -555,6 +555,8 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .cf-page ul+.q{margin-top:14px;}
 .cf-page .img{margin:-22px -24px 18px;padding:0 24px;background:var(--f);overflow:hidden;}
 .cf-page .img .bout{width:min(100%,250px);margin-top:18px;}
+.cf-page .perso{display:flex;align-items:center;gap:7px;margin:12px 0;font-size:.86rem;font-weight:500;color:var(--c);}
+.cf-page h4+.perso{margin:0 0 10px;}
 .cf-page .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .cf-page .gal div{position:relative;height:98px;border-radius:14px;display:flex;align-items:flex-end;padding:9px 11px;font-size:.82rem;font-weight:600;overflow:hidden;animation:cfpop .3s var(--courbe) both;}
 @keyframes cfpop{from{opacity:0;transform:scale(.92)}}
@@ -1980,6 +1982,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     "Vous recrutez ? Le poste, les horaires et comment postuler.",
     "Ceux avec qui vous travaillez, et pourquoi vous les avez choisis.",
     "Les articles qui parlent de vous."];
+  var PERSO='<p class="perso"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>À personnaliser selon vos goûts</p>';
   var BOUTIQUE='<svg class="bout" viewBox="0 0 320 170" aria-hidden="true"><rect x="28" y="52" width="264" height="118" fill="#fff"/><rect x="48" y="84" width="128" height="62" rx="4" fill="#cfdaff"/><path d="M60 146v-22a14 14 0 0 1 28 0v22zM100 146v-34h22v34zM136 146a14 14 0 0 1 28 0z" fill="#1d3bd1"/><rect x="200" y="84" width="66" height="86" rx="4" fill="#1d3bd1"/><circle cx="254" cy="130" r="4" fill="#ffd24a"/><path d="M20 24h280l12 36H8z" fill="#ffd24a"/><path d="M66 24h47l-3 36H58zM160 24h47l7 36h-54zM254 24h46l12 36h-50z" fill="#fff"/><path d="M8 60h52a26 14 0 0 1-52 0zM110 60h50a25 14 0 0 1-50 0zM214 60h48a24 14 0 0 1-48 0z" fill="#ffd24a"/><path d="M60 60h50a25 14 0 0 1-50 0zM160 60h54a27 14 0 0 1-54 0zM262 60h50a25 14 0 0 1-50 0z" fill="#fff"/></svg>';
   var FORMES=['<circle cx="50" cy="50" r="30"/>','<path d="M20 80V50a30 30 0 0 1 60 0v30z"/>','<path d="M50 16 84 80H16z"/>','<rect x="22" y="22" width="56" height="56" rx="10"/>','<path d="M16 66a34 34 0 0 1 68 0z"/>','<path d="M50 82C10 56 20 24 40 24c6 0 10 6 10 10 0-4 4-10 10-10 20 0 30 32-10 58z"/>'];
   var vue="base",sous=0,nom="",q={base:1,page:0,galerie:0,rdv:0,commande:0,entretien:0},E;
@@ -2002,9 +2005,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       if(i===3) return '<h4>Nous trouver</h4><ul><li>Horaires<b>9 h à 19 h</b></li><li>Adresse<b>12 rue de l\'Exemple</b></li><li>Téléphone<b>Appel en un clic</b></li><li>Une question ?<b>Formulaire</b></li></ul>';
       return '<div class="hero"><h4>Bienvenue chez vous</h4><p>Ce que vous faites de mieux, dit en une phrase.</p><button type="button" class="go" data-f="nav" data-k="nav" data-v="1">Voir nos offres</button>'+BOUTIQUE+'</div><p class="ouv"><b>Ouvert</b> aujourd\'hui, 9 h à 19 h</p>';
     },
-    page:function(i){return '<div class="img">'+BOUTIQUE+'</div><h4>'+NOMS.page[i]+'</h4><p>'+TXT[i]+'</p>';},
+    page:function(i){return '<div class="img">'+BOUTIQUE+'</div><h4>'+NOMS.page[i]+'</h4><p>'+TXT[i]+'</p>'+PERSO;},
     galerie:function(n){
-      return '<h4>'+NOMS.galerie[n]+'</h4><div class="rg">'+["Tout","Récentes","Favorites"].map(function(x,i){return ch("f",i,x,E.f===i);}).join("")+'</div><div class="gal">'+
+      return '<h4>'+NOMS.galerie[n]+'</h4>'+PERSO+'<div class="rg">'+["Tout","Récentes","Favorites"].map(function(x,i){return ch("f",i,x,E.f===i);}).join("")+'</div><div class="gal">'+
         GAL.map(function(x,i){return !E.f||i%2===E.f-1?'<div class="g'+i%3+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+FORMES[i]+'</svg>'+x+'</div>':"";}).join("")+'</div>';
     },
     rdv:function(){
