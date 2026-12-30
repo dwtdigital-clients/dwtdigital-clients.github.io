@@ -713,6 +713,83 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 @media(max-width:350px){.cfm-bas{padding-left:14px;padding-right:14px}.cfm-bas .btn,.cf-total .btn{padding:12px 14px;font-size:.84rem;}}
 @media(prefers-reduced-motion:reduce){.cf *,.cfm *{animation:none!important;transition:none!important;}}
 /*CF1*/
+/*CX0*/
+/* comparatif : DWT reste fixe à gauche, les autres glissent à droite */
+.cx{--courbe:cubic-bezier(.32,.72,0,1);--h:230px;--autre:#c9b6d6;margin-top:84px;scroll-margin-top:110px;color:#fff;}
+.cx h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;}
+.cx-intro{margin:8px 0 22px;color:rgba(246,241,250,.78);max-width:64ch;}
+.cx button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.cx :is(button,summary,a):focus-visible{outline:2px solid #d49bff;outline-offset:3px;}
+.cx-qui{position:sticky;top:var(--cxhaut,84px);z-index:6;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:999px;background:#33154a;box-shadow:0 10px 24px -12px rgba(10,2,20,.8);}
+.cx-actif{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:#fff;color:var(--vdd);pointer-events:none;--l:calc((100% - 8px)/4);clip-path:inset(4px calc(100% - 4px - var(--l)*(var(--p,1) + 1)) 4px calc(4px + var(--l)*var(--p,1)) round 999px);}
+.cx-actif span{display:grid;place-items:center;}
+.cx-qui{font-size:.95rem;font-weight:600;}
+.cx-qui button{position:relative;height:46px;border:0;background:none;color:#fff;font-size:inherit;font-weight:600;border-radius:999px;padding:0;}
+.cx-duel{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,auto);margin-top:12px;border-radius:24px;overflow:hidden;background:#220d33;}
+.cx-nous,.cx-piste,.cx-lui{display:grid;grid-row:1/-1;grid-template-rows:repeat(6,minmax(9.5rem,auto));}
+@supports(grid-template-rows:subgrid){.cx-nous,.cx-piste,.cx-lui{grid-template-rows:subgrid;}}
+.cx-nous,.cx-piste{grid-column:1;}
+.cx-nous{position:relative;z-index:2;width:50%;background:#64198a;pointer-events:none;}
+.cx-piste{position:relative;padding-left:50%;scroll-padding-left:50%;grid-auto-flow:column;grid-auto-columns:100%;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;}
+.cx-piste::-webkit-scrollbar{display:none;}
+.cx-lui{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;}
+.cx-l{position:relative;min-width:0;padding:46px 36px 20px;border-top:1px solid rgba(255,255,255,.13);font-size:1rem;line-height:1.45;}
+.cx-l.tete{border:0;padding:22px 36px 14px;}
+.cx-l.tete b{display:block;font-family:var(--disp);font-weight:800;font-size:1.4rem;line-height:1.2;}
+.cx-l.tete span{color:rgba(246,241,250,.86);font-size:.95rem;}
+.cx-l.prix{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(var(--h) + 150px);padding:76px 36px 0;border:0;}
+.cx-q{position:absolute;z-index:3;left:36px;top:18px;white-space:nowrap;font-size:.86rem;font-weight:600;color:#e3c2ff;}
+.cx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.cx-duree{position:absolute;z-index:4;left:36px;top:12px;display:flex;pointer-events:auto;border-radius:999px;background:#1b0828;padding:3px;}
+.cx-duree button{height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:#fff;font-size:.88rem;font-weight:600;white-space:nowrap;transition:background .25s,color .2s;}
+.cx-duree button[aria-pressed=true]{background:var(--gl);color:#14230a;}
+.cx-mt{font-weight:700;font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.cx-nous .cx-mt{color:#c0f08f;}
+.cx-ss{margin:3px 0 12px;font-size:.88rem;line-height:1.35;color:rgba(246,241,250,.86);}
+.cx-col{position:relative;width:min(100%,190px);height:0;border-radius:8px 8px 0 0;background:repeating-linear-gradient(135deg,rgba(201,182,214,.42) 0 5px,rgba(201,182,214,.14) 5px 10px);transition:height .75s var(--courbe);}
+.cx-col i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:8px 8px 0 0;background:var(--autre);transition:height .75s var(--courbe);}
+.cx-nous .cx-col{background:var(--gl);}
+.cx-mois{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;width:min(100%,290px);padding-bottom:22px;}
+.cx-mois i{aspect-ratio:1;border-radius:3px;background:var(--autre);transition:background .3s,box-shadow .3s;transition-delay:calc(var(--n)*9ms);}
+.cx.trois .cx-mois i.reste{background:none;box-shadow:inset 0 0 0 1.5px #ffd24a;}
+.cx-fin{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:20px;}
+.cx-fin details{flex:1;min-width:0;}
+.cx-fin summary{cursor:pointer;width:max-content;max-width:100%;padding:12px 0;color:#dcb0ff;font-weight:600;font-size:.92rem;}
+.cx-fin details :is(p,li){font-size:.88rem;line-height:1.55;color:rgba(246,241,250,.84);max-width:74ch;}
+.cx-fin ul{padding-left:18px;margin:8px 0;}
+.cx-fin li{margin:6px 0;}
+.cx-fin li a{color:#dcb0ff;}
+.cx-fin .btn{flex:none;align-self:flex-start;padding:14px 26px;font-size:.95rem;}
+@media(min-width:881px){
+  .cx-nous .prix{align-items:flex-end;text-align:right;}
+  .cx-l.prix{padding-left:0;padding-right:0;}
+  .cx-l.prix>.cx-mt,.cx-l.prix>.cx-ss{padding:0 20px;}
+  .cx-col{width:260px;border-radius:0 8px 0 0;}.cx-col i{border-radius:0;}
+  .cx-nous .cx-col{border-radius:8px 0 0 0;}
+  .cx-mois{margin-left:20px;}
+}
+@media(max-width:880px){
+  .cx{--h:165px;margin-top:64px;}
+  .cx-qui{margin:0 -14px;font-size:.88rem;}
+  .cx-duel{margin:12px -28px 0;border-radius:0;}
+  .cx-l{padding:42px 14px 18px;font-size:.93rem;}
+  .cx-l.tete{padding:18px 14px 12px;}
+  .cx-l.tete b{font-size:1.05rem;}
+  .cx-l.tete span{display:block;margin-top:3px;font-size:.88rem;line-height:1.35;}
+  .cx-l.prix{padding:74px 14px 0;}
+  .cx-nous .cx-l{padding-left:20px;}
+  .cx-q,.cx-duree{left:20px;}
+  .cx-q{top:14px;}
+  .cx-mt{font-size:clamp(.9rem,4.35vw,1.4rem);}
+  .cx-nous .cx-mt,.cx-lui .cx-mt.court{font-size:1.5rem;}
+  .cx-ss{font-size:.84rem;}
+  .cx-mois{gap:3px;}
+  .cx-fin{display:block;}
+  .cx-fin .btn{display:flex;justify-content:center;margin-bottom:8px;}
+}
+@media(max-width:350px){.cx-qui{font-size:.76rem;}.cx-l{padding-right:9px;}}
+@media(prefers-reduced-motion:reduce){.cx *{transition:none!important;}}
+/*CX1*/
 .sv-mock{border-radius:18px;overflow:hidden;}
 .sv-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);}
 .sv-dot{width:11px;height:11px;border-radius:50%;}
@@ -1015,6 +1092,33 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
       </div>
     </dialog>
 <!--CF1-->
+<!--CX0-->
+    <div class="cx" id="ailleurs">
+      <h3>Et ailleurs, ça donne quoi&nbsp;?</h3>
+      <p class="cx-intro">Avec qui hésitez-vous&nbsp;? Comparez pour le même site de 5&nbsp;pages.</p>
+      <div>
+      <div class="cx-qui" id="cxQui" role="group" aria-label="Comparer DWT avec"></div>
+      <div class="cx-duel">
+        <div class="cx-nous" id="cxNous"></div>
+        <div class="cx-piste" id="cxPiste"></div>
+      </div>
+      </div>
+      <div class="cx-fin">
+        <a class="btn btn-primary" href="#tarifs-site">Composer mon site</a>
+        <details>
+          <summary>D'où viennent ces chiffres</summary>
+          <p>Relevés en décembre 2026, hors nom de domaine. Ce sont des fourchettes de marché : un devis précis peut être en dehors. La partie pleine d'une colonne montre le prix bas, la partie rayée va jusqu'au prix haut.</p>
+          <ul>
+            <li>DWT : site 690&nbsp;€ + 1&nbsp;page à 90&nbsp;€. Sur 3&nbsp;ans, on ajoute 36&nbsp;mois d'entretien à 39&nbsp;€. TVA non applicable, art. 293&nbsp;B du CGI.</li>
+            <li>Freelance et agence : <a href="https://www.plateya.fr/blog/detail/cout-creation-site-internet-en-2026-guide-complet-des-prix-et-pieges-a-eviter" target="_blank" rel="noopener">grille 2026 de Plateya</a>, site vitrine de 5 à 10&nbsp;pages. Sur 3&nbsp;ans, on ajoute 500 à 2&nbsp;000&nbsp;€ d'entretien par an, d'après la même source. Une <a href="https://kolonell.com/fr/blog/agence-web-vs-freelance-site-vitrine-comparatif-prix-2026" target="_blank" rel="noopener">deuxième grille</a> donne des prix plus élevés : nous avons gardé la moins chère.</li>
+            <li>Soi-même : <a href="https://fr.wix.com/blog/combien-coute-un-site-wix" target="_blank" rel="noopener">prix publiés par Wix</a> en octobre 2026, forfaits à 16,80&nbsp;€ et 30&nbsp;€ par mois, payés à l'année.</li>
+            <li>Location, droits sur le site et arrêt du contrat : <a href="https://www.loire.gouv.fr/sites/default/files/contenu/telechargement/14620/108903/file/guide-vendeur-ecommerce-2024.pdf" target="_blank" rel="noopener">guide de la DGCCRF</a> (répression des fraudes), mars 2024, pages 6 à 9.</li>
+          </ul>
+        </details>
+      </div>
+      <p class="cx-sr" id="cxDit" aria-live="polite"></p>
+    </div>
+<!--CX1-->
   </div>
 </section>
 
@@ -2238,6 +2342,69 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   K.forEach(rendre);voir("base",0);synchro("");nommer();
 })();
 //CFJ1
+//CXJ0
+/* ═══ COMPARATIF ═══ DWT fixe à gauche, les autres glissent à droite (scroll-snap natif). Une seule échelle pour toutes les colonnes. */
+(function(){
+  var $=function(i){return document.getElementById(i);},Z=$("ailleurs");if(!Z)return;
+  var NB="\u00a0",CALME=matchMedia("(prefers-reduced-motion:reduce)"),MAX=18000;
+  var Q=["Qui fait le site"+NB+"?","À qui est-il"+NB+"?","Et si vous arrêtez"+NB+"?","À choisir plutôt si…"];
+  /* c = prix de création, a = total sur 3 ans : [bas, haut] ; s = la phrase sous chaque prix */
+  var NOUS={n:"DWT",v:"Prix affiché, site à vous.",c:[780,780],a:[2184,2184],s:["puis 39"+NB+"€/mois d'entretien, si vous le voulez","entretien compris"],
+    r:["Nous, des textes à la mise en ligne. Vous validez.","À vous, une fois payé. Le nom de domaine est à votre nom.","L'entretien est sans engagement. Le site reste à vous.","Vous voulez un site clé en main. Notre limite : on est une petite structure."]};
+  var EUX=[
+    {o:"Soi-même",n:"Le faire soi-même",v:"Moins cher que nous.",c:[0,0],a:[605,1080],s:["puis 17 à 30"+NB+"€/mois, et vos heures","et vos heures de travail"],
+      r:["Vous : les textes, les photos, les réglages, les mises à jour.","Vos textes sont à vous, mais le site vit dans l'outil.","Difficile à déplacer : il faut souvent le refaire ailleurs.","Le budget est très serré et vous avez du temps."]},
+    {o:"Freelance",n:"Un freelance",v:"Un contact direct, comme chez nous.",c:[800,4000],a:[2300,10000],s:["puis l'entretien, rarement compris","entretien compris"],
+      r:["Une personne, que vous avez en direct.","À vous si le contrat le dit. Sinon, il garde ses droits.","Demandez vos accès par écrit : hébergement, nom de domaine.","Vous en connaissez un bon, qui vous suivra dans la durée."]},
+    {o:"Agence",n:"Une agence",v:"Plus chère, avec toute une équipe.",c:[3000,12000],a:[4500,18000],s:["puis l'entretien, en option payante","entretien compris"],
+      r:["Une équipe. Vous passez par un chef de projet.","À vous si le contrat le dit. Sinon, elle garde ses droits.","Tout dépend du contrat d'entretien. Demandez vos accès.","Le projet est gros : grande boutique, outils à relier entre eux."]},
+    {o:"Location",n:"Un site en location",v:"Un engagement long.",m:1,s:["d'engagement en moyenne, avec un loyer à payer","Au bout de 3 ans, il reste encore 12 loyers"],
+      r:["Un prestataire. Ne signez pas dès la première visite.","Vous payez un loyer. Vérifiez ce que vous gardez à la fin.","On peut vous réclamer tous les loyers restants.","Vous préférez un loyer, et 4 ans ne vous gênent pas."]}
+  ];
+  function nb(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,NB);}
+  function ecrit(b,h){return (Math.round(b)===Math.round(h)?nb(b):nb(b)+" à "+nb(h))+NB+"€";}
+  function bloc(x,nous){
+    var g='<div class="cx-l tete"><b>'+x.n+'</b><span>'+x.v+'</span></div><div class="cx-l prix">';
+    if(nous)g+='<div class="cx-duree" role="group" aria-label="Durée comparée"><button type="button" data-d="0" aria-pressed="true">À la création</button><button type="button" data-d="1" aria-pressed="false">Sur 3 ans</button></div>';
+    if(x.m){g+='<b class="cx-mt court">48 mois</b><p class="cx-ss">'+x.s[0]+'</p><div class="cx-mois" aria-hidden="true">';for(var i=0;i<48;i++)g+='<i style="--n:'+i+'"'+(i>35?' class="reste"':"")+'></i>';g+='</div>';}
+    else g+='<b class="cx-mt'+(x.c[1]?"":" court")+'">'+ecrit(x.c[0],x.c[1])+'</b><p class="cx-ss">'+x.s[0]+'</p><div class="cx-col" aria-hidden="true">'+(nous?"":"<i></i>")+'</div>';
+    return g+'</div>'+x.r.map(function(t,i){return '<div class="cx-l">'+(nous?'<span class="cx-q">'+Q[i]+'</span>':'<span class="cx-sr">'+Q[i]+'</span>')+t+'</div>';}).join("");
+  }
+  var piste=$("cxPiste"),qui=$("cxQui"),ici=-1,duree=0,anims=[];
+  $("cxNous").innerHTML=bloc(NOUS,true);
+  piste.innerHTML=EUX.map(function(x){return '<section class="cx-lui" aria-label="'+x.n+'">'+bloc(x)+'</section>';}).join("");
+  qui.innerHTML=EUX.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+x.o+'</button>';}).join("")+'<div class="cx-actif" aria-hidden="true">'+EUX.map(function(x){return '<span>'+x.o+'</span>';}).join("")+'</div>';
+  var blocs=[{x:NOUS,e:$("cxNous")}].concat(EUX.map(function(x,i){return {x:x,e:piste.children[i]};}));
+  function pas(){return piste.clientWidth/2;}
+  /* la pastille blanche suit le doigt au pixel près */
+  function suivre(){
+    var p=piste.scrollLeft/pas(),i=Math.max(0,Math.min(3,Math.round(p)));qui.style.setProperty("--p",p);if(i===ici)return;ici=i;
+    [].forEach.call(qui.querySelectorAll("button"),function(b,n){b.setAttribute("aria-pressed",n===i);});
+  }
+  function colonnes(){
+    blocs.forEach(function(b){var c=b.e.querySelector(".cx-col");if(!c)return;var v=duree?b.x.a:b.x.c,H="calc(var(--h)*"+v[1]/MAX+")";c.style.height=H;if(c.firstChild)c.firstChild.style.height=v[1]?v[0]/v[1]*100+"%":0;});
+  }
+  function changer(d){
+    if(d===duree)return;var de=duree;duree=d;Z.classList.toggle("trois",!!d);
+    [].forEach.call(Z.querySelectorAll("[data-d]"),function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-d")===d);});
+    colonnes();anims.forEach(cancelAnimationFrame);anims=[];
+    blocs.forEach(function(b,n){
+      b.e.querySelector(".cx-ss").textContent=b.x.s[d];if(b.x.m)return;
+      var m=b.e.querySelector(".cx-mt"),A=de?b.x.a:b.x.c,B=d?b.x.a:b.x.c;m.classList.toggle("court",!B[1]);
+      if(CALME.matches){m.textContent=ecrit(B[0],B[1]);return;}
+      var t0=performance.now();(function f(t){var k=Math.max(0,Math.min(1,(t-t0)/650));k=1-Math.pow(1-k,3);m.textContent=ecrit(A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k);if(k<1)anims[n]=requestAnimationFrame(f);})(t0);
+    });
+    $("cxDit").textContent=(d?"Sur 3 ans : ":"À la création : ")+"DWT "+ecrit.apply(0,d?NOUS.a:NOUS.c)+", "+EUX[ici].n.toLowerCase()+" "+(EUX[ici].m?"48 mois d'engagement en moyenne":ecrit.apply(0,d?EUX[ici].a:EUX[ici].c));
+  }
+  function aller(i,doux){piste.scrollTo({left:i*pas(),behavior:doux&&!CALME.matches?"smooth":"instant"});}
+  piste.addEventListener("scroll",suivre,{passive:true});
+  qui.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)aller(+b.getAttribute("data-i"),true);});
+  Z.addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(b)changer(+b.getAttribute("data-d"));});
+  var large=0;new ResizeObserver(function(){var w=piste.clientWidth;if(w===large)return;large=w;aller(ici<0?1:ici,false);suivre();}).observe(piste);
+  /* les colonnes montent quand le comparatif arrive à l'écran */
+  if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){colonnes();o.disconnect();}},{threshold:.35});o.observe($("cxNous").querySelector(".prix"));}else colonnes();
+})();
+//CXJ1
 </script>
 </body>
 </html>
