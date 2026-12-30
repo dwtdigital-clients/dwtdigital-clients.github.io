@@ -2385,7 +2385,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function bloc(x,nous){
     var g='<div class="cx-l tete"><b>'+x.n+'</b><span>'+x.v+'</span></div><div class="cx-l prix"><b class="cx-mt">'+(x.m?AN[0]:ecrit(x.c[0]))+'</b><p class="cx-ss">'+x.s[0]+'</p><div class="cx-jauge'+(x.m?" ans":"")+'" aria-hidden="true">';
     /* location : même jauge, mais elle compte des années au lieu d'euros */
-    g+='<div class="cx-tube"><i class="ray"></i><i class="plein"></i>'+(x.m?'<em></em><em></em><em></em>':"")+'</div>'+(x.m?'<span class="max">4 ans</span><span class="trois3">3 ans</span><span class="reste">à payer</span><span class="paye"></span>':nous?'<span class="max">'+ecrit(MAX)+'</span>':'<span class="bout"></span>')+'<span class="zero">'+(x.m?"signature":"0"+E)+'</span>';
+    g+='<div class="cx-tube"><i class="ray"></i><i class="plein"></i>'+(x.m?'<em></em><em></em><em></em>':"")+'</div>'+(x.m?'<span class="max">4 ans</span><span class="trois3">3 ans</span><span class="reste">à payer</span><span class="paye"></span>':nous?'<span class="max">'+ecrit(MAX)+'</span>':'<span class="bout"></span>')+'<span class="zero">'+(x.m?"début":"0"+E)+'</span>';
     return g+'</div></div>'+x.r.map(function(t,i){return '<div class="cx-l"><span class="cx-q">'+Q[i]+'</span>'+t+'</div>';}).join("");
   }
   var piste=$("cxPiste"),qui=$("cxQui"),ici=-1,duree=0,anims=[];
