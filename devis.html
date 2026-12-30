@@ -306,7 +306,12 @@ table.lines td.r{white-space:nowrap;font-variant-numeric:tabular-nums}
     g('em-nom').textContent=e.nom+' — '+e.commercial;
     g('em-sub').textContent=l.join('\n');
   }
-  function engagementTxt(v){ return v==='3mois' ? 'Engagement de 3 mois minimum, puis résiliable avec un préavis d\'1 mois' : 'Sans engagement, résiliable avec un préavis d\'1 mois'; }
+  // Depuis le 30/12/2026 : arrêt à la fin du mois en cours (resiliation = 'fin_mois', enregistré avec le devis).
+  // Un devis créé avant garde le texte sur lequel le client s'est engagé.
+  function engagementTxt(v, resil){
+    if(resil==='fin_mois') return v==='3mois' ? 'Engagement de 3 mois minimum. Ensuite, vous arrêtez quand vous voulez : le mois en cours est dû et l\'abonnement s\'arrête à la fin de ce mois' : 'Sans engagement. Vous arrêtez quand vous voulez : le mois en cours est dû et l\'abonnement s\'arrête à la fin de ce mois';
+    return v==='3mois' ? 'Engagement de 3 mois minimum, puis résiliable avec un préavis d\'1 mois' : 'Sans engagement, résiliable avec un préavis d\'1 mois';
+  }
   function ligneRow(l, mensuel){
     var pu=Number(l.prix_unitaire)||0, qty=Number(l.qty)||0, pm=mensuel?'<span class="permo"> /mois</span>':'';
     return '<tr><td class="li-lbl">'+esc(l.label||'Prestation')+(l.description?'<span class="li-desc">'+esc(l.description)+'</span>':'')+'</td>'+
@@ -366,7 +371,7 @@ table.lines td.r{white-space:nowrap;font-variant-numeric:tabular-nums}
     if(!c.once && !c.mens) sm+='<div class="dsum-row"><span>Total</span><b>'+eur(0)+'</b></div>';
     if(c.offert) sm+='<div class="dsum-row"><span>Valeur offerte</span><b>'+eur(c.offert)+'</b></div>';
     var info=[];
-    if(c.mens) info.push(engagementTxt(det.engagement)+'.');
+    if(c.mens) info.push(engagementTxt(det.engagement, det.resiliation)+'.');
     if(c.mens && det.demarrage) info.push('Démarrage de l\'abonnement : '+det.demarrage+'.');
     if(det.delai) info.push('Délai de réalisation : '+det.delai+'.');
     if(info.length) sm+='<div class="dsum-info">'+info.map(esc).join('<br>')+'</div>';

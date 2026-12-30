@@ -278,13 +278,18 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:34px 0;color:rgba(246,2
 .mk-site-ov span{font-size:.8rem;color:rgba(255,255,255,.8)}
 .mk-chips{display:flex;flex-wrap:wrap;gap:8px;padding:15px 18px}
 .mk-chips span{font-size:.72rem;font-weight:600;color:var(--gl);background:rgba(99,175,33,.13);border:1px solid rgba(123,213,58,.28);padding:6px 12px;border-radius:999px}
-/* section « Vos vitrines » — exemples de sites */
-.sites-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
-.sites-grid .mk-browser{transition:transform .3s var(--eo)}
-.sites-grid .mk-browser:hover{transform:translateY(-6px)}
-.sites-grid .mk-site-ov b{font-size:1.05rem}
-@media(max-width:900px){.sites-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.sites-grid{grid-template-columns:1fr}}
+/* un vrai projet : Cake Délice */
+.projet{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;margin-top:48px}
+.projet-vues{position:relative;padding:0 12% 9% 0}
+.projet-vues .mk-browser{border-radius:18px}
+.projet-vues .mk-browser img{display:block;width:100%;height:auto}
+.projet-tel{position:absolute;right:0;bottom:0;width:25%;border-radius:20px;overflow:hidden;border:5px solid #14041d;box-shadow:0 24px 50px -12px rgba(0,0,0,.75)}
+.projet-tel img{display:block;width:100%;height:auto}
+.projet ul{list-style:none;display:grid;gap:18px;padding:0;margin:0 0 28px}
+.projet li{color:var(--mut);line-height:1.55}
+.projet li b{display:block;color:#fff;font-size:1.05rem}
+.projet-note{margin-top:18px;font-size:.86rem;color:var(--mut);line-height:1.55}
+@media(max-width:900px){.projet{grid-template-columns:1fr;gap:32px}}
 /* étape 05 — accès + formation */
 .conn{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-bottom:9px;font-size:.9rem;color:#fff}
 .conn .ci{width:30px;height:30px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--v),var(--g))}
@@ -480,6 +485,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,.key:focus-visible,.tab:
   <a class="dot" href="#services" aria-label="Ce qu'on fait"><span class="dl">Ce qu'on fait</span></a>
   <a class="dot" href="#parcours" aria-label="Comment ça se passe"><span class="dl">Comment ça se passe</span></a>
   <a class="dot" href="#methode" aria-label="Votre espace client"><span class="dl">Espace client</span></a>
+  <a class="dot" href="#sites" aria-label="Un vrai projet"><span class="dl">Un vrai projet</span></a>
   <a class="dot" href="#contact" aria-label="Contact"><span class="dl">Contact</span></a>
 </nav>
 
@@ -728,11 +734,35 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,.key:focus-visible,.tab:
   </div><!-- /mac-scrolly -->
 </section>
 
+<section id="sites" class="section"><div class="wrap">
+  <div class="kicker">Un vrai projet</div>
+  <h2 class="sec-h">Cake Délice, <span class="gr">en ligne.</span></h2>
+  <p class="sec-lead">Lise fait des gâteaux sur commande à Valence. Nous avons créé son site, de la page d'accueil au formulaire de commande.</p>
+  <div class="projet">
+    <div class="projet-vues">
+      <div class="mk mk-browser glass">
+        <div class="mk-bbar"><i></i><i></i><i></i><span class="mk-url">cake-delice.fr</span></div>
+        <img src="assets/projet-cakedelice-ordi.webp" width="1280" height="800" loading="lazy" alt="Page d'accueil du site Cake Délice sur ordinateur">
+      </div>
+      <div class="projet-tel"><img src="assets/projet-cakedelice-tel.webp" width="520" height="1067" loading="lazy" alt="Page de commande du site Cake Délice sur téléphone"></div>
+    </div>
+    <div>
+      <ul>
+        <li><b>La commande se fait sur le site</b>Le client choisit son gâteau, le nombre de parts et les saveurs. Le prix de base s'affiche tout de suite.</li>
+        <li><b>Le calendrier suit l'atelier</b>Il tient compte du temps de préparation et des jours de fermeture.</li>
+        <li><b>Livraison ou retrait</b>Le client choisit, et les conditions sont écrites avant l'envoi.</li>
+      </ul>
+      <a href="https://cake-delice.fr/" target="_blank" rel="noopener" class="btn btn-primary">Voir le site de Lise</a>
+      <p class="projet-note">Projet montré avec l'accord de Lise. Les résultats chiffrés viendront quand nous en aurons de vrais.</p>
+    </div>
+  </div>
+</div></section>
+
 <section id="contact" class="section"><div class="wrap">
   <div class="cta-panel glass">
     <h2>Prêt à <span class="gr">voir clair</span>&nbsp;?</h2>
     <p>Commencez par l'audit de visibilité offert. Sans engagement, sans jargon — juste un état des lieux honnête de votre commerce.</p>
-    <a href="#contact" class="btn btn-primary">Démarrer l'audit de visibilité</a>
+    <a href="contact.html" class="btn btn-primary">Démarrer l'audit de visibilité</a>
   </div>
 </div></section>
 </main>
@@ -902,7 +932,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,.key:focus-visible,.tab:
         if(e.isIntersecting){dots.forEach(function(d){d.classList.remove('on');});var d=map[e.target.id];if(d)d.classList.add('on');}
       });
     },{rootMargin:'-45% 0px -45% 0px'});
-    ['hero','services','parcours','methode','contact'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
+    ['hero','services','parcours','methode','sites','contact'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
   }
   if(!reduce){
     var els=document.querySelectorAll('.eyebrow,#hero h1,#hero .sub,.hero-ctas,.hstat,.kicker,.sec-h,.sec-lead,.feat,.story,.mk-browser,.bstat,.quote');
