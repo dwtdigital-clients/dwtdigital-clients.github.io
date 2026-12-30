@@ -1166,10 +1166,6 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
         <div class="kicker">Et si rien ne colle ?</div>
         <h2 class="sec-h">Vous n'avez pas besoin de tout.<br><span class="gr">Composez à la carte.</span></h2>
         <p class="sec-lead">Douze prestations indépendantes, dès 60&nbsp;€/mois. Cliquez une prestation pour voir ce qu'elle apporte, puis ajoutez-la à votre formule. Si un pack revient moins cher, on vous le dit.</p>
-        <span class="draft">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-          Tarifs à la carte indicatifs — en cours de finalisation
-        </span>
         <div class="pfil-wrap">
           <div class="pfil" id="pfil">
             <span class="thumb" id="pfilThumb"></span>
@@ -1512,7 +1508,7 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
     renderCmp(1);
   })();
 
-  /* ── COMPOSITEUR À LA CARTE (prix BROUILLON — à valider) + filtres ── */
+  /* ── COMPOSITEUR À LA CARTE + filtres ── */
   var SVCICO={
     share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/>',
     insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>',
@@ -1530,7 +1526,7 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
   /* Données enrichies : w = c'est quoi concrètement · why = pourquoi vous en avez besoin
      · b = ce que ça change · proof = chiffre RÉEL sourcé (veille juin 2026, liens vérifiables) */
   var SVCS=[
-    {id:"social1",n:"Réseaux sociaux",d:"Un feed vivant, sans y penser.",p:180,cat:"social",ic:"share",packs:["only","pro","ess","prem"],
+    {id:"social1",n:"Réseaux sociaux",d:"Un feed vivant, sans y penser.",p:200,cat:"social",ic:"share",packs:["only","pro","ess","prem"],
      w:"On gère votre réseau de A à Z : création des posts, visuels, programmation, réponses aux commentaires et aux messages. Vous validez, on publie.",
      why:"Vos clients jugent votre sérieux à votre dernier post. Un feed actif rassure ; un feed à l'abandon fait fuir — vers le concurrent d'à côté.",
      b:"Vous restez présent chaque semaine, sans y passer une minute.",
@@ -1540,7 +1536,7 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
      why:"Vos clients ne sont pas tous au même endroit : certains vous cherchent sur Facebook, d'autres sur Instagram. Être sur un seul canal, c'est rater l'autre moitié.",
      b:"Vous touchez une nouvelle audience sans refaire le travail.",
      proof:{n:"49&nbsp;%",t:"se renseignent sur un commerce local via Facebook — et 33&nbsp;% via Instagram",s:"BrightLocal / Marketing Charts",u:"https://www.marketingcharts.com/cross-media-and-traditional/local-and-small-biz-232363"}},
-    {id:"visuels",n:"Visuels premium",d:"Des images qui arrêtent le scroll.",p:120,cat:"contenu",ic:"image",packs:["only","pro","ess","prem"],
+    {id:"visuels",n:"Visuels premium",d:"Des images qui arrêtent le scroll.",p:140,cat:"contenu",ic:"image",packs:["only","pro","ess","prem"],
      w:"Chaque mois, un lot de visuels et de stories aux couleurs de votre marque, prêts à publier : photos retravaillées, modèles, carrousels.",
      why:"Sur les réseaux, l'image décide en une seconde : un visuel amateur banalise votre travail, un visuel soigné le vend.",
      b:"Votre image fait pro — et on s'arrête sur vos posts.",
