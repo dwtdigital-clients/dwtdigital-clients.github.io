@@ -278,18 +278,37 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:34px 0;color:rgba(246,2
 .mk-site-ov span{font-size:.8rem;color:rgba(255,255,255,.8)}
 .mk-chips{display:flex;flex-wrap:wrap;gap:8px;padding:15px 18px}
 .mk-chips span{font-size:.72rem;font-weight:600;color:var(--gl);background:rgba(99,175,33,.13);border:1px solid rgba(123,213,58,.28);padding:6px 12px;border-radius:999px}
-/* un vrai projet : Cake Délice */
-.projet{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;margin-top:48px}
-.projet-vues{position:relative;padding:0 12% 9% 0}
-.projet-vues .mk-browser{border-radius:18px}
-.projet-vues .mk-browser img{display:block;width:100%;height:auto}
-.projet-tel{position:absolute;right:0;bottom:0;width:25%;border-radius:20px;overflow:hidden;border:5px solid #14041d;box-shadow:0 24px 50px -12px rgba(0,0,0,.75)}
-.projet-tel img{display:block;width:100%;height:auto}
-.projet ul{list-style:none;display:grid;gap:18px;padding:0;margin:0 0 28px}
-.projet li{color:var(--mut);line-height:1.55}
-.projet li b{display:block;color:#fff;font-size:1.05rem}
-.projet-note{margin-top:18px;font-size:.86rem;color:var(--mut);line-height:1.55}
-@media(max-width:900px){.projet{grid-template-columns:1fr;gap:32px}}
+/* PJ0 un vrai projet : Cake Délice (même bloc dans index.html et methode.html) */
+.pj{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:center;margin-top:44px}
+.pj-vues{position:relative;display:block;padding:0 13% 10% 0;color:inherit;text-decoration:none;border-radius:22px;-webkit-tap-highlight-color:transparent}
+.pj-ordi{display:block;border-radius:16px;overflow:hidden;background:#241033;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.pj-barre{display:flex;align-items:center;gap:7px;padding:11px 14px;font-size:.78rem;color:rgba(246,241,250,.75)}
+.pj-barre i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+.pj-barre span{margin-left:8px;white-space:nowrap}
+.pj-barre b{margin-left:auto;padding:5px 13px;border-radius:999px;background:#7BC93A;color:#14230a;font-size:.76rem;font-weight:600;white-space:nowrap}
+.pj-ordi img{display:block;width:100%;height:auto}
+.pj-ecran img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+/* le téléphone : tranche en métal, bord noir fin, îlot. Rayons en % pour rester justes à toutes les tailles */
+.pj-tel{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:415/869;padding:.8%;border-radius:15.6%/7.45%;background:linear-gradient(135deg,#d9d4de 0%,#8d8596 18%,#5b5364 45%,#a49cad 72%,#ece8f0 100%);box-shadow:0 36px 60px -18px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.pj-bord{display:block;height:100%;padding:3.1%;border-radius:14.9%/7.05%;background:#08060a}
+.pj-ecran{position:relative;display:block;height:100%;overflow:hidden;border-radius:12.6%/5.85%;background:#fbf6f0;padding-top:12.6%}
+.pj-ecran::before{content:"";position:absolute;z-index:1;top:1.35%;left:50%;width:31%;height:4.15%;transform:translateX(-50%);border-radius:999px;background:#08060a}
+.pj-touche{position:absolute;background:#7d7587;border-radius:2px}
+.pj-touche.d{right:-1.1%;top:27%;width:1.3%;height:11%}
+.pj-touche.g1{left:-1.1%;top:23%;width:1.3%;height:6.6%}
+.pj-touche.g2{left:-1.1%;top:31.4%;width:1.3%;height:6.6%}
+@media(hover:hover){.pj-vues:hover .pj-ordi{transform:translateY(-6px)}.pj-vues:hover .pj-tel{transform:translateY(-12px)}}
+.pj-vues:active .pj-ordi,.pj-vues:active .pj-tel{transform:scale(.985)}
+.pj-vues:focus-visible{outline:3px solid #7BC93A;outline-offset:8px}
+.pj ul{list-style:none;display:grid;gap:18px;padding:0;margin:0 0 28px}
+.pj li{color:rgba(246,241,250,.74);line-height:1.55}
+.pj li b{display:block;color:#fff;font-size:1.05rem}
+.pj-act{display:flex;flex-wrap:wrap;gap:12px}
+.pj-note{margin-top:18px;font-size:.86rem;color:rgba(246,241,250,.66);line-height:1.55}
+@media(max-width:900px){.pj{grid-template-columns:1fr;gap:36px;margin-top:32px}.pj-vues{padding:0 9% 24% 0}.pj-tel{width:35%}.pj-act .btn{flex:1 1 auto;justify-content:center;text-align:center}}
+@media(max-width:360px){.pj-barre i{display:none}.pj-barre span{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.pj-ordi,.pj-tel{transition:none}}
+/* PJ1 */
 /* étape 05 — accès + formation */
 .conn{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-bottom:9px;font-size:.9rem;color:#fff}
 .conn .ci{width:30px;height:30px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--v),var(--g))}
@@ -485,7 +504,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,.key:focus-visible,.tab:
   <a class="dot" href="#services" aria-label="Ce qu'on fait"><span class="dl">Ce qu'on fait</span></a>
   <a class="dot" href="#parcours" aria-label="Comment ça se passe"><span class="dl">Comment ça se passe</span></a>
   <a class="dot" href="#methode" aria-label="Votre espace client"><span class="dl">Espace client</span></a>
-  <a class="dot" href="#sites" aria-label="Un vrai projet"><span class="dl">Un vrai projet</span></a>
+  <a class="dot" href="#sites" aria-label="Notre réalisation"><span class="dl">Notre réalisation</span></a>
   <a class="dot" href="#contact" aria-label="Contact"><span class="dl">Contact</span></a>
 </nav>
 
@@ -734,30 +753,28 @@ a:focus-visible,button:focus-visible,.btn:focus-visible,.key:focus-visible,.tab:
   </div><!-- /mac-scrolly -->
 </section>
 
-<section id="sites" class="section"><div class="wrap">
-  <div class="kicker">Un vrai projet</div>
+<!--PJ0--><section class="section" id="sites"><div class="wrap">
+  <div>
+  <div class="kicker">Notre première réalisation</div>
   <h2 class="sec-h">Cake Délice, <span class="gr">en ligne.</span></h2>
   <p class="sec-lead">Lise fait des gâteaux sur commande à Valence. Nous avons créé son site, de la page d'accueil au formulaire de commande.</p>
-  <div class="projet">
-    <div class="projet-vues">
-      <div class="mk mk-browser glass">
-        <div class="mk-bbar"><i></i><i></i><i></i><span class="mk-url">cake-delice.fr</span></div>
-        <img src="assets/projet-cakedelice-ordi.webp" width="1280" height="800" loading="lazy" alt="Page d'accueil du site Cake Délice sur ordinateur">
-      </div>
-      <div class="projet-tel"><img src="assets/projet-cakedelice-tel.webp" width="520" height="1067" loading="lazy" alt="Page de commande du site Cake Délice sur téléphone"></div>
-    </div>
+  </div>
+  <div class="pj">
+    <a class="pj-vues" href="https://cake-delice.fr/" target="_blank" rel="noopener" aria-label="Voir le site Cake Délice (nouvel onglet)">
+      <span class="pj-ordi"><span class="pj-barre"><i></i><i></i><i></i><span>cake-delice.fr</span><b>Voir le site</b></span><img src="assets/projet-cakedelice-ordi.webp" width="1440" height="900" loading="lazy" alt="Le site Cake Délice sur ordinateur"></span>
+      <span class="pj-tel"><span class="pj-touche d"></span><span class="pj-touche g1"></span><span class="pj-touche g2"></span><span class="pj-bord"><span class="pj-ecran"><img src="assets/projet-cakedelice-tel.webp" width="640" height="1428" loading="lazy" alt="Le site Cake Délice sur téléphone"></span></span></span>
+    </a>
     <div>
       <ul>
         <li><b>La commande se fait sur le site</b>Le client choisit son gâteau, le nombre de parts et les saveurs. Le prix de base s'affiche tout de suite.</li>
         <li><b>Le calendrier suit l'atelier</b>Il tient compte du temps de préparation et des jours de fermeture.</li>
         <li><b>Livraison ou retrait</b>Le client choisit, et les conditions sont écrites avant l'envoi.</li>
       </ul>
-      <a href="https://cake-delice.fr/" target="_blank" rel="noopener" class="btn btn-primary">Voir le site de Lise</a>
-      <p class="projet-note">Projet montré avec l'accord de Lise. Les résultats chiffrés viendront quand nous en aurons de vrais.</p>
+      <div class="pj-act"><a href="https://cake-delice.fr/" target="_blank" rel="noopener" class="btn btn-primary">Voir le site de Lise</a></div>
+      <p class="pj-note">Projet montré avec l'accord de Lise.</p>
     </div>
   </div>
-</div></section>
-
+</div></section><!--PJ1-->
 <section id="contact" class="section"><div class="wrap">
   <div class="cta-panel glass">
     <h2>Prêt à <span class="gr">voir clair</span>&nbsp;?</h2>
