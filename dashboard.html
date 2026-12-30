@@ -2634,7 +2634,7 @@ button{font-family:var(--body);cursor:pointer}
       remise_once: { type:(g('dv-r1-t')||{}).value||'%', valeur:dvNum('dv-r1-v') },
       remise_mensuel: { type:(g('dv-r2-t')||{}).value||'%', valeur:dvNum('dv-r2-v'), mois:Math.max(0,Math.round(dvNum('dv-r2-m'))) },
       remise_texte: dvVal('dv-rtxt'),
-      engagement: (g('dv-eng')||{}).value||'sans',
+      engagement: (g('dv-eng')||{}).value||'sans', resiliation:'fin_mois',
       demarrage: dvVal('dv-start'),
       delai: dvVal('dv-delai')
     };
