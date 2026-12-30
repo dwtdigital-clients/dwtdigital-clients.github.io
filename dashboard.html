@@ -737,15 +737,6 @@ button{font-family:var(--body);cursor:pointer}
     <!-- ONGLET DEVIS -->
     <section class="tab-panel" data-panel="devis">
       <div class="sec-head"><h2>Devis</h2></div>
-      <div id="dv-prefill-lise" class="card" style="margin-bottom:18px;border:1.5px solid #7BC93A;background:linear-gradient(135deg,rgba(123,201,58,.08),rgba(123,201,58,.02))">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-          <div style="flex:1;min-width:200px">
-            <b style="font-size:1.05rem">Devis Lise GUILLOT-VERNET — Cake Délice</b>
-            <p style="margin:6px 0 0;font-size:.85rem;color:#9a93a5">Site 5 pages + module commande + espace client + domaine (offerts) &middot; Pack Social Pro 497 &euro;/mois (3 mois offerts) &middot; Valeur offerte : 2 476 &euro;</p>
-          </div>
-          <button class="btn-primary" type="button" onclick="dvPreFillLise()" style="white-space:nowrap">Charger dans le formulaire</button>
-        </div>
-      </div>
       <div class="dv-grid">
         <div class="card">
           <h3>Nouveau devis</h3>
@@ -1042,10 +1033,8 @@ button{font-family:var(--body);cursor:pointer}
         { id:'dv-2', numero:'DWT-2026-002', prospect_nom:'Ahmed', prospect_commerce:'Resto du Coin', prospect_email:'', prospect_tel:'06 98 76 54 32', pack:'Premium', lignes:[{label:'Pack Premium', type:'mensuel', qty:1, prix_unitaire:950},{label:'Création de logo', type:'one-shot', qty:1, prix_unitaire:250}], total_mensuel:950, total_oneshot:250, statut:'brouillon', created_at:'2026-06-24T09:30:00Z', valid_until:'2026-07-24' }
       ],
       prospects: [
-        { id:'prosp-1', nom:'EM Cash & Carry', secteur:'Grossiste alimentaire', adresse:'56 Route de Chartres', ville:'Trappes', tel:'', email:'', site:'https://new-em.fr', dirigeant:'Walid Bensebaa', instagram:'@new.em_officiel', facebook:'', score:7, statut:'nouveau', concurrent:'Metro et Fresh Distrib apparaissent en page 1 Google pour "grossiste alimentaire Yvelines". EM Cash & Carry est absent des résultats.', perte:'Le site met +5s à charger sur mobile. 53% des visiteurs quittent un site qui met plus de 3s (source Google). 75% ne vont jamais en page 2 de Google (source Backlinko).', accroche:'Vos concurrents Metro et Fresh Distrib sont en première page Google quand un restaurateur cherche un grossiste dans les Yvelines. Votre site existe mais il est très lent — plus de la moitié des visiteurs partent avant de voir vos produits. Un site rapide et bien référencé pourrait vous rendre visible auprès de tous les pros du 78.', notes:'', created_at:'2026-12-29T10:00:00Z' },
         { id:'prosp-2', nom:'Cabinet Sourire', secteur:'Dentiste', adresse:'12 Rue de la Paix', ville:'Chaville', tel:'01 47 50 00 00', email:'', site:'', dirigeant:'Dr Martin', instagram:'', facebook:'', score:9, statut:'nouveau', concurrent:'Clinique des Carmes (Chaville) : 87 avis Google, note 4.6/5, site moderne avec prise de RDV en ligne. Cabinet Sourire : 12 avis, note 3.8/5, aucun site web.', perte:'Sans site web, les patients qui cherchent "dentiste Chaville" sur Google ne vous trouvent pas. 77% des patients cherchent leur médecin en ligne avant de prendre RDV (source IFOP 2024).', accroche:'La Clinique des Carmes a 87 avis Google et un site avec prise de rendez-vous en ligne. Vous avez 12 avis et pas de site. Les patients qui cherchent un dentiste à Chaville sur Google ne vous voient pas — ils vont chez votre concurrent. Un site simple avec un bouton de RDV pourrait changer ça.', notes:'', created_at:'2026-12-29T10:00:00Z' },
         { id:'prosp-3', nom:'Boulangerie du Marché', secteur:'Boulangerie', adresse:'3 Place du Marché', ville:'Sèvres', tel:'01 45 34 00 00', email:'', site:'https://boulangerie-marche-sevres.fr', dirigeant:'', instagram:'', facebook:'Boulangerie du Marché Sèvres', score:6, statut:'contacte', concurrent:'La Mie Câline (Sèvres) : page Instagram active avec 2.3k abonnés, posts 3x/semaine, stories quotidiennes. Boulangerie du Marché : page Facebook inactive depuis 8 mois.', perte:'Votre page Facebook n\'a pas publié depuis 8 mois. Les clients fidèles oublient, les nouveaux ne vous découvrent pas. Dans la boulangerie-pâtisserie, les posts de produits frais génèrent en moyenne 3 à 5% d\'engagement (source Hootsuite 2024).', accroche:'La Mie Câline poste 3 fois par semaine sur Instagram et a 2300 abonnés. Votre page Facebook n\'a rien publié depuis 8 mois. Vos croissants sont peut-être meilleurs, mais en ligne, c\'est eux que les gens voient. Quelques posts par semaine avec vos produits frais pourraient ramener des clients dans votre boutique.', notes:'Rencontré au marché de Sèvres. Semblait intéressé.', created_at:'2026-12-28T14:00:00Z' },
-        { id:'prosp-4', nom:'Clamart Pneus', secteur:'Garage / Pneus', adresse:'329 Avenue du Général de Gaulle', ville:'Clamart', tel:'01 46 31 12 04', email:'', site:'', dirigeant:'Mathieu Enfissi (à confirmer)', instagram:'', facebook:'', score:7, statut:'nouveau', concurrent:'Euromaster SEGAC, au 321 de la même avenue : 4,3/5 avec 465 avis Google, un vrai site et un bouton « Réserver en ligne ». Clamart Pneus, au 329 : 4,6/5 avec 408 avis, donc mieux noté, mais le bouton « Site web » mène à LinkedIn et on ne peut pas réserver en ligne.', perte:'Un client qui veut réserver en ligne ne peut le faire que chez Euromaster. Et rien ne lui dit que vous vendez aussi des pneus d\'occasion et rechapés : c\'est peint sur votre façade, mais introuvable en ligne, alors qu\'Euromaster n\'en affiche pas sur sa page.', accroche:'Vous êtes mieux noté qu\'Euromaster, à quelques numéros d\'ici : 4,6 contre 4,3. Mais chez eux on réserve en un clic, et chez vous, quand je clique sur « Site web », je tombe sur LinkedIn. Votre façade dit tout : neufs, occasions, rechapés, depuis 1962. J\'ai imaginé un site qui dit la même chose. Je vous montre ?', notes:'Google Maps et euromaster.fr consultés le 29/12/2026. Façade : « Ent. Enfissi, depuis 1962 ». À confirmer sur place : dirigeant, horaires, services, vente de rechapés. Maquette : /apercu-clamartpneus-k7rm2xvd/', created_at:'2026-12-29T12:00:00Z' }
       ]
     };
   }
@@ -3443,34 +3432,6 @@ button{font-family:var(--body);cursor:pointer}
     dvClientType(); dvRenderLines(); dvTotals();
   }
 
-  window.dvPreFillLise=function(){
-    g('dv-nom').value='Lise GUILLOT-VERNET';
-    g('dv-commerce').value='Cake Délice';
-    g('dv-email').value='cakedelice26000@gmail.com';
-    g('dv-tel').value='';
-    g('dv-adresse').value='Valence (26)';
-    var part=document.querySelector('input[name="dv-ctype"][value="particulier"]');
-    if(part) part.checked=true;
-    dvClientType();
-    DV_LINES=[
-      {label:'Pack Social Pro',desc:"Tout Social Only + 2e réseau · 12 publications/mois + stories · fiche Google Business optimisée + publications Google · gestion des avis clients (demande d'avis + réponses) · référencement local de base",type:'mensuel',qty:1,pu:497,pack:'Social Pro'},
-      {label:'Site vitrine sur mesure 4 pages',desc:"Accueil, Nos créations, Notre histoire, Contact · design sur mesure à l'identité de Cake Délice · adapté mobile · référencement de base · mise en ligne",type:'one-shot',qty:1,pu:690},
-      {label:'Module de commande en ligne',desc:"Page « Commander » : formulaire en 3 étapes, estimation automatique du prix selon 10 paliers tarifaires, délais minimum contrôlés, anti-spam, accord RGPD, commande reçue par email et archivée",type:'one-shot',qty:1,pu:290},
-      {label:'Espace client DWT',desc:"Suivi des commandes en temps réel (mode Pointer ~80 marqueurs), historique des modifications, messagerie intégrée",type:'one-shot',qty:1,pu:0},
-      {label:'Nom de domaine cake-delice.fr',desc:"Achat, configuration DNS et renouvellement annuel",type:'one-shot',qty:1,pu:5}
-    ];
-    dvRenderLines();
-    g('dv-r1-t').value='%'; g('dv-r1-v').value='100';
-    g('dv-r2-t').value='%'; g('dv-r2-v').value='100'; g('dv-r2-m').value='3';
-    g('dv-rtxt').value="Remise cliente fondatrice : site vitrine, module de commande et nom de domaine offerts. 3 premiers mois d'abonnement Pack Social Pro offerts.";
-    g('dv-eng').value='sans';
-    g('dv-start').value='1er décembre 2026';
-    g('dv-delai').value='Site livré et en ligne';
-    g('dv-notes').value="Comprend : site vitrine 5 pages (Accueil, Nos créations, Commander, Notre histoire, Contact), module de commande avec estimation automatique des prix, espace client avec suivi en temps réel, nom de domaine cake-delice.fr, hébergement Cloudflare, référencement de base (SEO + Search Console), CGV et mentions légales, 13 photos retouchées.\n\nLe site est déjà réalisé et en ligne sur cake-delice.fr.";
-    dvTotals();
-    var b=g('dv-prefill-lise'); if(b) b.style.display='none';
-    g('dv-nom').scrollIntoView({behavior:'smooth',block:'center'});
-  };
 
   var DV_FILTER='tous';
   function dvFilterGroup(d){
