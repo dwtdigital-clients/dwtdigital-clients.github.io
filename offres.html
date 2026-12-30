@@ -757,11 +757,14 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .cx-tube .ray{background:repeating-linear-gradient(135deg,rgba(201,182,214,.5) 0 5px,rgba(201,182,214,.16) 5px 10px);}
 .cx-tube .plein{background:var(--autre);}
 .cx-nous .plein{background:var(--gl);}
+.cx-nous .coupe{background:#64198a!important;}
 .cx-jauge span{position:absolute;left:96px;font-size:.84rem;line-height:1.2;color:rgba(246,241,250,.86);white-space:nowrap;}
 .cx-jauge span::before{content:"";position:absolute;right:calc(100% + 4px);top:50%;width:6px;height:1.5px;background:rgba(255,255,255,.55);}
 .cx-jauge .zero{bottom:-.1em;}.cx-jauge .max{top:-.1em;}
-.cx-jauge .bout{bottom:0;transform:translateY(50%);transition:bottom 1.1s cubic-bezier(.22,.9,.3,1) .12s,opacity .3s .12s;}
-.cx-jauge .bout.non{visibility:hidden;}
+.cx-jauge .lib{right:0;white-space:normal;transform:translateY(50%);transition:opacity .4s .45s;}
+.cx-jauge .lib.sol{bottom:0!important;transform:none;}
+.cx-jauge .lib:nth-of-type(3){transform:none;margin-bottom:3px;}
+.cx-jauge .lib::before{display:none;}
 /* location : la jauge compte des années */
 .cx-tube em{position:absolute;left:0;right:0;height:2px;background:#2c1240;}
 .cx-tube em:nth-of-type(1){bottom:25%}.cx-tube em:nth-of-type(2){bottom:50%}.cx-tube em:nth-of-type(3){bottom:75%}
@@ -773,7 +776,9 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .cx-jauge :is(.reste,.paye)::before{display:none;}
 .cx:not(.trois) :is(.trois3,.reste){opacity:0;}
 .cx-jauge.vide :is(i,span){transition:none!important;}
-.cx-jauge.vide :is(.bout,.reste,.paye,.trois3){opacity:0;}
+.cx-jauge.vide .coupe{opacity:0!important;}
+.cx-tube .coupe{transition:opacity .3s .5s;}
+.cx-jauge.vide :is(.lib,.reste,.paye,.trois3){opacity:0;}
 .cx-fin{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:20px;}
 .cx-fin details{flex:1;min-width:0;}
 .cx-fin summary{cursor:pointer;width:max-content;max-width:100%;padding:12px 0;color:#dcb0ff;font-weight:600;font-size:.92rem;}
@@ -784,7 +789,7 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .cx-fin .btn{flex:none;align-self:flex-start;padding:14px 26px;font-size:.95rem;}
 @media(min-width:881px){
   .cx-l.prix{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:24px;}
-  .cx-jauge{grid-column:2;grid-row:1/3;width:176px;margin:0;}
+  .cx-jauge{grid-column:2;grid-row:1/3;width:210px;margin:0;}
 }
 @media(max-width:880px){
   .cx{--h:190px;margin-top:64px;}
@@ -1123,7 +1128,7 @@ footer{background:transparent;border-top-color:rgba(255,255,255,.1);color:rgba(2
         <a class="btn btn-primary" href="#tarifs-site">Composer mon site</a>
         <details>
           <summary>D'où viennent ces chiffres</summary>
-          <p>Prix relevés en 2026, hors nom de domaine. Les jauges de prix vont toutes de 0 à 4&nbsp;500&nbsp;€. La partie pleine montre le prix du milieu (la médiane), la partie rayée va jusqu'au haut de la fourchette.</p>
+          <p>Prix relevés en 2026, hors nom de domaine. Les jauges de prix sont toutes à la même échelle, de 0 à 4&nbsp;500&nbsp;€. Prix du milieu : la moitié des professionnels sont moins chers, l'autre moitié plus chers. Partie rayée : elle s'arrête au prix que dépasse 1&nbsp;professionnel sur&nbsp;4.</p>
           <ul>
             <li>DWT : site 4&nbsp;pages à 690&nbsp;€ + 1&nbsp;page à 90&nbsp;€. Sur 3&nbsp;ans, on ajoute 36&nbsp;mois d'entretien à 39&nbsp;€. TVA non applicable, art. 293&nbsp;B du CGI.</li>
             <li>Freelance et agence : <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-web/combien-payer-pour-un-site-web-ou-un-site-e" target="_blank" rel="noopener">France Num</a>, le portail de l'État pour les petites entreprises. Il reprend les tarifs affichés par 255&nbsp;agences et indépendants, relevés par l'agence Les Créavores (<a href="https://www.data.gouv.fr/datasets/observatoire-de-lachat-de-sites-internet-en-france-2026" target="_blank" rel="noopener">données ouvertes</a>, octobre 2026). Site vitrine : 1&nbsp;200&nbsp;€ en médiane, la moitié entre 690 et 1&nbsp;800&nbsp;€. Entretien : 49&nbsp;€ par mois en médiane, la moitié entre 30 et 69&nbsp;€. Cette étude ne sépare pas les freelances des agences, et le nombre de pages varie. Le total sur 3&nbsp;ans est notre addition : la création + 36&nbsp;mois d'entretien.</li>
@@ -2364,17 +2369,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   var $=function(i){return document.getElementById(i);},Z=$("ailleurs");if(!Z)return;
   var NB="\u00a0",CALME=matchMedia("(prefers-reduced-motion:reduce)"),MAX=4500;
   var Q=["Qui fait le site"+NB+"?","À qui est-il"+NB+"?","Et si vous arrêtez"+NB+"?","À choisir plutôt si…"];
+  /* t = ce que représente chaque morceau plein de la jauge, p = ce que représente la partie rayée */
   /* c = à la création, a = sur 3 ans : [prix montré, haut de la fourchette] ; s = la phrase sous chaque prix */
   var LES="freelances et agences confondus",E=NB+"€";
-  var NOUS={n:"DWT",v:"Prix affiché, site à vous.",c:[780,780],a:[2184,2184],s:["pour 5 pages, puis 39"+E+"/mois si vous voulez l'entretien","pour 5 pages, entretien compris"],
+  var NOUS={n:"DWT",v:"Prix affiché, site à vous.",c:[780,780],a:[2184,2184],t:[[[780,"prix fixe"]],[[780,"création"],[1404,"entretien"]]],p:["",""],s:["pour 5 pages, puis 39"+E+"/mois si vous voulez l'entretien","pour 5 pages, entretien compris"],
     r:["Nous, des textes à la mise en ligne. Vous validez.","À vous, une fois payé. Le nom de domaine est à votre nom.","L'entretien est sans engagement. Le site reste à vous.","Vous voulez un site clé en main. Notre limite : on est une petite structure."]};
-  var PRO={c:[1200,1800],a:[2964,4284],s:["prix du milieu, "+LES,"entretien compris, "+LES]};
+  var PRO={c:[1200,1800],a:[2964,4284],t:[[[1200,"prix du milieu"]],[[1200,"création"],[1764,"entretien"]]],p:["devis plus cher\u00a0: 1"+NB+"800"+E+" et"+NB+"plus","devis plus cher\u00a0: 4"+NB+"284"+E+" et"+NB+"plus"],s:["pour la création, "+LES,"prix du milieu, "+LES]};
   var EUX=[
-    {o:"Soi-même",n:"Le faire soi-même",v:"Moins cher que nous.",c:[0,0],a:[605,1080],s:["puis 17 à 30"+E+"/mois, et vos heures de travail","au minimum, et vos heures de travail"],
+    {o:"Soi-même",n:"Le faire soi-même",v:"Moins cher que nous.",c:[0,0],a:[605,1080],t:[[[0,"rien au départ"]],[[605,"1er forfait"]]],p:["","2e forfait, 1"+NB+"080"+E],s:["puis 17 à 30"+E+"/mois, et vos heures de travail","au minimum, et vos heures de travail"],
       r:["Vous : les textes, les photos, les réglages, les mises à jour.","Vos textes sont à vous, mais le site vit dans l'outil.","La formule gratuite ne permet pas d'avoir votre propre adresse.","Le budget est très serré et vous avez du temps."]},
-    {o:"Freelance",n:"Un freelance",v:"Un contact direct, comme chez nous.",c:PRO.c,a:PRO.a,s:PRO.s,
+    {o:"Freelance",n:"Un freelance",v:"Un contact direct, comme chez nous.",c:PRO.c,a:PRO.a,t:PRO.t,p:PRO.p,s:PRO.s,
       r:["Une personne, que vous avez en direct.","À vous si le contrat le dit. Sinon, il garde ses droits.","Demandez vos accès par écrit : hébergement, nom de domaine.","Vous en connaissez un bon, qui vous suivra dans la durée."]},
-    {o:"Agence",n:"Une agence",v:"Toute une équipe pour vous.",c:PRO.c,a:PRO.a,s:PRO.s,
+    {o:"Agence",n:"Une agence",v:"Toute une équipe pour vous.",c:PRO.c,a:PRO.a,t:PRO.t,p:PRO.p,s:PRO.s,
       r:["Une équipe, avec plusieurs métiers.","À vous si le contrat le dit. Sinon, elle garde ses droits.","Tout dépend du contrat d'entretien. Demandez vos accès.","Le projet est gros : grande boutique, outils à relier entre eux."]},
     {o:"Location",n:"Un site en location",v:"Un engagement long.",m:1,s:["d'engagement en moyenne, un loyer par mois","à payer après vos 3"+NB+"ans : le contrat dure 4"+NB+"ans en moyenne"],
       r:["Un prestataire. Ne signez pas dès la première visite.","Vous payez un loyer. Vérifiez ce que vous gardez à la fin.","On peut vous réclamer tous les loyers restants.","Vous préférez un loyer, et 4 ans ne vous gênent pas."]}
@@ -2385,7 +2391,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function bloc(x,nous){
     var g='<div class="cx-l tete"><b>'+x.n+'</b><span>'+x.v+'</span></div><div class="cx-l prix"><b class="cx-mt">'+(x.m?AN[0]:ecrit(x.c[0]))+'</b><p class="cx-ss">'+x.s[0]+'</p><div class="cx-jauge'+(x.m?" ans":"")+'" aria-hidden="true">';
     /* location : même jauge, mais elle compte des années au lieu d'euros */
-    g+='<div class="cx-tube"><i class="ray"></i><i class="plein"></i>'+(x.m?'<em></em><em></em><em></em>':"")+'</div>'+(x.m?'<span class="max">4 ans</span><span class="trois3">3 ans</span><span class="reste">à payer</span><span class="paye"></span>':nous?'<span class="max">'+ecrit(MAX)+'</span>':'<span class="bout"></span>')+'<span class="zero">'+(x.m?"début":"0"+E)+'</span>';
+    g+='<div class="cx-tube"><i class="ray"></i><i class="plein"></i>'+(x.m?'<em></em><em></em><em></em>':'<em class="coupe"></em>')+'</div>'+(x.m?'<span class="max">4 ans</span><span class="trois3">3 ans</span><span class="reste">à payer</span><span class="paye"></span>':'<span class="lib"></span><span class="lib"></span><span class="lib"></span>')+(x.m?'<span class="zero">début</span>':"");
     return g+'</div></div>'+x.r.map(function(t,i){return '<div class="cx-l"><span class="cx-q">'+Q[i]+'</span>'+t+'</div>';}).join("");
   }
   var piste=$("cxPiste"),qui=$("cxQui"),ici=-1,duree=0,anims=[];
@@ -2403,10 +2409,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   /* une jauge ne se remplit que sur la carte regardée ; les autres attendent, vides, leur tour */
   var pret=false,pose=0;
   function remplir(b,plein){
-    var v=b.x.m?(duree?[3,4]:[4,4]):duree?b.x.a:b.x.c,H=function(n){return plein?n/(b.x.m?4:MAX)*100+"%":0;},z=b.e.querySelector(".bout"),J=b.e.querySelector(".cx-jauge");
+    var v=b.x.m?(duree?[3,4]:[4,4]):duree?b.x.a:b.x.c,H=function(n){return plein?n/(b.x.m?4:MAX)*100+"%":0;},J=b.e.querySelector(".cx-jauge");
     J.classList.toggle("vide",!plein);
     b.e.querySelector(".plein").style.height=H(v[0]);b.e.querySelector(".ray").style.height=H(v[1]);
-    if(z){z.classList.toggle("non",v[1]===v[0]);z.style.bottom=H(v[1]);z.textContent=ecrit(v[1]);}
+    if(!b.x.m){
+      /* chaque morceau porte son nom, à sa hauteur */
+      var L=b.e.querySelectorAll(".lib"),T=b.x.t[duree],bas=0,pc=function(n){return n/MAX*100+"%";};
+      [0,1].forEach(function(k){var m=T[k];L[k].textContent=m?m[1]:"";if(m){L[k].style.bottom=pc(bas+m[0]/2);L[k].classList.toggle("sol",!m[0]);bas+=m[0];}});
+      L[2].textContent=b.x.p[duree];L[2].style.bottom=pc(v[0]);
+      var e=b.e.querySelector(".coupe");e.style.opacity=T[1]?1:0;if(T[1])e.style.bottom=pc(T[0][0]);
+    }
     if(b.x.m)b.e.querySelector(".paye").textContent=duree?"déjà payé":"engagé";
   }
   function jauges(){if(pret)blocs.forEach(function(b,n){if(!n||n===ici+1)remplir(b,true);});}
