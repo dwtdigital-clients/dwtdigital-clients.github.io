@@ -557,6 +557,7 @@ table.cmp{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;f
 .cf-page .img .bout{width:min(100%,250px);margin-top:18px;}
 .cf-page .perso{display:flex;align-items:center;gap:7px;margin:12px 0;font-size:.86rem;font-weight:500;color:var(--c);}
 .cf-page h4+.perso{margin:0 0 10px;}
+.cf-page .perso:has(+ul){margin-bottom:2px;}
 .cf-page .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .cf-page .gal div{position:relative;height:98px;border-radius:14px;display:flex;align-items:flex-end;padding:9px 11px;font-size:.82rem;font-weight:600;overflow:hidden;animation:cfpop .3s var(--courbe) both;}
 @keyframes cfpop{from{opacity:0;transform:scale(.92)}}
@@ -2012,13 +2013,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     },
     rdv:function(){
       if(E.rok) return mail("Nouvelle demande de rendez-vous","Julie souhaite venir vendredi à "+H[E.h]+".\nBesoin : "+BESOIN[E.b].toLowerCase()+"\n\nÀ vous de confirmer, par téléphone ou par email.");
-      return '<h4>Prendre rendez-vous</h4><p class="q">Pour quoi ?</p><div class="rg">'+BESOIN.map(function(x,i){return ch("b",i,x,E.b===i);}).join("")+
+      return '<h4>Prendre rendez-vous</h4>'+PERSO+'<p class="q">Pour quoi ?</p><div class="rg">'+BESOIN.map(function(x,i){return ch("b",i,x,E.b===i);}).join("")+
         '</div><p class="q">Vendredi, à quelle heure ?</p><div class="rg deux">'+H.map(function(x,i){return ch("h",i,x,E.h===i);}).join("")+'</div>'+go("rok",E.h<0?"Choisissez une heure":"Demander "+H[E.h],E.h<0);
     },
     commande:function(){
       var t=panier();
       if(E.cok) return mail("Nouvelle commande : "+eur(t.t),"Julie, retrait "+J[E.j].toLowerCase()+".\n"+ART.map(function(x,i){return E.k[i]?E.k[i]+" × "+x[0]+"\n":"";}).join("")+(t.off?"Offre appliquée : −"+eur(t.off)+"\n":"")+"Total : "+eur(t.t));
-      return '<h4>Commander</h4><ul>'+ART.map(function(x,i){return '<li><span>'+x[0]+'<small>'+eur(x[1])+'</small></span><span class="st"><button type="button" data-f="m'+i+'" data-k="moins" data-v="'+i+'" aria-label="Retirer : '+x[0]+'">−</button><b>'+E.k[i]+'</b><button type="button" data-f="p'+i+'" data-k="plus" data-v="'+i+'" aria-label="Ajouter : '+x[0]+'">+</button></span></li>';}).join("")+
+      return '<h4>Commander</h4>'+PERSO+'<ul>'+ART.map(function(x,i){return '<li><span>'+x[0]+'<small>'+eur(x[1])+'</small></span><span class="st"><button type="button" data-f="m'+i+'" data-k="moins" data-v="'+i+'" aria-label="Retirer : '+x[0]+'">−</button><b>'+E.k[i]+'</b><button type="button" data-f="p'+i+'" data-k="plus" data-v="'+i+'" aria-label="Ajouter : '+x[0]+'">+</button></span></li>';}).join("")+
         '</ul><p class="q">Quel jour ?</p><div class="rg deux">'+J.map(function(x,i){return ch("j",i,x+(i===0?" (trop tôt)":i===3?" (fermé)":""),E.j===i,i===0||i===3);}).join("")+
         '</div><div class="tt'+(t.off?" ok":"")+'"><span><b>'+eur(t.t)+'</b>'+(t.off?"1 article offert":t.nb===3?"Encore 1, il est offert":"3 achetés, le 4e offert")+'</span>'+go("cok","Commander",!t.nb)+'</div>';
     },
