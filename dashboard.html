@@ -636,6 +636,7 @@ button{font-family:var(--body);cursor:pointer}
     <a class="snav-item" data-tab="audits" onclick="switchTab('audits',this)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Audits</span><span class="snav-badge" id="nav-audits-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="publications" onclick="switchTab('publications',this)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 3v3M16 3v3"/></svg><span>Publications</span><span class="snav-badge" id="nav-pubs-n" style="display:none;cursor:pointer" onclick="pubOuvrirATraiter(event)"></span></a>
     <a class="snav-item" data-tab="radar" onclick="switchTab('radar',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg><span>Radar</span><span class="snav-badge" id="nav-radar-n" style="display:none"></span></a>
+    <a class="snav-item" data-tab="rapports" onclick="switchTab('rapports',this)"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Rapports</span><span class="snav-badge" id="nav-rapports-n" style="display:none"></span></a>
     <a class="snav-item" data-tab="nouveau" onclick="switchTab('nouveau',this)"><svg viewBox="0 0 24 24"><circle cx="11" cy="8" r="3.4"/><path d="M4.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 7v6M22 10h-6"/></svg><span>Nouveau client</span></a>
     <a class="snav-item" href="/stats.html"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 16v-4M13 16V8M18 16v-6"/></svg><span>Statistiques</span></a>
     <a class="snav-item" href="/apercu-cakedelice-qw4mkdfl/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Aperçu Cake Délice</span></a>
@@ -778,6 +779,12 @@ button{font-family:var(--body);cursor:pointer}
     <section class="tab-panel" data-panel="radar">
       <div class="sec-head"><h2>Radar tendances</h2><p class="card-sub">Chaque lundi, un brouillon par client (3 tendances + 3 idées prêtes à filmer). Tu relis, tu corriges si besoin, puis « Publier » : il apparaît dans l'espace du client et part par e-mail. Rien ne part sans ce clic.</p></div>
       <div class="dv-list" id="radar-list"><p class="empty">Chargement…</p></div>
+    </section>
+
+    <!-- ONGLET RAPPORTS MENSUELS -->
+    <section class="tab-panel" data-panel="rapports">
+      <div class="sec-head"><h2>Rapports mensuels</h2><p class="card-sub">Au début du mois, un brouillon par client activé : vues, abonnés, meilleures publications, site. Tu relis, puis « Envoyer au client ». Rien ne part sans ce clic.</p></div>
+      <div id="rapm-list"><p class="empty">Chargement…</p></div>
     </section>
 
     <!-- ONGLET NOUVEAU CLIENT -->
@@ -1023,6 +1030,15 @@ button{font-family:var(--body);cursor:pointer}
       if (path === '/admin/delete-contact') return { ok:true, data:{ deleted:true } };
       if (path === '/admin/send-audit') return { ok:true, data:{ sent:true } };
       if (path === '/admin/rapport-test'){ return { ok:true, data:{ to:'contact@dwtdigital.fr (démo)', cur:{ visiteurs:0 } } }; }
+      if (path.indexOf('/admin/rapport')===0 && path.indexOf('mensuel')>0){
+        var dm = window.DEMO_RAPM || (window.DEMO_RAPM = { mois:'2026-12', nom:'décembre 2026', demandes:[], clients:DATA.clients.map(function(c,i){ return { id:c.id, commerce:c.commerce, email:c.email||'client@demo.fr', rapport_mensuel:i===0 }; }),
+          rapports:DATA.clients[0] ? [{ id:'rm1', client_id:DATA.clients[0].id, mois:'2026-12', statut:'brouillon', created_at:'2027-01-01T07:10:00Z', alertes:['Exemple : Facebook n\'a pas communiqué les vues.'] }, { id:'rm0', client_id:DATA.clients[0].id, mois:'2026-11', statut:'envoye', created_at:'2026-12-01T07:10:00Z', envoye_at:'2026-12-01T09:00:00Z', alertes:[] }] : [] });
+        if (path === '/admin/rapport-mensuel-activer') dm.clients.forEach(function(c){ if(c.id===body.client_id) c.rapport_mensuel = body.actif; });
+        if (path === '/admin/rapport-mensuel-preparer'){ dm.rapports = dm.rapports.filter(function(x){ return !(x.client_id===body.client_id && x.mois===dm.mois); }); dm.demandes.push(body.client_id); }
+        if (path === '/admin/rapport-mensuel-envoyer') dm.rapports.forEach(function(x){ if(x.id===body.id){ x.statut='envoye'; x.envoye_at=new Date().toISOString(); } });
+        if (path === '/admin/rapport-mensuel-apercu') return { ok:true, data:{ sujet:'Votre rapport de décembre 2026 (démo)', html:'<p style="font-family:sans-serif;padding:20px">Aperçu de démonstration.</p>' } };
+        return { ok:true, data:JSON.parse(JSON.stringify(dm)) };
+      }
       if (path === '/admin/client-fin-contrat') return { ok:true, data:{ fin_contrat: body.fin_contrat || null } };
       if (path === '/admin/reset-client-password'){ var rc=clientById(body.client_id)||{}; return { ok:true, data:{ email:rc.email||'client@demo.fr', temp_password:genPwd() } }; }
       if (path === '/admin/publications') return { ok:true, data: (DEMO_PUBS || (DEMO_PUBS = [
@@ -1077,6 +1093,7 @@ button{font-family:var(--body);cursor:pointer}
     if (id==='audits' && typeof loadAudits==='function'){ loadAudits(); }
     if (id==='publications' && typeof loadPublications==='function'){ loadPublications(); }
     if (id==='radar' && typeof loadRadar==='function'){ loadRadar(); }
+    if (id==='rapports' && typeof loadRapports==='function'){ loadRapports(); }
   };
 
   // ===== CONNEXION =====
@@ -2428,6 +2445,67 @@ button{font-family:var(--body);cursor:pointer}
     btn.disabled=true; var s = await radarSaveRaw(i); if(!s.ok){ btn.disabled=false; radarFb(i,'Échec enregistrement : '+(s.error||'')); return; }
     var r = await api('/admin/radar-publier', { id:x.id, confirmer:true });
     if(r.ok){ loadRadar(); } else { btn.disabled=false; radarFb(i, 'Échec : '+(r.error||'')); }
+  };
+
+  // ===== RAPPORTS MENSUELS (brouillon préparé par le serveur, envoyé au client seulement après validation ici) =====
+  var RAPM = null, RAPM_POLL = null, RAPM_VU = null; // RAPM_VU = { id, html } : aperçu ouvert
+  function rapmMois(cle){ var p=String(cle||'').split('-'); try{ return new Date(+p[0], +p[1]-1, 15).toLocaleDateString('fr-FR',{ month:'long', year:'numeric' }); }catch(e){ return cle; } }
+  async function loadRapports(){
+    var r = await api('/admin/rapports-mensuels', {}), el = g('rapm-list'); if(!el) return;
+    if(!r.ok){ RAPM=null; el.innerHTML = '<p class="empty">Erreur : '+esc(r.error||'')+'</p>'; return; }
+    RAPM = r.data; renderRapports();
+  }
+  window.loadRapports = loadRapports;
+  function renderRapports(){
+    var el = g('rapm-list'), noms = {}, fait = {}; if(!el || !RAPM) return;
+    RAPM.clients.forEach(function(c){ noms[c.id]=c; });
+    RAPM.rapports.forEach(function(x){ if(x.mois===RAPM.mois) fait[x.client_id]=x.statut; });
+    var n = RAPM.rapports.filter(function(x){ return x.statut==='brouillon'; }).length, nb = g('nav-rapports-n');
+    if(nb){ nb.textContent = n; nb.style.display = n ? '' : 'none'; }
+    var h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><span style="font-size:.85rem;color:#9a93a5">'+(n ? '<b style="color:#3fa9ff">'+n+' à relire</b>' : 'Aucun brouillon à relire')+'</span><button type="button" class="dv-addline" onclick="loadRapports()">↻ Rafraîchir</button></div>';
+    h += RAPM.rapports.map(function(x){
+      var c = noms[x.client_id]||{}, br = x.statut==='brouillon', vu = RAPM_VU && RAPM_VU.id===x.id, id = esc(x.id);
+      return '<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>'+esc(c.commerce||'—')+' · '+esc(rapmMois(x.mois))+'</b>'+radarBadge(br?'brouillon':'publie').replace('Publié','Envoyé')+'</div>'+
+        '<p style="margin:4px 0 10px;font-size:.82rem;color:#9a93a5">Préparé le '+esc(fmtDate(x.created_at))+(br ? ' · sera envoyé à '+esc(c.email||'?') : ' · envoyé le '+esc(fmtDate(x.envoye_at)))+'</p>'+
+        (br ? (x.alertes||[]).map(function(a){ return '<p style="margin:0 0 6px;font-size:.82rem;color:#e8a33d">⚠️ '+esc(a)+'</p>'; }).join('') : '')+
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button type="button" class="dv-addline" onclick="rapmApercu(\''+id+'\',this)">'+(vu?'Fermer l’aperçu':'👁 Voir le rapport')+'</button>'+
+        (br && x.mois===RAPM.mois ? '<button type="button" class="dv-addline" onclick="rapmPreparer(\''+esc(x.client_id)+'\',this)">↻ Refaire</button>' : '')+
+        (br ? '<button type="button" class="btn-primary" style="flex:1" onclick="rapmEnvoyer(\''+id+'\',this)">Envoyer au client</button>' : '')+'</div>'+
+        (vu ? '<iframe class="rapm-vue" title="Aperçu du rapport" sandbox="allow-popups" style="width:100%;height:640px;margin-top:12px;border:0;border-radius:12px;background:#F4F1F8"></iframe>' : '')+'</div>';
+    }).join('');
+    h += '<div class="card"><b>Par client</b><p style="margin:4px 0 10px;font-size:.82rem;color:#9a93a5">Coché = un brouillon est préparé tout seul au début de chaque mois. « Préparer » le fait maintenant pour '+esc(RAPM.nom)+' (15 à 30 minutes).</p>'+
+      RAPM.clients.map(function(c){
+        var id = esc(c.id), file = RAPM.demandes.indexOf(c.id)>=0;
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)"><label style="display:flex;gap:9px;align-items:center;font-size:.9rem;cursor:pointer"><input type="checkbox"'+(c.rapport_mensuel?' checked':'')+' onchange="rapmActiver(\''+id+'\',this)"> '+esc(c.commerce||'Sans nom')+'</label>'+
+          (file ? '<span style="font-size:.8rem;color:#e8a33d">⏳ En préparation…</span>' : fait[c.id] ? '<span style="font-size:.8rem;color:#9a93a5">'+(fait[c.id]==='envoye'?'Envoyé':'Brouillon prêt')+'</span>' : '<button type="button" class="dv-addline" style="margin:0" onclick="rapmPreparer(\''+id+'\',this)">Préparer</button>')+'</div>';
+      }).join('')+'</div>';
+    el.innerHTML = h;
+    var f = el.querySelector('.rapm-vue'); if(f) f.srcdoc = RAPM_VU.html;
+    if(RAPM_POLL){ clearTimeout(RAPM_POLL); RAPM_POLL=null; }
+    if(RAPM.demandes.length && MODE==='live') RAPM_POLL = setTimeout(function(){ var p=document.querySelector('.tab-panel[data-panel=rapports]'); if(p && p.classList.contains('on')) loadRapports(); }, 60000);
+  }
+  window.rapmApercu = async function(id, btn){
+    if(RAPM_VU && RAPM_VU.id===id){ RAPM_VU=null; renderRapports(); return; }
+    btn.disabled=true; var r = await api('/admin/rapport-mensuel-apercu', { id:id }); btn.disabled=false;
+    if(!r.ok){ alert('Aperçu impossible : '+(r.error||'')); return; }
+    RAPM_VU = { id:id, html:r.data.html }; renderRapports();
+  };
+  window.rapmActiver = async function(id, box){
+    box.disabled=true; var r = await api('/admin/rapport-mensuel-activer', { client_id:id, actif:box.checked }); box.disabled=false;
+    if(!r.ok){ box.checked=!box.checked; alert('Échec : '+(r.error||'')); return; }
+    RAPM.clients.forEach(function(c){ if(c.id===id) c.rapport_mensuel = box.checked; });
+  };
+  window.rapmPreparer = async function(id, btn){
+    btn.disabled=true; var r = await api('/admin/rapport-mensuel-preparer', { client_id:id });
+    if(!r.ok){ btn.disabled=false; alert('Échec : '+(r.error||'')); return; }
+    RAPM_VU=null; loadRapports();
+  };
+  window.rapmEnvoyer = async function(id, btn){
+    var x = RAPM.rapports.filter(function(y){ return y.id===id; })[0]||{}, c = RAPM.clients.filter(function(y){ return y.id===x.client_id; })[0]||{};
+    if(!confirm('Envoyer le rapport de '+rapmMois(x.mois)+' à '+(c.commerce||'ce client')+' ?\n\nE-mail envoyé à '+(c.email||'?')+' (copie pour toi). Un seul envoi possible.')) return;
+    btn.disabled=true; var r = await api('/admin/rapport-mensuel-envoyer', { id:id, confirmer:true });
+    if(!r.ok){ btn.disabled=false; alert('Non envoyé : '+(r.error||'')); return; }
+    loadRapports();
   };
 
   async function loadAudits(){
